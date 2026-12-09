@@ -1,4 +1,6 @@
-export const items = [
+import type { Item } from "./types/item.js";
+
+export const items: readonly Item[] = [
   {
     id: "c1",
     title: "Еспресо",
@@ -219,7 +221,7 @@ export const items = [
   }
 ];
 
-export function findItem(items, id) {
+export function findItem(items: readonly Item[], id: string | null): Item | null {
   if (typeof id !== "string" || id === "") {
     return null;
   }
