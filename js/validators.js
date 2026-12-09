@@ -1,10 +1,12 @@
 import { normalize } from "./collection.js";
-const DRINK_CATEGORIES = ["coffee", "tea", "seasonal"];
 function collapsed(value) {
     return normalize(value).replace(/\s+/g, " ");
 }
+function requiresVolume(category) {
+    return category === "coffee" || category === "tea" || category === "seasonal";
+}
 export function trimmedLength(min, max) {
-    return function validateTrimmedLength(value) {
+    return (value) => {
         const trimmed = value.trim();
         if (trimmed === "" && value !== "") {
             return "Введіть текст, а не лише пробіли";
@@ -19,11 +21,11 @@ export function trimmedLength(min, max) {
     };
 }
 export function optionalTrimmedLength(min, max) {
-    return function validateOptionalTrimmedLength(value) {
+    return (value, context) => {
         if (value.trim() === "") {
             return value === "" ? "" : "Введіть текст, а не лише пробіли";
         }
-        return trimmedLength(min, max)(value);
+        return trimmedLength(min, max)(value, context);
     };
 }
 export function validateTitleUnique(value, context) {
@@ -41,7 +43,7 @@ export function validateNotInFuture(value, context) {
 }
 export function validateVolumeForCategory(value, context) {
     const volume = value.trim();
-    if (DRINK_CATEGORIES.includes(context.category) && volume === "") {
+    if (requiresVolume(context.category) && volume === "") {
         return "Вкажіть об'єм для кави, чаю або сезонного напою";
     }
     if (context.category === "dessert" && volume !== "") {
