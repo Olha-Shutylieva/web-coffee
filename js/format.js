@@ -1,3 +1,4 @@
+import { CATEGORIES } from "./types/item.js";
 const priceFormat = new Intl.NumberFormat("uk-UA", {
     style: "currency",
     currency: "UAH"
@@ -8,19 +9,37 @@ const dateFormat = new Intl.DateTimeFormat("uk-UA", {
 });
 const quantityFormat = new Intl.NumberFormat("uk-UA");
 const pluralRules = new Intl.PluralRules("uk-UA");
-const categoryLabels = {
-    coffee: "Кава",
-    tea: "Чай",
-    dessert: "Десерт",
-    seasonal: "Сезонне",
-    snacks: "Снеки"
-};
 const itemForms = {
     one: "позиція",
     few: "позиції",
     many: "позицій",
     other: "позиції"
 };
+const foundForms = {
+    one: "позицію",
+    few: "позиції",
+    many: "позицій",
+    other: "позиції"
+};
+export function categoryLabel(category) {
+    switch (category) {
+        case "coffee":
+            return "Кава";
+        case "tea":
+            return "Чай";
+        case "dessert":
+            return "Десерт";
+        case "seasonal":
+            return "Сезонне";
+        default: {
+            const unexpected = category;
+            return unexpected;
+        }
+    }
+}
+function isCategory(value) {
+    return CATEGORIES.some((category) => category === value);
+}
 export function formatPrice(amount) {
     return priceFormat.format(amount);
 }
@@ -31,20 +50,28 @@ export function formatQuantity(value, unit) {
     return `${quantityFormat.format(value)} ${unit}`;
 }
 export function formatCategory(category) {
-    return categoryLabels[category] ?? category;
+    if (isCategory(category)) {
+        return categoryLabel(category);
+    }
+    if (category === "snacks") {
+        return "Снеки";
+    }
+    return category;
 }
 export function formatAvailability(inStock) {
     return inStock ? "є в наявності" : "немає в наявності";
 }
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case "one":
+        case "few":
+        case "many":
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
-const foundForms = {
-    one: "позицію",
-    few: "позиції",
-    many: "позицій",
-    other: "позиції"
-};
 export function formatFavoriteCount(count) {
     return `У вибраному ${quantityFormat.format(count)} ${pluralize(count, itemForms)}`;
 }
