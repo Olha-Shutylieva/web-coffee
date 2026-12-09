@@ -1,13 +1,17 @@
 import { normalize } from "./collection.js";
+import type { Category, NewItem } from "./types/item.js";
+import type { ValidationContext, Validator } from "./types/validation.js";
 
-const DRINK_CATEGORIES = ["coffee", "tea", "seasonal"];
-
-function collapsed(value) {
+function collapsed(value: string): string {
   return normalize(value).replace(/\s+/g, " ");
 }
 
-export function trimmedLength(min, max) {
-  return function validateTrimmedLength(value) {
+function requiresVolume(category: Category | ""): boolean {
+  return category === "coffee" || category === "tea" || category === "seasonal";
+}
+
+export function trimmedLength(min: number, max: number): Validator {
+  return (value: string): string => {
     const trimmed = value.trim();
     if (trimmed === "" && value !== "") {
       return "Введіть текст, а не лише пробіли";
@@ -22,16 +26,16 @@ export function trimmedLength(min, max) {
   };
 }
 
-export function optionalTrimmedLength(min, max) {
-  return function validateOptionalTrimmedLength(value) {
+export function optionalTrimmedLength(min: number, max: number): Validator {
+  return (value: string, context: ValidationContext): string => {
     if (value.trim() === "") {
       return value === "" ? "" : "Введіть текст, а не лише пробіли";
     }
-    return trimmedLength(min, max)(value);
+    return trimmedLength(min, max)(value, context);
   };
 }
 
-export function validateTitleUnique(value, context) {
+export function validateTitleUnique(value: string, context: ValidationContext): string {
   const needle = collapsed(value);
   if (needle === "") {
     return "";
@@ -42,15 +46,15 @@ export function validateTitleUnique(value, context) {
   return duplicate ? "Позиція з такою назвою вже є в каталозі" : "";
 }
 
-export function validateNotInFuture(value, context) {
+export function validateNotInFuture(value: string, context: ValidationContext): string {
   return value !== "" && value > context.today
     ? "Дата додавання не може бути в майбутньому"
     : "";
 }
 
-export function validateVolumeForCategory(value, context) {
+export function validateVolumeForCategory(value: string, context: ValidationContext): string {
   const volume = value.trim();
-  if (DRINK_CATEGORIES.includes(context.category) && volume === "") {
+  if (requiresVolume(context.category) && volume === "") {
     return "Вкажіть об'єм для кави, чаю або сезонного напою";
   }
   if (context.category === "dessert" && volume !== "") {
@@ -59,7 +63,7 @@ export function validateVolumeForCategory(value, context) {
   return "";
 }
 
-export function validateRatingChosen(value) {
+export function validateRatingChosen(value: string): string {
   return value === "" ? "Оберіть оцінку" : "";
 }
 
@@ -68,10 +72,10 @@ export const itemFieldRules = {
   description: [trimmedLength(1, 300)],
   addedAt: [validateNotInFuture],
   volume: [validateVolumeForCategory]
-};
+} satisfies Partial<Record<keyof NewItem, readonly Validator[]>>;
 
 export const reviewFieldRules = {
   authorName: [optionalTrimmedLength(2, 80)],
   comment: [optionalTrimmedLength(10, 500)],
   rating: [validateRatingChosen]
-};
+} satisfies Record<"authorName" | "comment" | "rating", readonly Validator[]>;
