@@ -15,7 +15,7 @@ export function filterByQuery(items, query) {
 }
 export function filterByCategory(items, category) {
     if (category === "all") {
-        return items.slice();
+        return [...items];
     }
     return items.filter((item) => item.category === category);
 }
@@ -35,14 +35,20 @@ const COMPARATORS = {
     "date-desc": compareByDateDesc
 };
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
 export function applyFilters(items, state) {
     return filterByCategory(filterByQuery(items, state.query), state.category)
         .toSorted(getComparator(state.sort));
 }
 export function calculateStats(items) {
-    const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, inStock: 0 };
+    const initial = {
+        count: 0,
+        total: 0,
+        min: Infinity,
+        max: -Infinity,
+        inStock: 0
+    };
     const acc = items.reduce((result, item) => ({
         count: result.count + 1,
         total: result.total + item.price,
@@ -58,10 +64,23 @@ export function calculateStats(items) {
         inStock: acc.inStock
     };
 }
+function createEmptyCounts() {
+    return { coffee: 0, tea: 0, dessert: 0, seasonal: 0 };
+}
 export function countByCategory(items) {
-    return items.reduce((result, item) => ({
-        ...result,
-        [item.category]: (result[item.category] ?? 0) + 1
-    }), {});
+    const counts = createEmptyCounts();
+    for (const item of items) {
+        counts[item.category] += 1;
+    }
+    return counts;
+}
+export function findById(items, id) {
+    return items.find((item) => item.id === id);
+}
+export function lookupItem(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined
+        ? { status: "not-found", id }
+        : { status: "found", item };
 }
 //# sourceMappingURL=collection.js.map
