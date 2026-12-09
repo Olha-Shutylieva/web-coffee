@@ -1,4 +1,6 @@
-export const DEFAULT_STATE = { query: "", category: "all", sort: "title-asc" };
+import { DEFAULT_STATE } from "./types/filter-state.js";
+
+export { DEFAULT_STATE };
 
 const CATEGORIES = new Set(["all", "coffee", "tea", "dessert", "seasonal", "snacks"]);
 const SORTS = new Set(["title-asc", "price-asc", "price-desc", "date-desc"]);
