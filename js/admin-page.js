@@ -2,20 +2,21 @@ import { createCard } from "./card.js";
 import { calculateStats, countByCategory } from "./collection.js";
 import { items } from "./data.js";
 import { requireElement } from "./dom.js";
-import { formDataToItem, todayIso } from "./form-data.js";
-import { handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit } from "./form-validation.js";
+import { formDataToItem, itemForCard, todayIso } from "./form-data.js";
+import { readCategoryValue } from "./form-fields.js";
+import { createRuleMap, handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit, showModelError, } from "./form-validation.js";
 import { renderStats } from "./stats.js";
 import { itemFieldRules } from "./validators.js";
-const stats = requireElement(document, ".stats");
+const stats = requireElement(".stats", HTMLDListElement);
 renderStats(stats, calculateStats(items), countByCategory(items));
-const form = requireElement(document, "#add-item");
-const summary = requireElement(document, "#add-errors");
-const preview = requireElement(document, "#add-preview");
-const previewList = requireElement(document, "#add-preview-list");
-const previewJson = requireElement(document, "#add-preview-json");
-const template = requireElement(document, "#card-template");
+const form = requireElement("#add-item", HTMLFormElement);
+const summary = requireElement("#add-errors", HTMLDivElement);
+const preview = requireElement("#add-preview", HTMLElement);
+const previewList = requireElement("#add-preview-list", HTMLUListElement);
+const previewJson = requireElement("#add-preview-json", HTMLElement);
+const template = requireElement("#card-template", HTMLTemplateElement);
 const options = {
-    rules: itemFieldRules,
+    rules: createRuleMap(itemFieldRules),
     summary,
     dependents: { category: ["volume"] },
     getContext() {
@@ -23,20 +24,25 @@ const options = {
             items,
             currentId: null,
             today: todayIso(),
-            category: form.elements.category.value
+            category: readCategoryValue(form),
         };
     },
     onInvalid: hidePreview,
     onReset: hidePreview,
     onValid(current) {
-        const item = formDataToItem(new FormData(current), {
+        const result = formDataToItem(new FormData(current), {
             id: crypto.randomUUID(),
             image: null,
             imageAlt: "Фото позиції меню",
-            sizes: []
+            sizes: [],
         });
-        showPreview(item);
-    }
+        if (!result.ok) {
+            showModelError(current, result.field);
+            hidePreview();
+            return;
+        }
+        showPreview(result.item);
+    },
 };
 form.noValidate = true;
 form.addEventListener("input", (event) => handleFieldInput(event, options));
@@ -52,11 +58,7 @@ function hidePreview() {
 function showPreview(item) {
     const entry = document.createElement("li");
     entry.className = "catalog__item";
-    entry.append(createCard({
-        ...item,
-        image: item.image || "logo.svg",
-        imageAlt: item.imageAlt
-    }, template, document.baseURI));
+    entry.append(createCard(itemForCard(item), template, document.baseURI));
     previewList.replaceChildren(entry);
     previewJson.textContent = JSON.stringify(item, null, 2);
     preview.hidden = false;

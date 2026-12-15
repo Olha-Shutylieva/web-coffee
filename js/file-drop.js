@@ -3,15 +3,24 @@ const zones = document.querySelectorAll(".dropzone");
 zones.forEach((zone) => {
     const input = zone.querySelector("input[type='file']");
     const status = zone.querySelector(".dropzone__file");
-    const emptyText = status.textContent;
+    if (!(zone instanceof HTMLElement)
+        || !(input instanceof HTMLInputElement)
+        || !(status instanceof HTMLElement)
+        || input.form === null) {
+        return;
+    }
+    const emptyText = status.textContent ?? "";
+    const form = input.form;
     const showFile = () => {
-        const file = input.files[0];
+        const file = input.files?.[0];
         zone.classList.remove("dropzone--error");
-        zone.classList.toggle("dropzone--filled", Boolean(file));
-        status.textContent = file ? file.name : emptyText;
+        zone.classList.toggle("dropzone--filled", file !== undefined);
+        status.textContent = file !== undefined ? file.name : emptyText;
     };
     const accepts = (file) => {
-        const rules = input.accept.split(",").map((rule) => rule.trim().toLowerCase()).filter(Boolean);
+        const rules = input.accept.split(",")
+            .map((rule) => rule.trim().toLowerCase())
+            .filter((rule) => rule !== "");
         if (rules.length === 0) {
             return true;
         }
@@ -28,7 +37,7 @@ zones.forEach((zone) => {
         });
     };
     const takeFile = (file) => {
-        if (!file || !accepts(file)) {
+        if (file === undefined || !accepts(file)) {
             input.value = "";
             zone.classList.remove("dropzone--filled");
             zone.classList.add("dropzone--error");
@@ -48,11 +57,13 @@ zones.forEach((zone) => {
     });
     zone.addEventListener("dragover", (event) => {
         event.preventDefault();
-        event.dataTransfer.dropEffect = "copy";
+        if (event.dataTransfer !== null) {
+            event.dataTransfer.dropEffect = "copy";
+        }
         zone.classList.add("dropzone--over");
     });
     zone.addEventListener("dragleave", (event) => {
-        if (zone.contains(event.relatedTarget)) {
+        if (event.relatedTarget instanceof Node && zone.contains(event.relatedTarget)) {
             return;
         }
         zone.classList.remove("dropzone--over");
@@ -60,9 +71,9 @@ zones.forEach((zone) => {
     zone.addEventListener("drop", (event) => {
         event.preventDefault();
         zone.classList.remove("dropzone--over");
-        takeFile(event.dataTransfer.files[0]);
+        takeFile(event.dataTransfer?.files[0]);
     });
-    input.form.addEventListener("reset", () => {
+    form.addEventListener("reset", () => {
         window.setTimeout(showFile, 0);
     });
 });

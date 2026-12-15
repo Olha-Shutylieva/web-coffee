@@ -1,13 +1,15 @@
+import type { LookupResult } from "./collection.js";
 import {
   formatAvailability,
   formatCategory,
   formatDate,
   formatPrice,
   formatQuantity,
-  volumeUnit
+  volumeUnit,
 } from "./format.js";
+import type { Item, Portion } from "./types/item.js";
 
-export function readItemId(search) {
+export function readItemId(search: string): string | null {
   const value = new URLSearchParams(search).get("id");
   if (value === null) {
     return null;
@@ -16,15 +18,33 @@ export function readItemId(search) {
   return id === "" ? null : id;
 }
 
-export function renderDetails(container, crumb, review, item) {
-  const found = item !== null;
-  review.hidden = !found;
-  document.title = found ? `${item.title} – Кав'ярня` : "Позицію не знайдено – Кав'ярня";
-  crumb.textContent = found ? item.title : "Позицію не знайдено";
-  container.replaceChildren(found ? createItemView(item) : createNotFound());
+export function renderDetails(
+  container: HTMLElement,
+  crumb: HTMLElement,
+  review: HTMLElement,
+  result: LookupResult,
+): void {
+  switch (result.status) {
+    case "found":
+      review.hidden = false;
+      document.title = `${result.item.title} – Кав'ярня`;
+      crumb.textContent = result.item.title;
+      container.replaceChildren(createItemView(result.item));
+      break;
+    case "not-found":
+      review.hidden = true;
+      document.title = "Позицію не знайдено – Кав'ярня";
+      crumb.textContent = "Позицію не знайдено";
+      container.replaceChildren(createNotFound());
+      break;
+    default: {
+      const unreachable: never = result;
+      throw new Error(`Невідомий результат пошуку ${String(unreachable)}`);
+    }
+  }
 }
 
-function createNotFound() {
+function createNotFound(): HTMLElement {
   const article = document.createElement("article");
   article.className = "item";
 
@@ -44,7 +64,7 @@ function createNotFound() {
   return article;
 }
 
-function createItemView(item) {
+function createItemView(item: Item): HTMLElement {
   const article = document.createElement("article");
   article.className = "item";
 
@@ -59,7 +79,7 @@ function createItemView(item) {
   return article;
 }
 
-function createToc() {
+function createToc(): HTMLElement {
   const nav = document.createElement("nav");
   nav.className = "toc";
   nav.setAttribute("aria-label", "На цій сторінці");
@@ -69,26 +89,27 @@ function createToc() {
 
   const list = document.createElement("ul");
   list.className = "toc__list";
-  [
+  const links = [
     ["#photo", "Фото"],
     ["#specs", "Характеристики"],
     ["#description", "Опис"],
     ["#portions", "Порції та ціни"],
-    ["#review", "Відгук"]
-  ].forEach(([href, label]) => {
+    ["#review", "Відгук"],
+  ] as const;
+  for (const [href, label] of links) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = href;
     link.textContent = label;
     item.append(link);
     list.append(item);
-  });
+  }
 
   nav.append(heading, list);
   return nav;
 }
 
-function createPhoto(item) {
+function createPhoto(item: Item): HTMLElement {
   const section = document.createElement("section");
   section.className = "item-photo";
   section.id = "photo";
@@ -112,7 +133,7 @@ function createPhoto(item) {
   return section;
 }
 
-function createSpecs(item) {
+function createSpecs(item: Item): HTMLElement {
   const section = document.createElement("section");
   section.className = "item-specs";
   section.id = "specs";
@@ -127,11 +148,14 @@ function createSpecs(item) {
   list.append(
     createPair("Категорія", textValue(formatCategory(item.category))),
     createPair("Артикул", textValue(item.sku)),
-    createPair("Ціна", dataValue(item.price, formatPrice(item.price)))
+    createPair("Ціна", dataValue(item.price, formatPrice(item.price))),
   );
 
   if (item.volume !== null) {
-    list.append(createPair("Об'єм", dataValue(item.volume, formatQuantity(item.volume, volumeUnit(item.category)))));
+    list.append(createPair(
+      "Об'єм",
+      dataValue(item.volume, formatQuantity(item.volume, volumeUnit(item.category))),
+    ));
   }
 
   const added = document.createElement("time");
@@ -148,7 +172,7 @@ function createSpecs(item) {
   return section;
 }
 
-function createDescription(item) {
+function createDescription(item: Item): HTMLElement {
   const section = document.createElement("section");
   section.id = "description";
   section.setAttribute("aria-labelledby", "description-title");
@@ -164,7 +188,7 @@ function createDescription(item) {
   return section;
 }
 
-function createPortions(item) {
+function createPortions(item: Item): HTMLElement {
   const section = document.createElement("section");
   section.id = "portions";
   section.setAttribute("aria-labelledby", "portions-title");
@@ -184,7 +208,8 @@ function createPortions(item) {
 
   const head = document.createElement("thead");
   const headRow = document.createElement("tr");
-  ["Порція", "Об'єм", "Ціна", "Калорійність"].forEach((label, index) => {
+  const columns = ["Порція", "Об'єм", "Ціна", "Калорійність"];
+  columns.forEach((label, index) => {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.textContent = label;
@@ -196,9 +221,9 @@ function createPortions(item) {
   head.append(headRow);
 
   const body = document.createElement("tbody");
-  item.sizes.forEach((size) => {
+  for (const size of item.sizes) {
     body.append(createSizeRow(size));
-  });
+  }
 
   table.append(caption, head, body);
   scroll.append(table);
@@ -206,7 +231,7 @@ function createPortions(item) {
   return section;
 }
 
-function createSizeRow(size) {
+function createSizeRow(size: Portion): HTMLTableRowElement {
   const row = document.createElement("tr");
 
   const name = document.createElement("th");
@@ -229,7 +254,7 @@ function createSizeRow(size) {
   return row;
 }
 
-function createBackLink() {
+function createBackLink(): HTMLParagraphElement {
   const paragraph = document.createElement("p");
   const link = document.createElement("a");
   link.href = "index.html";
@@ -238,7 +263,7 @@ function createBackLink() {
   return paragraph;
 }
 
-function createPair(term, value) {
+function createPair(term: string, value: Node): HTMLDivElement {
   const pair = document.createElement("div");
   pair.className = "specs__pair";
 
@@ -254,13 +279,13 @@ function createPair(term, value) {
   return pair;
 }
 
-function textValue(text) {
+function textValue(text: string): HTMLSpanElement {
   const span = document.createElement("span");
   span.textContent = text;
   return span;
 }
 
-function dataValue(value, text) {
+function dataValue(value: number, text: string): HTMLDataElement {
   const data = document.createElement("data");
   data.value = String(value);
   data.textContent = text;

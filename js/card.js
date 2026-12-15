@@ -1,28 +1,29 @@
-import { buildDetailsUrl, formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit } from "./format.js";
+import { requireElement } from "./dom.js";
+import { buildDetailsUrl, formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
 export function createCard(item, template, pageHref) {
-    const fragment = template.content.cloneNode(true);
-    const card = fragment.querySelector(".card");
+    const fragment = document.importNode(template.content, true);
+    const card = requireElement(".card", HTMLElement, fragment);
     card.dataset.id = item.id;
     card.dataset.inStock = String(item.inStock);
-    const link = card.querySelector(".card__title-link");
+    const link = requireElement(".card__title-link", HTMLAnchorElement, card);
     link.href = buildDetailsUrl(item.id, pageHref);
     link.textContent = item.title;
-    const image = card.querySelector("img");
+    const image = requireElement("img", HTMLImageElement, card);
     image.src = `images/${item.image}`;
     image.alt = item.imageAlt;
-    const description = card.querySelector(".card__description-text");
+    const description = requireElement(".card__description-text", HTMLSpanElement, card);
     description.id = `description-${item.id}`;
     description.textContent = item.description;
-    const toggle = card.querySelector("[data-action='toggle-description']");
+    const toggle = requireElement("[data-action='toggle-description']", HTMLButtonElement, card);
     toggle.setAttribute("aria-controls", description.id);
-    card.querySelector(".card__badge").textContent = formatCategory(item.category);
-    const status = card.querySelector(".status");
+    requireElement(".card__badge", HTMLParagraphElement, card).textContent = formatCategory(item.category);
+    const status = requireElement(".status", HTMLParagraphElement, card);
     status.classList.add(item.inStock ? "status--available" : "status--unavailable");
     status.textContent = formatAvailability(item.inStock);
-    const price = card.querySelector(".card__price");
+    const price = requireElement(".card__price", HTMLDataElement, card);
     price.value = String(item.price);
     price.textContent = formatPrice(item.price);
-    const volume = card.querySelector(".card__volume");
+    const volume = requireElement(".card__volume", HTMLDataElement, card);
     if (item.volume === null) {
         volume.remove();
     }
@@ -30,9 +31,9 @@ export function createCard(item, template, pageHref) {
         volume.value = String(item.volume);
         volume.textContent = formatQuantity(item.volume, volumeUnit(item.category));
     }
-    const added = card.querySelector("time");
+    const added = requireElement("time", HTMLTimeElement, card);
     added.dateTime = item.addedAt;
     added.textContent = formatDate(item.addedAt);
-    return fragment.firstElementChild;
+    return card;
 }
 //# sourceMappingURL=card.js.map

@@ -1,22 +1,24 @@
 import { createCard } from "./card.js";
-import { findItem, items } from "./data.js";
+import { lookupItem } from "./collection.js";
+import { items } from "./data.js";
 import { readItemId } from "./details.js";
 import { requireElement } from "./dom.js";
-import { fillForm, formDataToItem, todayIso } from "./form-data.js";
-import { handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit } from "./form-validation.js";
+import { fillForm, formDataToItem, itemForCard, todayIso } from "./form-data.js";
+import { readCategoryValue } from "./form-fields.js";
+import { createRuleMap, handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit, showModelError, } from "./form-validation.js";
 import { itemFieldRules } from "./validators.js";
-const form = requireElement(document, "#edit-item");
-const summary = requireElement(document, "#edit-errors");
-const preview = requireElement(document, "#edit-preview");
-const previewList = requireElement(document, "#edit-preview-list");
-const previewJson = requireElement(document, "#edit-preview-json");
-const template = requireElement(document, "#card-template");
-const heading = requireElement(document, "#edit-title");
-const crumb = requireElement(document, "#crumb-current");
-const missing = requireElement(document, "#edit-missing");
-const currentImage = requireElement(document, "#current-image");
-const item = findItem(items, readItemId(window.location.search));
-if (item === null) {
+const form = requireElement("#edit-item", HTMLFormElement);
+const summary = requireElement("#edit-errors", HTMLDivElement);
+const preview = requireElement("#edit-preview", HTMLElement);
+const previewList = requireElement("#edit-preview-list", HTMLUListElement);
+const previewJson = requireElement("#edit-preview-json", HTMLElement);
+const template = requireElement("#card-template", HTMLTemplateElement);
+const heading = requireElement("#edit-title", HTMLHeadingElement);
+const crumb = requireElement("#crumb-current", HTMLAnchorElement);
+const missing = requireElement("#edit-missing", HTMLParagraphElement);
+const currentImage = requireElement("#current-image", HTMLParagraphElement);
+const result = lookupItem(items, readItemId(window.location.search));
+if (result.status === "not-found") {
     form.hidden = true;
     preview.hidden = true;
     missing.hidden = false;
@@ -25,6 +27,7 @@ if (item === null) {
     document.title = "Позицію не знайдено – Кав'ярня";
 }
 else {
+    const item = result.item;
     heading.textContent = `Редагування: ${item.title}`;
     crumb.textContent = `Редагування: ${item.title}`;
     document.title = `Редагування: ${item.title} – Кав'ярня`;
@@ -32,7 +35,7 @@ else {
     currentImage.hidden = false;
     currentImage.textContent = `Поточне зображення: images/${item.image}. Новий файл можна обрати нижче.`;
     const options = {
-        rules: itemFieldRules,
+        rules: createRuleMap(itemFieldRules),
         summary,
         dependents: { category: ["volume"] },
         getContext() {
@@ -40,23 +43,32 @@ else {
                 items,
                 currentId: item.id,
                 today: todayIso(),
-                category: form.elements.category.value
+                category: readCategoryValue(form),
             };
         },
         restore() {
             fillForm(form, item);
-            form.elements.image.value = "";
+            const image = form.elements.namedItem("image");
+            if (image instanceof HTMLInputElement) {
+                image.value = "";
+            }
         },
         onInvalid: hidePreview,
         onReset: hidePreview,
         onValid(current) {
-            showPreview(formDataToItem(new FormData(current), {
+            const parsed = formDataToItem(new FormData(current), {
                 id: item.id,
                 image: item.image,
                 imageAlt: item.imageAlt,
-                sizes: item.sizes
-            }));
-        }
+                sizes: item.sizes,
+            });
+            if (!parsed.ok) {
+                showModelError(current, parsed.field);
+                hidePreview();
+                return;
+            }
+            showPreview(parsed.item);
+        },
     };
     form.noValidate = true;
     form.addEventListener("input", (event) => handleFieldInput(event, options));
@@ -70,16 +82,12 @@ function hidePreview() {
     previewList.replaceChildren();
     previewJson.textContent = "";
 }
-function showPreview(next) {
+function showPreview(item) {
     const entry = document.createElement("li");
     entry.className = "catalog__item";
-    entry.append(createCard({
-        ...next,
-        image: next.image || "logo.svg",
-        imageAlt: next.imageAlt
-    }, template, document.baseURI));
+    entry.append(createCard(itemForCard(item), template, document.baseURI));
     previewList.replaceChildren(entry);
-    previewJson.textContent = JSON.stringify(next, null, 2);
+    previewJson.textContent = JSON.stringify(item, null, 2);
     preview.hidden = false;
 }
 //# sourceMappingURL=admin-edit-page.js.map
