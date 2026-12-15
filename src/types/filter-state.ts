@@ -1,12 +1,16 @@
-import type { Category } from "./item.js";
+import { CATEGORIES } from "./item.js";
 
 export const SORT_KEYS = ["title-asc", "price-asc", "price-desc", "date-desc"] as const;
 
 export type SortKey = (typeof SORT_KEYS)[number];
 
+export const CATEGORY_FILTERS = ["all", ...CATEGORIES, "snacks"] as const;
+
+export type CategoryFilter = (typeof CATEGORY_FILTERS)[number];
+
 export interface FilterState {
   query: string;
-  category: Category | "all";
+  category: CategoryFilter;
   sort: SortKey;
 }
 

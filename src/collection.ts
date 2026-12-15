@@ -1,5 +1,5 @@
 import type { Category, Item } from "./types/item.js";
-import type { FilterState, SortKey } from "./types/filter-state.js";
+import type { CategoryFilter, FilterState, SortKey } from "./types/filter-state.js";
 
 const titleCollator = new Intl.Collator("uk-UA");
 
@@ -20,9 +20,12 @@ export function filterByQuery(items: readonly Item[], query: string): Item[] {
   return items.filter((item) => matchesQuery(item, query));
 }
 
-export function filterByCategory(items: readonly Item[], category: Category | "all"): Item[] {
+export function filterByCategory(items: readonly Item[], category: CategoryFilter): Item[] {
   if (category === "all") {
     return [...items];
+  }
+  if (category === "snacks") {
+    return [];
   }
   return items.filter((item) => item.category === category);
 }
