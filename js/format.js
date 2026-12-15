@@ -1,4 +1,4 @@
-import { CATEGORIES } from "./types/item.js";
+import { isCategory } from "./guards.js";
 const priceFormat = new Intl.NumberFormat("uk-UA", {
     style: "currency",
     currency: "UAH"
@@ -36,9 +36,6 @@ export function categoryLabel(category) {
             return unexpected;
         }
     }
-}
-function isCategory(value) {
-    return CATEGORIES.some((category) => category === value);
 }
 export function formatPrice(amount) {
     return priceFormat.format(amount);

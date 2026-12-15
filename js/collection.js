@@ -17,6 +17,9 @@ export function filterByCategory(items, category) {
     if (category === "all") {
         return [...items];
     }
+    if (category === "snacks") {
+        return [];
+    }
     return items.filter((item) => item.category === category);
 }
 export function compareByTitle(a, b) {
