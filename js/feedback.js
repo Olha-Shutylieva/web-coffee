@@ -1,12 +1,12 @@
 import { requireElement } from "./dom.js";
-import { handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit } from "./form-validation.js";
+import { createRuleMap, handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit, } from "./form-validation.js";
 import { reviewFieldRules } from "./validators.js";
-const form = requireElement(document, "#review-form");
-const summary = requireElement(document, "#review-errors");
-const status = requireElement(document, "#review-status");
+const form = requireElement("#review-form", HTMLFormElement);
+const summary = requireElement("#review-errors", HTMLDivElement);
+const status = requireElement("#review-status", HTMLParagraphElement);
 let keepStatus = false;
 const options = {
-    rules: reviewFieldRules,
+    rules: createRuleMap(reviewFieldRules),
     summary,
     dependents: {},
     getContext() {
@@ -14,7 +14,7 @@ const options = {
             items: [],
             currentId: null,
             today: "",
-            category: ""
+            category: "",
         };
     },
     onInvalid() {
@@ -31,7 +31,7 @@ const options = {
         keepStatus = true;
         current.reset();
         status.textContent = "Дякуємо, відгук прийнято.";
-    }
+    },
 };
 form.noValidate = true;
 form.addEventListener("input", (event) => handleFieldInput(event, options));

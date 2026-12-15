@@ -1,51 +1,54 @@
-function readText(formData, name) {
-    const value = formData.get(name);
-    return typeof value === "string" ? value : "";
-}
+import { parseOptionalNumber, readText } from "./form-values.js";
+import { isCategory } from "./guards.js";
+import { isFormField } from "./form-fields.js";
+const VALUE_FIELDS = ["title", "sku", "category", "price", "volume", "addedAt", "description"];
 export function normalizeText(value) {
     return value.trim().replace(/\s+/g, " ");
 }
-function numberOrNull(value) {
-    return value.trim() === "" ? null : Number(value);
-}
-function chosenFileName(formData) {
-    const file = formData.get("image");
-    if (typeof File === "function" && file instanceof File && file.name !== "" && file.size > 0) {
-        return file.name;
+export function formDataToItem(data, context) {
+    const category = readText(data, "category");
+    if (!isCategory(category)) {
+        return { ok: false, field: "category" };
     }
-    return null;
-}
-export function formDataToItem(formData, context) {
+    const price = parseOptionalNumber(readText(data, "price"));
+    if (price === null) {
+        return { ok: false, field: "price" };
+    }
     return {
-        id: context.id,
-        title: normalizeText(readText(formData, "title")),
-        sku: normalizeText(readText(formData, "sku")),
-        image: chosenFileName(formData) ?? context.image ?? null,
-        imageAlt: context.imageAlt ?? "Фото позиції меню",
-        category: readText(formData, "category"),
-        price: numberOrNull(readText(formData, "price")),
-        volume: numberOrNull(readText(formData, "volume")),
-        addedAt: readText(formData, "addedAt"),
-        description: normalizeText(readText(formData, "description")),
-        inStock: formData.has("inStock"),
-        sizes: context.sizes ?? []
+        ok: true,
+        item: {
+            id: context.id,
+            title: normalizeText(readText(data, "title")),
+            sku: normalizeText(readText(data, "sku")),
+            image: chosenFileName(data) ?? context.image,
+            imageAlt: context.imageAlt,
+            category,
+            price,
+            volume: parseOptionalNumber(readText(data, "volume")),
+            addedAt: readText(data, "addedAt"),
+            description: normalizeText(readText(data, "description")),
+            inStock: data.has("inStock"),
+            sizes: context.sizes,
+        },
     };
 }
-const VALUE_FIELDS = ["title", "sku", "category", "price", "volume", "addedAt", "description"];
+export function itemForCard(item) {
+    return {
+        ...item,
+        image: item.image || "logo.svg",
+    };
+}
 export function fillForm(form, item) {
     for (const name of VALUE_FIELDS) {
-        const field = form.elements[name];
-        if (!field) {
-            continue;
-        }
-        const value = item[name];
-        field.value = value === null || value === undefined ? "" : String(value);
+        writeControlValue(form.elements.namedItem(name), fieldText(item, name));
     }
-    if (form.elements.inStock) {
-        form.elements.inStock.checked = item.inStock === true;
+    const stock = form.elements.namedItem("inStock");
+    if (stock instanceof HTMLInputElement) {
+        stock.checked = item.inStock;
     }
-    if (form.elements.id) {
-        form.elements.id.value = item.id;
+    const id = form.elements.namedItem("id");
+    if (id instanceof HTMLInputElement) {
+        id.value = item.id;
     }
 }
 export function todayIso(now = new Date()) {
@@ -53,5 +56,21 @@ export function todayIso(now = new Date()) {
     const month = String(now.getMonth() + 1).padStart(2, "0");
     const day = String(now.getDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
+}
+function chosenFileName(data) {
+    const file = data.get("image");
+    if (typeof File === "function" && file instanceof File && file.name !== "" && file.size > 0) {
+        return file.name;
+    }
+    return null;
+}
+function fieldText(item, name) {
+    const value = item[name];
+    return value === null ? "" : String(value);
+}
+function writeControlValue(control, value) {
+    if (control instanceof RadioNodeList || (control instanceof Element && isFormField(control))) {
+        control.value = value;
+    }
 }
 //# sourceMappingURL=form-data.js.map

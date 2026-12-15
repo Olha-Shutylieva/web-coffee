@@ -1,4 +1,4 @@
-import { formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit } from "./format.js";
+import { formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
 export function readItemId(search) {
     const value = new URLSearchParams(search).get("id");
     if (value === null) {
@@ -7,12 +7,25 @@ export function readItemId(search) {
     const id = value.trim();
     return id === "" ? null : id;
 }
-export function renderDetails(container, crumb, review, item) {
-    const found = item !== null;
-    review.hidden = !found;
-    document.title = found ? `${item.title} – Кав'ярня` : "Позицію не знайдено – Кав'ярня";
-    crumb.textContent = found ? item.title : "Позицію не знайдено";
-    container.replaceChildren(found ? createItemView(item) : createNotFound());
+export function renderDetails(container, crumb, review, result) {
+    switch (result.status) {
+        case "found":
+            review.hidden = false;
+            document.title = `${result.item.title} – Кав'ярня`;
+            crumb.textContent = result.item.title;
+            container.replaceChildren(createItemView(result.item));
+            break;
+        case "not-found":
+            review.hidden = true;
+            document.title = "Позицію не знайдено – Кав'ярня";
+            crumb.textContent = "Позицію не знайдено";
+            container.replaceChildren(createNotFound());
+            break;
+        default: {
+            const unreachable = result;
+            throw new Error(`Невідомий результат пошуку ${String(unreachable)}`);
+        }
+    }
 }
 function createNotFound() {
     const article = document.createElement("article");
@@ -48,20 +61,21 @@ function createToc() {
     heading.textContent = "На цій сторінці";
     const list = document.createElement("ul");
     list.className = "toc__list";
-    [
+    const links = [
         ["#photo", "Фото"],
         ["#specs", "Характеристики"],
         ["#description", "Опис"],
         ["#portions", "Порції та ціни"],
-        ["#review", "Відгук"]
-    ].forEach(([href, label]) => {
+        ["#review", "Відгук"],
+    ];
+    for (const [href, label] of links) {
         const item = document.createElement("li");
         const link = document.createElement("a");
         link.href = href;
         link.textContent = label;
         item.append(link);
         list.append(item);
-    });
+    }
     nav.append(heading, list);
     return nav;
 }
@@ -137,7 +151,8 @@ function createPortions(item) {
     caption.textContent = `Порції «${item.title}» в меню кав'ярні`;
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
-    ["Порція", "Об'єм", "Ціна", "Калорійність"].forEach((label, index) => {
+    const columns = ["Порція", "Об'єм", "Ціна", "Калорійність"];
+    columns.forEach((label, index) => {
         const cell = document.createElement("th");
         cell.scope = "col";
         cell.textContent = label;
@@ -148,9 +163,9 @@ function createPortions(item) {
     });
     head.append(headRow);
     const body = document.createElement("tbody");
-    item.sizes.forEach((size) => {
+    for (const size of item.sizes) {
         body.append(createSizeRow(size));
-    });
+    }
     table.append(caption, head, body);
     scroll.append(table);
     section.append(heading, scroll);
