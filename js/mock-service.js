@@ -1,11 +1,13 @@
-import { filterByQuery } from "./collection.js";
+import { applyFilters, filterByQuery } from "./collection.js";
 import { REQUEST_TIMEOUT_MS } from "./config.js";
 import { items } from "./data.js";
 import { delay } from "./delay.js";
 import { NotFoundError, ServiceError } from "./errors.js";
 import { withTimeout } from "./latest-request.js";
-import { isItem, isReview, parseList, parseOne } from "./parse.js";
+import { paginate } from "./paginate.js";
+import { isItem, isRecord, isReview, parseList, parseOne } from "./parse.js";
 import { reviews } from "./reviews-data.js";
+import { PER_PAGE } from "./types/catalog-query.js";
 export const DEFAULT_MOCK_OPTIONS = {
     minDelayMs: 300,
     maxDelayMs: 1200,
@@ -40,12 +42,14 @@ export function readMockOptions(search) {
     };
 }
 export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
+    const store = cloneItems(items);
+    const createId = options.createId ?? defaultCreateId;
     return {
         async getItems(signal) {
-            return parseList(await respond(items, options, signal), isItem);
+            return parseList(await respond(store, options, signal), isItem);
         },
         async getItem(id, signal) {
-            const found = items.find((item) => item.id === id);
+            const found = store.find((item) => item.id === id);
             if (found === undefined) {
                 await respond(null, options, signal);
                 throw new NotFoundError(id);
@@ -53,16 +57,72 @@ export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
             return parseOne(await respond(found, options, signal), isItem);
         },
         async getItemsByCategory(category, signal) {
-            const found = items.filter((item) => item.category === category);
+            const found = store.filter((item) => item.category === category);
             return parseList(await respond(found, options, signal), isItem);
         },
         async searchItems(query, signal) {
-            return parseList(await respond(filterByQuery(items, query), options, signal), isItem);
+            return parseList(await respond(filterByQuery(store, query), options, signal), isItem);
+        },
+        async getPage(query, signal) {
+            const page = paginate(applyFilters(store, query), query.page, PER_PAGE);
+            return parsePage(await respond(page, options, signal));
+        },
+        async createItem(item, signal) {
+            await prepare(options, signal);
+            const created = { ...item, id: createId() };
+            store.push(created);
+            return parseOne(JSON.stringify(created), isItem);
+        },
+        async updateItem(id, patch, signal) {
+            await prepare(options, signal);
+            const index = store.findIndex((item) => item.id === id);
+            const current = store[index];
+            if (current === undefined) {
+                throw new NotFoundError(id);
+            }
+            const updated = { ...current, ...patch, id: current.id };
+            store[index] = updated;
+            return parseOne(JSON.stringify(updated), isItem);
+        },
+        async deleteItem(id, signal) {
+            await prepare(options, signal);
+            const index = store.findIndex((item) => item.id === id);
+            const current = store[index];
+            if (current === undefined) {
+                throw new NotFoundError(id);
+            }
+            store.splice(index, 1);
+            return parseOne(JSON.stringify(current), isItem);
         },
         async getReviews(itemId, signal) {
             const found = reviews.filter((review) => review.itemId === itemId);
             return parseList(await respond(found, options, signal), isReview);
         },
+    };
+}
+function defaultCreateId() {
+    return crypto.randomUUID();
+}
+function cloneItems(source) {
+    const parsed = JSON.parse(JSON.stringify(source));
+    if (!Array.isArray(parsed)) {
+        return [];
+    }
+    return parsed.filter(isItem);
+}
+function parsePage(json) {
+    const data = JSON.parse(json);
+    if (!isRecord(data) || !Array.isArray(data.data)) {
+        throw new ServiceError("Відповідь сервісу має неочікувану форму");
+    }
+    if (typeof data.page !== "number" || typeof data.pages !== "number" || typeof data.total !== "number") {
+        throw new ServiceError("Відповідь сервісу має неочікувану форму");
+    }
+    return {
+        data: data.data.filter(isItem),
+        page: data.page,
+        pages: data.pages,
+        total: data.total,
     };
 }
 function pickDelay(options) {
@@ -72,7 +132,7 @@ function pickDelay(options) {
     }
     return options.minDelayMs + Math.floor(options.random() * (span + 1));
 }
-async function respond(body, options, signal) {
+async function prepare(options, signal) {
     const timed = signal === undefined
         ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
         : withTimeout(signal, REQUEST_TIMEOUT_MS);
@@ -80,6 +140,9 @@ async function respond(body, options, signal) {
     if (options.random() < options.failureRate) {
         throw new ServiceError("Сервіс тимчасово недоступний");
     }
+}
+async function respond(body, options, signal) {
+    await prepare(options, signal);
     return JSON.stringify(body);
 }
 //# sourceMappingURL=mock-service.js.map
