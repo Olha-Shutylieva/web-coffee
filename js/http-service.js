@@ -1,7 +1,11 @@
 import { normalize } from "./collection.js";
-import { API_BASE_URL } from "./config.js";
+import { API_BASE_URL, REQUEST_TIMEOUT_MS } from "./config.js";
 import { HttpError, isAbortError, NetworkError, NotFoundError, ParseError } from "./errors.js";
+import { withTimeout } from "./latest-request.js";
 import { isItem, isReview, parseList, parseOne } from "./parse.js";
+import { retry } from "./retry.js";
+const RETRY_ATTEMPTS = 3;
+const RETRY_BASE_DELAY_MS = 500;
 export function buildUrl(baseUrl, path, params = {}) {
     const url = new URL(path, baseUrl);
     for (const [name, value] of Object.entries(params)) {
@@ -49,6 +53,19 @@ function parseOrThrow(read) {
         throw new ParseError({ cause: error });
     }
 }
+function attemptSignal(signal) {
+    if (signal === undefined) {
+        return AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+    }
+    return withTimeout(signal, REQUEST_TIMEOUT_MS);
+}
+function run(operation, signal) {
+    return retry(() => operation(attemptSignal(signal)), {
+        attempts: RETRY_ATTEMPTS,
+        baseDelayMs: RETRY_BASE_DELAY_MS,
+        signal,
+    });
+}
 export function createHttpService(baseUrl = API_BASE_URL, fetchFn = fetch) {
     async function readList(path, params, isValue, signal) {
         const url = buildUrl(baseUrl, path, params);
@@ -57,30 +74,32 @@ export function createHttpService(baseUrl = API_BASE_URL, fetchFn = fetch) {
     }
     return {
         getItems(signal) {
-            return readList("items", {}, isItem, signal);
+            return run((attempt) => readList("items", {}, isItem, attempt), signal);
         },
-        async getItem(id, signal) {
-            const url = buildUrl(baseUrl, `items/${encodeURIComponent(id)}`);
-            let text;
-            try {
-                text = await requestText(fetchFn, url, signal);
-            }
-            catch (error) {
-                if (error instanceof HttpError && error.status === 404) {
-                    throw new NotFoundError(id);
+        getItem(id, signal) {
+            return run(async (attempt) => {
+                const url = buildUrl(baseUrl, `items/${encodeURIComponent(id)}`);
+                let text;
+                try {
+                    text = await requestText(fetchFn, url, attempt);
                 }
-                throw error;
-            }
-            return parseOrThrow(() => parseOne(text, isItem));
+                catch (error) {
+                    if (error instanceof HttpError && error.status === 404) {
+                        throw new NotFoundError(id);
+                    }
+                    throw error;
+                }
+                return parseOrThrow(() => parseOne(text, isItem));
+            }, signal);
         },
         getItemsByCategory(category, signal) {
-            return readList("items", { category }, isItem, signal);
+            return run((attempt) => readList("items", { category }, isItem, attempt), signal);
         },
         searchItems(query, signal) {
-            return readList("items", buildSearchParams(query), isItem, signal);
+            return run((attempt) => readList("items", buildSearchParams(query), isItem, attempt), signal);
         },
         getReviews(itemId, signal) {
-            return readList("reviews", { itemId }, isReview, signal);
+            return run((attempt) => readList("reviews", { itemId }, isReview, attempt), signal);
         },
     };
 }
