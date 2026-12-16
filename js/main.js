@@ -1,42 +1,51 @@
 import { handleCatalogClick, updateFavoriteCount } from "./actions.js";
 import { createCard } from "./card.js";
-import { renderCatalog } from "./catalog.js";
-import { applyFilters } from "./collection.js";
-import { items } from "./data.js";
+import { loadCatalog } from "./catalog-loader.js";
 import { debounce } from "./debounce.js";
 import { requireElement } from "./dom.js";
 import { formDataToItem, itemForCard, todayIso } from "./form-data.js";
 import { createRuleMap, handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit, showModelError, } from "./form-validation.js";
 import { DEFAULT_STATE, readFilterState, readFilterStateFromSearch, writeFilterState } from "./filters.js";
-import { formatFilterCategory, formatFoundCount } from "./format.js";
 import { readCategoryValue } from "./form-fields.js";
+import { createMockService, DEFAULT_MOCK_OPTIONS } from "./mock-service.js";
 import { itemFieldRules } from "./validators.js";
 const SEARCH_DELAY_MS = 250;
+const service = createMockService(DEFAULT_MOCK_OPTIONS);
 const list = requireElement(".catalog__list", HTMLUListElement);
 const template = requireElement("#card-template", HTMLTemplateElement);
 const counter = requireElement(".favorites", HTMLParagraphElement);
 const form = requireElement("#catalog-filters", HTMLFormElement);
 const status = requireElement(".catalog__count", HTMLParagraphElement);
 const resetSort = requireElement("[data-action='reset-sort']", HTMLButtonElement, form);
+const catalog = {
+    list,
+    template,
+    status,
+    pageHref: document.baseURI,
+    formId: form.id,
+};
 let state = readFilterStateFromSearch(window.location.search);
+let knownItems = [];
 writeFilterState(form, state);
-function updatePage() {
-    const visible = applyFilters(items, state);
-    renderCatalog(list, visible, template, document.baseURI, {
-        query: state.query,
-        category: state.category,
-        categoryLabel: formatFilterCategory(state.category),
-        catalogEmpty: items.length === 0,
-        formId: form.id,
-    });
-    status.textContent = formatFoundCount(visible.length);
+const render = async (next) => {
+    const controller = new AbortController();
+    const result = await loadCatalog(service, catalog, next, controller.signal);
+    if (result.status !== "shown") {
+        return;
+    }
+    if (next.query.trim() === "") {
+        knownItems = result.found;
+    }
     updateFavoriteCount(counter, list);
+};
+function publish(next) {
+    state = next;
     resetSort.hidden = state.sort === DEFAULT_STATE.sort;
     syncAddress(state);
+    void render(state);
 }
 const renderQuery = debounce(() => {
-    state = readFilterState(new FormData(form));
-    updatePage();
+    publish(readFilterState(new FormData(form)));
 }, SEARCH_DELAY_MS);
 form.addEventListener("input", (event) => {
     if (!(event.target instanceof HTMLInputElement) || event.target.name !== "query") {
@@ -52,30 +61,26 @@ form.addEventListener("change", (event) => {
     if (target.name === "query") {
         return;
     }
-    state = readFilterState(new FormData(form));
-    updatePage();
+    publish(readFilterState(new FormData(form)));
 });
 resetSort.addEventListener("click", () => {
     const sort = form.elements.namedItem("sort");
     if (sort instanceof HTMLSelectElement) {
         sort.value = DEFAULT_STATE.sort;
     }
-    state = readFilterState(new FormData(form));
-    updatePage();
+    publish(readFilterState(new FormData(form)));
 });
 form.addEventListener("submit", (event) => {
     event.preventDefault();
-    state = readFilterState(new FormData(form));
-    updatePage();
+    publish(readFilterState(new FormData(form)));
 });
 form.addEventListener("reset", () => {
-    state = { ...DEFAULT_STATE };
-    updatePage();
+    publish({ ...DEFAULT_STATE });
 });
 list.addEventListener("click", (event) => {
     handleCatalogClick(event, list, counter);
 });
-updatePage();
+publish(state);
 bindItemForm();
 function syncAddress(nextState) {
     const url = new URL(window.location.href);
@@ -108,7 +113,7 @@ function bindItemForm() {
         dependents: { category: ["volume"] },
         getContext() {
             return {
-                items,
+                items: knownItems,
                 currentId: null,
                 today: todayIso(),
                 category: readCategoryValue(itemForm),
