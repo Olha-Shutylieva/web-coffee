@@ -216,6 +216,22 @@ export const items = [
         sizes: [
             { name: "Чашка", volume: 180, unit: "мл", price: 75, calories: 80 }
         ]
+    },
+    {
+        id: "c14",
+        title: "Американо",
+        sku: "AM-014",
+        image: "espresso.png",
+        imageAlt: "Чашка американо з гарячою водою",
+        category: "coffee",
+        price: 50,
+        volume: 200,
+        addedAt: "2025-12-02",
+        description: "Еспресо, розбавлений гарячою водою.",
+        inStock: true,
+        sizes: [
+            { name: "Чашка", volume: 200, unit: "мл", price: 50, calories: 8 }
+        ]
     }
 ];
 export function findItem(items, id) {
