@@ -34,7 +34,7 @@ export type DetailsContent =
   | { status: "loading" }
   | { status: "found"; item: Item; reviews: readonly Review[] | null; related: readonly Item[] }
   | { status: "not-found" }
-  | { status: "error" };
+  | { status: "error"; message: string; canRetry: boolean };
 
 export function renderDetails(regions: DetailsRegions, content: DetailsContent): void {
   switch (content.status) {
@@ -72,7 +72,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.related.hidden = true;
       document.title = "Не вдалося завантажити позицію – Кав'ярня";
       regions.crumb.textContent = "Помилка";
-      regions.container.replaceChildren(createFailure());
+      regions.container.replaceChildren(createFailure(content.message, content.canRetry));
       break;
     default: {
       const unreachable: never = content;
@@ -376,17 +376,28 @@ function createReview(review: Review): HTMLLIElement {
   return item;
 }
 
-function createFailure(): HTMLElement {
+function createFailure(message: string, canRetry: boolean): HTMLElement {
   const article = document.createElement("article");
   article.className = "item";
 
   const title = document.createElement("h1");
   title.textContent = "Не вдалося завантажити позицію";
 
-  const message = document.createElement("p");
-  message.textContent = "Сервіс тимчасово недоступний. Оновіть сторінку або поверніться до каталогу.";
+  const text = document.createElement("p");
+  text.textContent = message;
 
-  article.append(title, message, createBackLink());
+  article.append(title, text);
+  if (canRetry) {
+    const actions = document.createElement("p");
+    const retry = document.createElement("button");
+    retry.className = "button button--secondary";
+    retry.type = "button";
+    retry.dataset.action = "retry";
+    retry.textContent = "Спробувати ще раз";
+    actions.append(retry);
+    article.append(actions);
+  }
+  article.append(createBackLink());
   return article;
 }
 
