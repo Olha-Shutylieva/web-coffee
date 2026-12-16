@@ -8,10 +8,10 @@ import { createRuleMap, handleFieldBlur, handleFieldChange, handleFieldInput, ha
 import { DEFAULT_STATE, readFilterState, readFilterStateFromSearch, writeFilterState } from "./filters.js";
 import { readCategoryValue } from "./form-fields.js";
 import { createLatestRequest } from "./latest-request.js";
-import { createMockService, DEFAULT_MOCK_OPTIONS } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import { itemFieldRules } from "./validators.js";
 const SEARCH_DELAY_MS = 250;
-const service = createMockService(DEFAULT_MOCK_OPTIONS);
+const service = createMockService(readMockOptions(window.location.search));
 const list = requireElement(".catalog__list", HTMLUListElement);
 const template = requireElement("#card-template", HTMLTemplateElement);
 const counter = requireElement(".favorites", HTMLParagraphElement);

@@ -2,9 +2,9 @@ import { isAbortError, NotFoundError } from "./errors.js";
 import { loadDetails } from "./details-loader.js";
 import { readItemId, renderDetails, type DetailsRegions } from "./details.js";
 import { requireElement } from "./dom.js";
-import { createMockService, DEFAULT_MOCK_OPTIONS } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 
-const service = createMockService(DEFAULT_MOCK_OPTIONS);
+const service = createMockService(readMockOptions(window.location.search));
 const regions: DetailsRegions = {
   container: requireElement("#item", HTMLDivElement),
   crumb: requireElement("#crumb-current", HTMLAnchorElement),
