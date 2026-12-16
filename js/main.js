@@ -7,6 +7,7 @@ import { formDataToItem, itemForCard, todayIso } from "./form-data.js";
 import { createRuleMap, handleFieldBlur, handleFieldChange, handleFieldInput, handleReset, handleSubmit, showModelError, } from "./form-validation.js";
 import { DEFAULT_STATE, readFilterState, readFilterStateFromSearch, writeFilterState } from "./filters.js";
 import { readCategoryValue } from "./form-fields.js";
+import { createLatestRequest } from "./latest-request.js";
 import { createMockService, DEFAULT_MOCK_OPTIONS } from "./mock-service.js";
 import { itemFieldRules } from "./validators.js";
 const SEARCH_DELAY_MS = 250;
@@ -26,10 +27,10 @@ const catalog = {
 };
 let state = readFilterStateFromSearch(window.location.search);
 let knownItems = [];
+const nextSignal = createLatestRequest();
 writeFilterState(form, state);
 const render = async (next) => {
-    const controller = new AbortController();
-    const result = await loadCatalog(service, catalog, next, controller.signal);
+    const result = await loadCatalog(service, catalog, next, nextSignal());
     if (result.status !== "shown") {
         return;
     }

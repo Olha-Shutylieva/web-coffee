@@ -2,13 +2,15 @@ import { renderCatalog } from "./catalog.js";
 import { filterByCategory, getComparator } from "./collection.js";
 import { isAbortError } from "./errors.js";
 import { formatFilterCategory, formatFoundCount } from "./format.js";
+import { withTimeout } from "./latest-request.js";
+const CATALOG_TIMEOUT_MS = 5000;
 const LOADING_MESSAGE = "Завантаження…";
 const FAILURE_MESSAGE = "Не вдалося завантажити меню. Спробуйте ще раз.";
 const TIMEOUT_MESSAGE = "Час очікування вичерпано. Спробуйте ще раз.";
 export async function loadCatalog(service, elements, state, signal) {
     showLoading(elements);
     try {
-        const found = await service.searchItems(state.query, signal);
+        const found = await service.searchItems(state.query, withTimeout(signal, CATALOG_TIMEOUT_MS));
         if (signal.aborted) {
             return { status: "aborted" };
         }
