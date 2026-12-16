@@ -30,6 +30,12 @@ export function renderCatalog(list, items, template, pageHref, view = {}) {
     list.replaceChildren(...cards);
     return cards.length;
 }
+export function emptyCatalogMessage(view) {
+    if (view.catalogEmpty === false) {
+        return emptyFilterMessage(view);
+    }
+    return "У меню ще немає позицій.";
+}
 function emptyFilterMessage(view) {
     const query = (view.query ?? "").trim();
     const category = view.category ?? "all";
@@ -46,7 +52,7 @@ function createFilteredEmptyState(view) {
     const item = document.createElement("li");
     item.className = "catalog__empty";
     const message = document.createElement("p");
-    message.textContent = emptyFilterMessage(view);
+    message.textContent = emptyCatalogMessage(view);
     const reset = document.createElement("button");
     reset.className = "button button--secondary";
     reset.type = "reset";

@@ -4,7 +4,7 @@ import { createHighlightedText } from "./highlight.js";
 import type { CategoryFilter } from "./types/filter-state.js";
 import type { Item } from "./types/item.js";
 
-export interface CatalogView {
+export interface CatalogOptions {
   query?: string;
   category?: CategoryFilter;
   categoryLabel?: string;
@@ -26,7 +26,7 @@ export function renderCatalog(
   items: readonly Item[],
   template: HTMLTemplateElement,
   pageHref: string,
-  view: CatalogView = {},
+  view: CatalogOptions = {},
 ): number {
   const query = view.query ?? "";
   if (items.length === 0) {
@@ -51,7 +51,14 @@ export function renderCatalog(
   return cards.length;
 }
 
-function emptyFilterMessage(view: CatalogView): string {
+export function emptyCatalogMessage(view: CatalogOptions): string {
+  if (view.catalogEmpty === false) {
+    return emptyFilterMessage(view);
+  }
+  return "У меню ще немає позицій.";
+}
+
+function emptyFilterMessage(view: CatalogOptions): string {
   const query = (view.query ?? "").trim();
   const category = view.category ?? "all";
   const label = view.categoryLabel ?? "";
@@ -64,11 +71,11 @@ function emptyFilterMessage(view: CatalogView): string {
   return `За запитом «${query}» у категорії «${label}» нічого не знайдено.`;
 }
 
-function createFilteredEmptyState(view: CatalogView): HTMLLIElement {
+function createFilteredEmptyState(view: CatalogOptions): HTMLLIElement {
   const item = document.createElement("li");
   item.className = "catalog__empty";
   const message = document.createElement("p");
-  message.textContent = emptyFilterMessage(view);
+  message.textContent = emptyCatalogMessage(view);
   const reset = document.createElement("button");
   reset.className = "button button--secondary";
   reset.type = "reset";

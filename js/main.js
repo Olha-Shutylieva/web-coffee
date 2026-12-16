@@ -22,6 +22,12 @@ const catalog = {
     list,
     template,
     status,
+    empty: requireElement("#catalog-empty", HTMLDivElement),
+    emptyMessage: requireElement("#catalog-empty-message", HTMLParagraphElement),
+    emptyReset: requireElement("#catalog-empty-reset", HTMLButtonElement),
+    error: requireElement("#catalog-error", HTMLDivElement),
+    errorMessage: requireElement("#catalog-error-message", HTMLParagraphElement),
+    retry: requireElement("#catalog-retry", HTMLButtonElement),
     pageHref: document.baseURI,
     formId: form.id,
 };
@@ -77,6 +83,9 @@ form.addEventListener("submit", (event) => {
 });
 form.addEventListener("reset", () => {
     publish({ ...DEFAULT_STATE });
+});
+catalog.retry.addEventListener("click", () => {
+    publish(readFilterState(new FormData(form)));
 });
 list.addEventListener("click", (event) => {
     handleCatalogClick(event, list, counter);

@@ -1,7 +1,9 @@
 import { filterByQuery } from "./collection.js";
+import { REQUEST_TIMEOUT_MS } from "./config.js";
 import { items } from "./data.js";
 import { delay } from "./delay.js";
 import { NotFoundError, ServiceError } from "./errors.js";
+import { withTimeout } from "./latest-request.js";
 import type { MenuService } from "./menu-service.js";
 import { isItem, isReview, parseList, parseOne } from "./parse.js";
 import { reviews } from "./reviews-data.js";
@@ -96,7 +98,10 @@ async function respond(
   options: MockOptions,
   signal?: AbortSignal,
 ): Promise<string> {
-  await delay(pickDelay(options), signal);
+  const timed = signal === undefined
+    ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    : withTimeout(signal, REQUEST_TIMEOUT_MS);
+  await delay(pickDelay(options), timed);
   if (options.random() < options.failureRate) {
     throw new ServiceError("Сервіс тимчасово недоступний");
   }
