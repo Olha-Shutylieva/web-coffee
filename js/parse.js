@@ -65,4 +65,36 @@ export function parseOne(json, isValue) {
     }
     return data;
 }
+function isPageLink(value) {
+    return value === null || (typeof value === "number" && Number.isInteger(value) && value >= 1);
+}
+export function isPageResponse(value) {
+    if (!isRecord(value) || !Array.isArray(value.data)) {
+        return false;
+    }
+    return isFiniteNumber(value.pages)
+        && isFiniteNumber(value.items)
+        && isPageLink(value.first)
+        && isPageLink(value.prev);
+}
+export function parsePageResponse(json) {
+    let data;
+    try {
+        data = JSON.parse(json);
+    }
+    catch {
+        return null;
+    }
+    if (!isPageResponse(data)) {
+        return null;
+    }
+    const page = data.prev === null ? (data.first ?? 1) : data.prev + 1;
+    const rows = data.data;
+    return {
+        data: rows.filter(isItem),
+        page,
+        pages: data.pages,
+        total: data.items,
+    };
+}
 //# sourceMappingURL=parse.js.map
