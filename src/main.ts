@@ -1,6 +1,8 @@
 import { handleCatalogClick, updateFavoriteCount } from "./actions.js";
 import { createCard } from "./card.js";
 import { type CatalogView, loadCatalog } from "./catalog-loader.js";
+import { readDataSource } from "./config.js";
+import { createService } from "./create-service.js";
 import { debounce } from "./debounce.js";
 import { requireElement } from "./dom.js";
 import { formDataToItem, itemForCard, todayIso, type DraftItem } from "./form-data.js";
@@ -16,14 +18,14 @@ import {
 import { DEFAULT_STATE, readFilterState, readFilterStateFromSearch, writeFilterState } from "./filters.js";
 import { readCategoryValue } from "./form-fields.js";
 import { createLatestRequest } from "./latest-request.js";
-import { createMockService, readMockOptions } from "./mock-service.js";
 import type { FilterState } from "./types/filter-state.js";
 import type { Item } from "./types/item.js";
 import { itemFieldRules } from "./validators.js";
 
 const SEARCH_DELAY_MS = 250;
 
-const service = createMockService(readMockOptions(window.location.search));
+const pageUrl = new URL(window.location.href);
+const service = createService(readDataSource(pageUrl), pageUrl.search);
 const list = requireElement(".catalog__list", HTMLUListElement);
 const template = requireElement("#card-template", HTMLTemplateElement);
 const counter = requireElement(".favorites", HTMLParagraphElement);

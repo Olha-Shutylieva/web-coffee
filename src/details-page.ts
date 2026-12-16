@@ -1,12 +1,14 @@
-import { renderDetailsState } from "./details-view.js";
-import { isAbortError, NotFoundError } from "./errors.js";
-import { loadDetails } from "./details-loader.js";
+import { readDataSource } from "./config.js";
+import { createService } from "./create-service.js";
 import { readItemId, type DetailsRegions } from "./details.js";
+import { loadDetails } from "./details-loader.js";
+import { renderDetailsState } from "./details-view.js";
 import { requireElement } from "./dom.js";
+import { isAbortError, NotFoundError } from "./errors.js";
 import { describeError } from "./load-state.js";
-import { createMockService, readMockOptions } from "./mock-service.js";
 
-const service = createMockService(readMockOptions(window.location.search));
+const pageUrl = new URL(window.location.href);
+const service = createService(readDataSource(pageUrl), pageUrl.search);
 const regions: DetailsRegions = {
   container: requireElement("#item", HTMLDivElement),
   crumb: requireElement("#crumb-current", HTMLAnchorElement),
