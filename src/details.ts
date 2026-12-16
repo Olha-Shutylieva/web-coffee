@@ -1,4 +1,4 @@
-import type { LookupResult } from "./collection.js";
+import { createCard } from "./card.js";
 import {
   formatAvailability,
   formatCategory,
@@ -8,6 +8,7 @@ import {
   volumeUnit,
 } from "./format.js";
 import type { Item, Portion } from "./types/item.js";
+import type { Review } from "./types/review.js";
 
 export function readItemId(search: string): string | null {
   const value = new URLSearchParams(search).get("id");
@@ -18,30 +19,87 @@ export function readItemId(search: string): string | null {
   return id === "" ? null : id;
 }
 
-export function renderDetails(
-  container: HTMLElement,
-  crumb: HTMLElement,
-  review: HTMLElement,
-  result: LookupResult,
-): void {
-  switch (result.status) {
+export interface DetailsRegions {
+  container: HTMLElement;
+  crumb: HTMLElement;
+  review: HTMLElement;
+  status: HTMLElement;
+  related: HTMLElement;
+  relatedList: HTMLElement;
+  template: HTMLTemplateElement;
+  pageHref: string;
+}
+
+export type DetailsContent =
+  | { status: "loading" }
+  | { status: "found"; item: Item; reviews: readonly Review[] | null; related: readonly Item[] }
+  | { status: "not-found" }
+  | { status: "error" };
+
+export function renderDetails(regions: DetailsRegions, content: DetailsContent): void {
+  switch (content.status) {
+    case "loading":
+      showStatus(regions, "Завантаження…");
+      regions.review.hidden = true;
+      regions.related.hidden = true;
+      regions.container.setAttribute("aria-busy", "true");
+      regions.container.replaceChildren();
+      document.title = "Завантаження… – Кав'ярня";
+      regions.crumb.textContent = "Завантаження…";
+      break;
     case "found":
-      review.hidden = false;
-      document.title = `${result.item.title} – Кав'ярня`;
-      crumb.textContent = result.item.title;
-      container.replaceChildren(createItemView(result.item));
+      hideStatus(regions);
+      regions.container.removeAttribute("aria-busy");
+      regions.review.hidden = false;
+      document.title = `${content.item.title} – Кав'ярня`;
+      regions.crumb.textContent = content.item.title;
+      regions.container.replaceChildren(createItemView(content.item, content.reviews));
+      renderRelated(regions, content.related);
       break;
     case "not-found":
-      review.hidden = true;
+      hideStatus(regions);
+      regions.container.removeAttribute("aria-busy");
+      regions.review.hidden = true;
+      regions.related.hidden = true;
       document.title = "Позицію не знайдено – Кав'ярня";
-      crumb.textContent = "Позицію не знайдено";
-      container.replaceChildren(createNotFound());
+      regions.crumb.textContent = "Позицію не знайдено";
+      regions.container.replaceChildren(createNotFound());
+      break;
+    case "error":
+      hideStatus(regions);
+      regions.container.removeAttribute("aria-busy");
+      regions.review.hidden = true;
+      regions.related.hidden = true;
+      document.title = "Не вдалося завантажити позицію – Кав'ярня";
+      regions.crumb.textContent = "Помилка";
+      regions.container.replaceChildren(createFailure());
       break;
     default: {
-      const unreachable: never = result;
-      throw new Error(`Невідомий результат пошуку ${String(unreachable)}`);
+      const unreachable: never = content;
+      throw new Error(`Невідомий стан сторінки деталей ${String(unreachable)}`);
     }
   }
+}
+
+function showStatus(regions: DetailsRegions, message: string): void {
+  regions.status.hidden = false;
+  regions.status.textContent = message;
+}
+
+function hideStatus(regions: DetailsRegions): void {
+  regions.status.hidden = true;
+  regions.status.textContent = "";
+}
+
+function renderRelated(regions: DetailsRegions, related: readonly Item[]): void {
+  const cards = related.slice(0, 3).map((item) => {
+    const entry = document.createElement("li");
+    entry.className = "catalog__item";
+    entry.append(createCard(item, regions.template, regions.pageHref));
+    return entry;
+  });
+  regions.related.hidden = cards.length === 0;
+  regions.relatedList.replaceChildren(...cards);
 }
 
 function createNotFound(): HTMLElement {
@@ -64,7 +122,7 @@ function createNotFound(): HTMLElement {
   return article;
 }
 
-function createItemView(item: Item): HTMLElement {
+function createItemView(item: Item, reviews: readonly Review[] | null): HTMLElement {
   const article = document.createElement("article");
   article.className = "item";
 
@@ -75,7 +133,15 @@ function createItemView(item: Item): HTMLElement {
   layout.className = "item-layout";
   layout.append(createPhoto(item), createSpecs(item));
 
-  article.append(title, createToc(), layout, createDescription(item), createPortions(item), createBackLink());
+  article.append(
+    title,
+    createToc(),
+    layout,
+    createDescription(item),
+    createPortions(item),
+    createReviews(reviews),
+    createBackLink(),
+  );
   return article;
 }
 
@@ -94,6 +160,8 @@ function createToc(): HTMLElement {
     ["#specs", "Характеристики"],
     ["#description", "Опис"],
     ["#portions", "Порції та ціни"],
+    ["#guest-reviews", "Відгуки"],
+    ["#related", "Схожі позиції"],
     ["#review", "Відгук"],
   ] as const;
   for (const [href, label] of links) {
@@ -252,6 +320,74 @@ function createSizeRow(size: Portion): HTMLTableRowElement {
 
   row.append(name, volume, price, calories);
   return row;
+}
+
+function createReviews(reviews: readonly Review[] | null): HTMLElement {
+  const section = document.createElement("section");
+  section.id = "guest-reviews";
+  section.setAttribute("aria-labelledby", "guest-reviews-title");
+
+  const heading = document.createElement("h2");
+  heading.id = "guest-reviews-title";
+  heading.textContent = "Відгуки";
+  section.append(heading);
+
+  if (reviews === null) {
+    const message = document.createElement("p");
+    message.textContent = "Відгуки тимчасово недоступні";
+    section.append(message);
+    return section;
+  }
+  if (reviews.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "Відгуків поки немає";
+    section.append(message);
+    return section;
+  }
+
+  const list = document.createElement("ul");
+  list.className = "guest-reviews";
+  for (const review of reviews) {
+    list.append(createReview(review));
+  }
+  section.append(list);
+  return section;
+}
+
+function createReview(review: Review): HTMLLIElement {
+  const item = document.createElement("li");
+  item.className = "guest-reviews__item";
+
+  const author = document.createElement("p");
+  author.className = "guest-reviews__author";
+  const name = review.authorName.trim() === "" ? "Гість" : review.authorName;
+  author.textContent = `${name}, оцінка ${review.rating} із 5`;
+
+  const comment = document.createElement("p");
+  comment.textContent = review.comment;
+
+  const date = document.createElement("p");
+  const time = document.createElement("time");
+  time.dateTime = review.createdAt;
+  time.textContent = formatDate(review.createdAt);
+  date.append(time);
+
+  item.append(author, comment, date);
+  return item;
+}
+
+function createFailure(): HTMLElement {
+  const article = document.createElement("article");
+  article.className = "item";
+
+  const title = document.createElement("h1");
+  title.textContent = "Не вдалося завантажити позицію";
+
+  const message = document.createElement("p");
+  message.textContent = "Сервіс тимчасово недоступний. Оновіть сторінку або поверніться до каталогу.";
+
+  article.append(title, message, createBackLink());
+  return article;
 }
 
 function createBackLink(): HTMLParagraphElement {
