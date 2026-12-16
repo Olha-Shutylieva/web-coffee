@@ -1299,6 +1299,30 @@
     box-shadow: var(--shadow-card);
   }
 
+  .guest-reviews {
+    display: grid;
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guest-reviews__item {
+    margin: 0;
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+  }
+
+  .guest-reviews__author {
+    font-weight: 700;
+  }
+
+  #related {
+    margin-block-start: var(--space-l);
+  }
+
   .item-specs h2,
   .item-photo h2 {
     margin-block-start: 0;
