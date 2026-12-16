@@ -15,6 +15,7 @@ import {
 } from "./form-validation.js";
 import { DEFAULT_STATE, readFilterState, readFilterStateFromSearch, writeFilterState } from "./filters.js";
 import { readCategoryValue } from "./form-fields.js";
+import { createLatestRequest } from "./latest-request.js";
 import { createMockService, DEFAULT_MOCK_OPTIONS } from "./mock-service.js";
 import type { FilterState } from "./types/filter-state.js";
 import type { Item } from "./types/item.js";
@@ -39,11 +40,11 @@ const catalog: CatalogElements = {
 
 let state = readFilterStateFromSearch(window.location.search);
 let knownItems: readonly Item[] = [];
+const nextSignal = createLatestRequest();
 writeFilterState(form, state);
 
 const render = async (next: FilterState): Promise<void> => {
-  const controller = new AbortController();
-  const result = await loadCatalog(service, catalog, next, controller.signal);
+  const result = await loadCatalog(service, catalog, next, nextSignal());
   if (result.status !== "shown") {
     return;
   }
