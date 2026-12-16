@@ -25,13 +25,14 @@ export function renderCatalogState(
   view: CatalogView,
   state: LoadState<readonly Item[]>,
   filter: FilterState,
+  total = 0,
 ): void {
   switch (state.status) {
     case "loading":
       showLoading(view);
       break;
     case "success":
-      showSuccess(view, state.data, filter);
+      showSuccess(view, state.data, filter, total);
       break;
     case "empty":
       showEmpty(view, filter);
@@ -59,19 +60,20 @@ function showSuccess(
   view: CatalogView,
   items: readonly Item[],
   filter: FilterState,
+  total: number,
 ): void {
   view.empty.hidden = true;
   view.error.hidden = true;
   view.list.hidden = false;
   view.list.removeAttribute("aria-busy");
-  const count = renderCatalog(view.list, items, view.template, view.pageHref, {
+  renderCatalog(view.list, items, view.template, view.pageHref, {
     query: filter.query,
     category: filter.category,
     categoryLabel: formatFilterCategory(filter.category),
     catalogEmpty: false,
     formId: view.formId,
   });
-  view.status.textContent = formatFoundCount(count);
+  view.status.textContent = formatFoundCount(total);
 }
 
 function showEmpty(view: CatalogView, filter: FilterState): void {
