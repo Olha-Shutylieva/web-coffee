@@ -13,3 +13,6 @@
 
 # Dependencies
 node_modules/
+
+# Робоча база json-server. Початкові дані лежать у api/db.seed.json.
+api/db.json
