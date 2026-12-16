@@ -42,7 +42,8 @@
 
   <main class="page" id="content">
     <section class="catalog" id="menu" aria-labelledby="menu-title">
-      <h1 id="menu-title">Меню кав'ярні</h1>
+      <h1 id="menu-title" tabindex="-1">Меню кав'ярні</h1>
+      <p id="catalog-notice" class="notice" role="status"></p>
 
       <form class="filters" id="catalog-filters" action="index.html#menu" method="get">
         <p class="filters__field">
@@ -157,12 +158,14 @@
       </template>
 
       <ul class="catalog__list" aria-busy="true"></ul>
+      <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden></nav>
     </section>
 
     <section id="add" aria-labelledby="add-title">
       <h2 id="add-title">Додати нову позицію</h2>
       <p>Заповніть поля, щоб додати напій або десерт до меню кав'ярні.</p>
       <div id="catalog-add-errors" class="form-errors" tabindex="-1" hidden></div>
+      <p id="catalog-add-status" class="form__status" role="status"></p>
 
       <form class="form" id="catalog-add" action="index.html#add" method="get">
         <fieldset class="form__group">

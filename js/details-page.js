@@ -6,6 +6,8 @@ import { renderDetailsState } from "./details-view.js";
 import { requireElement } from "./dom.js";
 import { isAbortError, NotFoundError } from "./errors.js";
 import { describeError } from "./load-state.js";
+import { showPageNotice } from "./notice.js";
+showPageNotice(requireElement("#details-notice", HTMLParagraphElement));
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), pageUrl.search);
 const regions = {

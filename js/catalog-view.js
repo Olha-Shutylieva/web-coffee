@@ -2,13 +2,13 @@ import { emptyCatalogMessage, renderCatalog } from "./catalog.js";
 import { formatFilterCategory, formatFoundCount } from "./format.js";
 const SKELETON_COUNT = 6;
 const LOADING_MESSAGE = "Завантаження…";
-export function renderCatalogState(view, state, filter) {
+export function renderCatalogState(view, state, filter, total = 0) {
     switch (state.status) {
         case "loading":
             showLoading(view);
             break;
         case "success":
-            showSuccess(view, state.data, filter);
+            showSuccess(view, state.data, filter, total);
             break;
         case "empty":
             showEmpty(view, filter);
@@ -30,19 +30,19 @@ function showLoading(view) {
     view.status.textContent = LOADING_MESSAGE;
     view.list.replaceChildren(...Array.from({ length: SKELETON_COUNT }, () => createSkeleton()));
 }
-function showSuccess(view, items, filter) {
+function showSuccess(view, items, filter, total) {
     view.empty.hidden = true;
     view.error.hidden = true;
     view.list.hidden = false;
     view.list.removeAttribute("aria-busy");
-    const count = renderCatalog(view.list, items, view.template, view.pageHref, {
+    renderCatalog(view.list, items, view.template, view.pageHref, {
         query: filter.query,
         category: filter.category,
         categoryLabel: formatFilterCategory(filter.category),
         catalogEmpty: false,
         formId: view.formId,
     });
-    view.status.textContent = formatFoundCount(count);
+    view.status.textContent = formatFoundCount(total);
 }
 function showEmpty(view, filter) {
     const catalogEmpty = filter.query.trim() === "" && filter.category === "all";
