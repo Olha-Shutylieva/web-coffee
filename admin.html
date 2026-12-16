@@ -131,6 +131,7 @@
     <section aria-labelledby="add-title">
       <h2 id="add-title">Додати позицію</h2>
       <div id="add-errors" class="form-errors" tabindex="-1" hidden></div>
+      <p id="add-status" class="form__status" role="status"></p>
       <form class="form" id="add-item" action="admin.html" method="get">
         <fieldset class="form__group">
           <legend class="form__legend">Основні дані</legend>
@@ -223,7 +224,7 @@
         </fieldset>
 
         <p class="form__actions">
-          <button class="button button--primary" type="submit">Додати</button>
+          <button class="button button--primary" type="submit">Зберегти</button>
           <button class="button button--secondary" type="reset">Очистити</button>
         </p>
       </form>
@@ -295,7 +296,7 @@
     </p>
   </footer>
   <script src="js/file-drop.js"></script>
-  <script type="module" src="js/admin-page.js"></script>
+  <script type="module" src="js/create-page.js"></script>
 </body>
 
 </html>
