@@ -97,6 +97,16 @@
 
       <p class="catalog__count visually-hidden" role="status" aria-live="polite">Завантаження…</p>
 
+      <div id="catalog-error" class="catalog__state" role="alert" hidden>
+        <p id="catalog-error-message"></p>
+        <button class="button button--secondary" id="catalog-retry" type="button">Спробувати ще раз</button>
+      </div>
+
+      <div id="catalog-empty" class="catalog__state" hidden>
+        <p id="catalog-empty-message"></p>
+        <button class="button button--secondary" id="catalog-empty-reset" type="reset" form="catalog-filters">Скинути фільтри</button>
+      </div>
+
       <noscript>
         <p>Щоб побачити меню, увімкніть JavaScript.</p>
       </noscript>

@@ -1,6 +1,6 @@
 import { handleCatalogClick, updateFavoriteCount } from "./actions.js";
 import { createCard } from "./card.js";
-import { type CatalogElements, loadCatalog } from "./catalog-loader.js";
+import { type CatalogView, loadCatalog } from "./catalog-loader.js";
 import { debounce } from "./debounce.js";
 import { requireElement } from "./dom.js";
 import { formDataToItem, itemForCard, todayIso, type DraftItem } from "./form-data.js";
@@ -30,10 +30,16 @@ const counter = requireElement(".favorites", HTMLParagraphElement);
 const form = requireElement("#catalog-filters", HTMLFormElement);
 const status = requireElement(".catalog__count", HTMLParagraphElement);
 const resetSort = requireElement("[data-action='reset-sort']", HTMLButtonElement, form);
-const catalog: CatalogElements = {
+const catalog: CatalogView = {
   list,
   template,
   status,
+  empty: requireElement("#catalog-empty", HTMLDivElement),
+  emptyMessage: requireElement("#catalog-empty-message", HTMLParagraphElement),
+  emptyReset: requireElement("#catalog-empty-reset", HTMLButtonElement),
+  error: requireElement("#catalog-error", HTMLDivElement),
+  errorMessage: requireElement("#catalog-error-message", HTMLParagraphElement),
+  retry: requireElement("#catalog-retry", HTMLButtonElement),
   pageHref: document.baseURI,
   formId: form.id,
 };
@@ -98,6 +104,10 @@ form.addEventListener("submit", (event) => {
 
 form.addEventListener("reset", () => {
   publish({ ...DEFAULT_STATE });
+});
+
+catalog.retry.addEventListener("click", () => {
+  publish(readFilterState(new FormData(form)));
 });
 
 list.addEventListener("click", (event) => {
