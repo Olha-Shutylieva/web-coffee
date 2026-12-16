@@ -48,7 +48,9 @@
 
     <h1 id="edit-title">Редагування позиції</h1>
     <p>Якщо скрипт завантажився, форма заповнюється даними позиції з адреси. Кнопка «Скасувати зміни» повертає ці дані, а не порожні поля.</p>
-    <p id="edit-missing" hidden>Позицію не знайдено. <a href="admin.html">Повернутися до адміністрування</a></p>
+    <p id="edit-missing" hidden>Позицію не знайдено. <a href="index.html">До каталогу</a></p>
+    <p id="edit-status" class="form__status" role="status"></p>
+    <button class="button button--secondary" id="edit-retry" type="button" hidden>Спробувати ще раз</button>
 
     <div id="edit-errors" class="form-errors" tabindex="-1" hidden></div>
     <form class="form" id="edit-item" action="admin-edit.html" method="get">
@@ -148,6 +150,7 @@
       <p class="form__actions">
         <button class="button button--primary" type="submit">Зберегти зміни</button>
         <button class="button button--secondary" type="reset">Скасувати зміни</button>
+        <button class="button button--secondary" id="delete-item" type="button">Видалити</button>
         <a class="button button--secondary" href="admin.html">Повернутися до адміністрування</a>
       </p>
     </form>
@@ -217,8 +220,18 @@
       <small>© 2026 Кав'ярня.</small>
     </p>
   </footer>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <form method="dialog">
+        <h2 id="delete-title">Видалити позицію?</h2>
+        <p>Цю дію не можна скасувати.</p>
+        <p class="form__actions">
+          <button class="button button--secondary" value="cancel">Скасувати</button>
+          <button class="button button--primary" value="confirm">Видалити</button>
+        </p>
+      </form>
+    </dialog>
   <script src="js/file-drop.js"></script>
-  <script type="module" src="js/admin-edit-page.js"></script>
+  <script type="module" src="js/edit-page.js"></script>
 </body>
 
 </html>
