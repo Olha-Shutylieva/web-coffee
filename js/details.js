@@ -44,7 +44,7 @@ export function renderDetails(regions, content) {
             regions.related.hidden = true;
             document.title = "Не вдалося завантажити позицію – Кав'ярня";
             regions.crumb.textContent = "Помилка";
-            regions.container.replaceChildren(createFailure());
+            regions.container.replaceChildren(createFailure(content.message, content.canRetry));
             break;
         default: {
             const unreachable = content;
@@ -278,14 +278,25 @@ function createReview(review) {
     item.append(author, comment, date);
     return item;
 }
-function createFailure() {
+function createFailure(message, canRetry) {
     const article = document.createElement("article");
     article.className = "item";
     const title = document.createElement("h1");
     title.textContent = "Не вдалося завантажити позицію";
-    const message = document.createElement("p");
-    message.textContent = "Сервіс тимчасово недоступний. Оновіть сторінку або поверніться до каталогу.";
-    article.append(title, message, createBackLink());
+    const text = document.createElement("p");
+    text.textContent = message;
+    article.append(title, text);
+    if (canRetry) {
+        const actions = document.createElement("p");
+        const retry = document.createElement("button");
+        retry.className = "button button--secondary";
+        retry.type = "button";
+        retry.dataset.action = "retry";
+        retry.textContent = "Спробувати ще раз";
+        actions.append(retry);
+        article.append(actions);
+    }
+    article.append(createBackLink());
     return article;
 }
 function createBackLink() {

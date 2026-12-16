@@ -1,7 +1,9 @@
+import { renderDetailsState } from "./details-view.js";
 import { isAbortError, NotFoundError } from "./errors.js";
 import { loadDetails } from "./details-loader.js";
-import { readItemId, renderDetails } from "./details.js";
+import { readItemId } from "./details.js";
 import { requireElement } from "./dom.js";
+import { describeError } from "./load-state.js";
 import { createMockService, readMockOptions } from "./mock-service.js";
 const service = createMockService(readMockOptions(window.location.search));
 const regions = {
@@ -20,23 +22,23 @@ window.addEventListener("pagehide", () => {
 });
 const id = readItemId(window.location.search);
 if (id === null) {
-    renderDetails(regions, { status: "not-found" });
+    renderDetailsState(regions, { status: "not-found" }, () => undefined);
 }
 else {
     void openDetails(id);
 }
 async function openDetails(itemId) {
-    renderDetails(regions, { status: "loading" });
+    renderDetailsState(regions, { status: "loading" }, reload);
     const started = performance.now();
     try {
         const data = await loadDetails(service, itemId, controller.signal);
         logElapsed(started);
-        renderDetails(regions, {
+        renderDetailsState(regions, {
             status: "found",
             item: data.item,
             reviews: data.reviews,
             related: data.related,
-        });
+        }, reload);
     }
     catch (error) {
         if (isAbortError(error) && controller.signal.aborted) {
@@ -44,11 +46,19 @@ async function openDetails(itemId) {
         }
         logElapsed(started);
         if (error instanceof NotFoundError) {
-            renderDetails(regions, { status: "not-found" });
+            renderDetailsState(regions, { status: "not-found" }, reload);
             return;
         }
         console.error(error);
-        renderDetails(regions, { status: "error" });
+        const info = describeError(error);
+        renderDetailsState(regions, {
+            status: "error",
+            message: info.message,
+            canRetry: info.canRetry,
+        }, reload);
+    }
+    function reload() {
+        void openDetails(itemId);
     }
 }
 function logElapsed(started) {
