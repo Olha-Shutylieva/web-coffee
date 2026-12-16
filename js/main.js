@@ -1,6 +1,7 @@
 import { handleCatalogClick, updateFavoriteCount } from "./actions.js";
 import { startCatalog } from "./catalog-page.js";
 import { readDataSource } from "./config.js";
+import { bindCreateForm } from "./create-form.js";
 import { createService } from "./create-service.js";
 import { requireElement } from "./dom.js";
 const pageUrl = new URL(window.location.href);
@@ -30,5 +31,11 @@ startCatalog(service, {
 });
 list.addEventListener("click", (event) => {
     handleCatalogClick(event, list, counter);
+});
+bindCreateForm({
+    form: requireElement("#catalog-add", HTMLFormElement),
+    summary: requireElement("#catalog-add-errors", HTMLDivElement),
+    status: requireElement("#catalog-add-status", HTMLParagraphElement),
+    service,
 });
 //# sourceMappingURL=main.js.map

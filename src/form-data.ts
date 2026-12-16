@@ -54,6 +54,22 @@ export function formDataToItem(data: FormData, context: ItemFormContext): ParseR
   };
 }
 
+export function toNewItem(item: DraftItem, image: string): NewItem {
+  return {
+    title: item.title,
+    sku: item.sku,
+    image: item.image ?? image,
+    imageAlt: item.imageAlt,
+    category: item.category,
+    price: item.price,
+    volume: item.volume,
+    addedAt: item.addedAt,
+    description: item.description,
+    inStock: item.inStock,
+    sizes: item.sizes,
+  };
+}
+
 export function itemForCard(item: DraftItem): Item {
   return {
     ...item,

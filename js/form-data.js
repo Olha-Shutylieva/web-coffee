@@ -32,6 +32,21 @@ export function formDataToItem(data, context) {
         },
     };
 }
+export function toNewItem(item, image) {
+    return {
+        title: item.title,
+        sku: item.sku,
+        image: item.image ?? image,
+        imageAlt: item.imageAlt,
+        category: item.category,
+        price: item.price,
+        volume: item.volume,
+        addedAt: item.addedAt,
+        description: item.description,
+        inStock: item.inStock,
+        sizes: item.sizes,
+    };
+}
 export function itemForCard(item) {
     return {
         ...item,
