@@ -1,5 +1,6 @@
 import { ServiceError } from "./errors.js";
 import { isCategory } from "./guards.js";
+import type { Page } from "./types/catalog-query.js";
 import { SIZE_UNITS, type Item, type Portion, type SizeUnit } from "./types/item.js";
 import type { Review } from "./types/review.js";
 
@@ -79,4 +80,46 @@ export function parseOne<T>(
     throw new ServiceError("Відповідь сервісу має неочікувану форму");
   }
   return data;
+}
+
+interface PageResponse {
+  first: number | null;
+  prev: number | null;
+  pages: number;
+  items: number;
+  data: unknown[];
+}
+
+function isPageLink(value: unknown): value is number | null {
+  return value === null || (typeof value === "number" && Number.isInteger(value) && value >= 1);
+}
+
+export function isPageResponse(value: unknown): value is PageResponse {
+  if (!isRecord(value) || !Array.isArray(value.data)) {
+    return false;
+  }
+  return isFiniteNumber(value.pages)
+    && isFiniteNumber(value.items)
+    && isPageLink(value.first)
+    && isPageLink(value.prev);
+}
+
+export function parsePageResponse(json: string): Page<Item> | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  if (!isPageResponse(data)) {
+    return null;
+  }
+  const page = data.prev === null ? (data.first ?? 1) : data.prev + 1;
+  const rows: readonly unknown[] = data.data;
+  return {
+    data: rows.filter(isItem),
+    page,
+    pages: data.pages,
+    total: data.items,
+  };
 }
