@@ -1,4 +1,6 @@
-import type { Category, Item } from "./types/item.js";
+import type { CatalogQuery, Page } from "./types/catalog-query.js";
+import type { Category, Item, NewItem } from "./types/item.js";
+import type { MenuItemPatch } from "./types/menu-item-patch.js";
 import type { Review } from "./types/review.js";
 
 export interface MenuService {
@@ -12,5 +14,9 @@ export interface MenuService {
     query: string,
     signal?: AbortSignal,
   ): Promise<readonly Item[]>;
+  getPage(query: CatalogQuery, signal?: AbortSignal): Promise<Page<Item>>;
+  createItem(item: NewItem, signal?: AbortSignal): Promise<Item>;
+  updateItem(id: string, patch: MenuItemPatch, signal?: AbortSignal): Promise<Item>;
+  deleteItem(id: string, signal?: AbortSignal): Promise<Item>;
   getReviews(itemId: string, signal?: AbortSignal): Promise<readonly Review[]>;
 }
