@@ -133,47 +133,47 @@
     color-scheme: light dark;
 
     /* Тло сторінки, як кремове поле пошуку в макеті. */
-    --color-bg: #f5f1e8;
+    --color-bg: light-dark(#f5f1e8, #121820);
 
     /* Колір тла карток, шапки, полів і панелей. */
-    --color-surface: #ffffff;
+    --color-surface: light-dark(#ffffff, #1c2636);
 
     /* Основний текст: темно-синій з макета. */
-    --color-text: #1b2a4a;
+    --color-text: light-dark(#1b2a4a, #f3f6fb);
 
     /* Описи карток і другорядний текст. */
-    --color-text-muted: #3a4c6f;
+    --color-text-muted: light-dark(#3a4c6f, #c5d0e4);
 
     /* Об'єм, плейсхолдер. Світліший за опис, але читається на білому й кремовому. */
-    --color-faint: #6f675c;
+    --color-faint: light-dark(#6f675c, #a8b4c8);
 
     /*
       Акцент кнопок, ціни й посилань.
       У макеті заливка #e8732a; тут на крок темніше, бо білий підпис 14px
       і помаранчева ціна мають контраст щонайменше 4.5:1.
     */
-    --color-accent: #b85412;
+    --color-accent: light-dark(#b85412, #f0a36a);
 
     /* Акцент у стані наведення. */
-    --color-accent-hover: #9a460e;
+    --color-accent-hover: light-dark(#9a460e, #ffc89a);
 
     /* Текст і значки поверх акцентного тла. */
-    --color-on-accent: #ffffff;
+    --color-on-accent: light-dark(#ffffff, #1b120c);
 
     /* Рамки полів і карток. Світліші за попередні, контраст із білим понад 3:1. */
-    --color-border: #8a8174;
+    --color-border: light-dark(#8a8174, #9aa6ba);
 
     /* Кільце фокуса клавіатури. */
-    --color-focus: #0c4a8a;
+    --color-focus: light-dark(#0c4a8a, #b7dcff);
 
     /* Рамка й позначка некоректного поля. */
-    --color-error: #a11d16;
+    --color-error: light-dark(#a11d16, #ffb4a8);
 
     /* «Є в наявності»: зелений з макета. */
-    --color-success: #2e7d32;
+    --color-success: light-dark(#2e7d32, #8fd49a);
 
     /* Тло бейджів, поля пошуку й зебри таблиці. */
-    --color-row: #f5f1e8;
+    --color-row: light-dark(#f5f1e8, #243044);
 
     /* Інтерфейс: Inter, як у макеті. */
     --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -184,11 +184,11 @@
     */
     --font-heading: Literata, Georgia, "Palatino Linotype", "Times New Roman", serif;
 
-    /* Шкала відступів. */
+    /* Шкала відступів. Великі кроки пливуть між вузьким і широким вікном. */
     --space-xs: 0.25rem;
     --space-s: 0.5rem;
-    --space-m: 1rem;
-    --space-l: 2rem;
+    --space-m: clamp(0.75rem, 0.6rem + 0.6vw, 1rem);
+    --space-l: clamp(1rem, 0.6rem + 1.6vw, 2rem);
 
     /* Спільна висота полів, списків і кнопок в одному ряду. */
     --control-size: 2.75rem;
@@ -199,7 +199,7 @@
     --radius-l: 2rem;
 
     /* Тіні карток та елементів інтерфейсу. */
-    --shadow-card: 0 8px 24px rgb(36 32 27 / 0.07);
+    --shadow-card: 0 8px 24px light-dark(rgb(36 32 27 / 0.07), rgb(0 0 0 / 0.35));
   }
 
   /* Типографіка документа. */
@@ -226,18 +226,18 @@
   }
 
   h1 {
-    font-size: 2.25rem;
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
     margin-block: 0 var(--space-m);
     overflow-wrap: anywhere;
   }
 
   h2 {
-    font-size: 1.625rem;
+    font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem);
     margin-block: var(--space-l) var(--space-s);
   }
 
   h3 {
-    font-size: 1.25rem;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.25rem);
     margin-block: var(--space-m) var(--space-s);
   }
 
@@ -303,28 +303,6 @@
     font-style: normal;
   }
 
-  /*
-    Темна тема. Ті самі токени, що й у світлій темі.
-    Перемикання лише за системним налаштуванням prefers-color-scheme.
-  */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #121820;
-      --color-surface: #1c2636;
-      --color-text: #f3f6fb;
-      --color-text-muted: #c5d0e4;
-      --color-faint: #a8b4c8;
-      --color-accent: #f0a36a;
-      --color-accent-hover: #ffc89a;
-      --color-on-accent: #1b120c;
-      --color-border: #9aa6ba;
-      --color-focus: #b7dcff;
-      --color-error: #ffb4a8;
-      --color-success: #8fd49a;
-      --color-row: #243044;
-      --shadow-card: 0 8px 24px rgb(0 0 0 / 0.35);
-    }
-  }
 }
 
 /* ==========================================================================
