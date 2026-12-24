@@ -256,8 +256,10 @@
     color: var(--color-accent);
   }
 
-  a:hover {
-    color: var(--color-accent-hover);
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent-hover);
+    }
   }
 
   :focus-visible {
@@ -303,6 +305,11 @@
     font-style: normal;
   }
 
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+  }
 }
 
 /* ==========================================================================
@@ -412,13 +419,18 @@
     transition: transform 0.25s ease;
   }
 
-  .site-header__logo:hover img {
-    transform: scale(1.08) rotate(-4deg);
-  }
-
-  .site-header__logo:hover,
   .site-header__logo:visited {
     color: var(--color-text);
+  }
+
+  @media (hover: hover) {
+    .site-header__logo:hover img {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .site-header__logo:hover {
+      color: var(--color-text);
+    }
   }
 
   .site-header__menu-button {
@@ -528,11 +540,6 @@
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .site-nav__link:hover,
-  .site-footer__link:hover {
-    background: var(--color-row);
-  }
-
   .site-nav__link[aria-current="page"],
   .site-footer__link[aria-current="page"] {
     border-color: var(--color-accent);
@@ -541,10 +548,17 @@
     font-weight: 600;
   }
 
-  .site-nav__link[aria-current="page"]:hover,
-  .site-footer__link[aria-current="page"]:hover {
-    background: var(--color-accent-hover);
-    color: var(--color-on-accent);
+  @media (hover: hover) {
+    .site-nav__link:hover,
+    .site-footer__link:hover {
+      background: var(--color-row);
+    }
+
+    .site-nav__link[aria-current="page"]:hover,
+    .site-footer__link[aria-current="page"]:hover {
+      background: var(--color-accent-hover);
+      color: var(--color-on-accent);
+    }
   }
 
   /*
@@ -642,10 +656,12 @@
     color: var(--color-on-accent);
   }
 
-  .button--primary:hover {
-    border-color: var(--color-accent-hover);
-    background: var(--color-accent-hover);
-    color: var(--color-on-accent);
+  @media (hover: hover) {
+    .button--primary:hover {
+      border-color: var(--color-accent-hover);
+      background: var(--color-accent-hover);
+      color: var(--color-on-accent);
+    }
   }
 
   .button--primary:visited {
@@ -658,10 +674,12 @@
     color: var(--color-text-muted);
   }
 
-  .button--secondary:hover,
-  .button--secondary:visited:hover {
-    background: var(--color-row);
-    color: var(--color-text);
+  @media (hover: hover) {
+    .button--secondary:hover,
+    .button--secondary:visited:hover {
+      background: var(--color-row);
+      color: var(--color-text);
+    }
   }
 
   .button--secondary:visited {
@@ -821,8 +839,9 @@
   }
 
   /*
-    Каркас каталогу. На вузькому екрані один стовпець у порядку розмітки.
-    З 64rem фільтри стоять ліворуч від списку.
+    Панель фільтрів. align-items: flex-end вирівнює поля по нижньому краю
+    поперечної осі, тож підписи різної висоти не зсувають контроли.
+    flex-wrap: wrap складає пошук, сортування і категорії в кілька рядів.
   */
   .catalog {
     display: grid;
@@ -880,11 +899,6 @@
     }
   }
 
-  /*
-    Панель фільтрів. align-items: flex-end вирівнює поля по нижньому краю
-    поперечної осі, тож підписи різної висоти не зсувають контроли.
-    flex-wrap: wrap складає пошук, сортування і категорії в кілька рядів.
-  */
   .filters {
     display: flex;
     flex-wrap: wrap;
@@ -953,8 +967,10 @@
     cursor: pointer;
   }
 
-  .filters__reset:hover {
-    color: var(--color-accent-hover);
+  @media (hover: hover) {
+    .filters__reset:hover {
+      color: var(--color-accent-hover);
+    }
   }
 
   .filters__reset:focus-visible {
@@ -1030,10 +1046,12 @@
     cursor: pointer;
   }
 
-  .chip:hover {
-    border-color: var(--color-accent);
-    background: var(--color-row);
-    color: var(--color-accent);
+  @media (hover: hover) {
+    .chip:hover {
+      border-color: var(--color-accent);
+      background: var(--color-row);
+      color: var(--color-accent);
+    }
   }
 
   /* Поле лишається в дереві доступності: його не ховають через display: none. */
@@ -1052,10 +1070,12 @@
     color: var(--color-on-accent);
   }
 
-  .chip:has(.chip__input:checked):hover {
-    border-color: var(--color-accent-hover);
-    background: var(--color-accent-hover);
-    color: var(--color-on-accent);
+  @media (hover: hover) {
+    .chip:has(.chip__input:checked):hover {
+      border-color: var(--color-accent-hover);
+      background: var(--color-accent-hover);
+      color: var(--color-on-accent);
+    }
   }
 
   .chip:has(.chip__input:focus-visible) {
@@ -1182,18 +1202,22 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgb(36 32 27 / 0.12);
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgb(36 32 27 / 0.12);
+    }
   }
 
   .card--skeleton {
     pointer-events: none;
   }
 
-  .card--skeleton:hover {
-    transform: none;
-    box-shadow: var(--shadow-card);
+  @media (hover: hover) {
+    .card--skeleton:hover {
+      transform: none;
+      box-shadow: var(--shadow-card);
+    }
   }
 
   .card--skeleton .card__media {
@@ -1245,8 +1269,10 @@
     opacity: 0.88;
   }
 
-  .card:has(.status--unavailable):hover {
-    transform: none;
+  @media (hover: hover) {
+    .card:has(.status--unavailable):hover {
+      transform: none;
+    }
   }
 
   /* Однакове співвідношення сторін у всіх картках; cover обрізає, а не розтягує. */
@@ -1281,8 +1307,10 @@
     transition: transform 0.3s ease;
   }
 
-  .card:hover .card__media img {
-    transform: scale(1.04);
+  @media (hover: hover) {
+    .card:hover .card__media img {
+      transform: scale(1.04);
+    }
   }
 
   .card__title {
@@ -1297,14 +1325,18 @@
   }
 
   .card__title-link {
+    display: inline-block;
+    min-block-size: 1.5rem;
     color: var(--color-text);
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
-  .card__title-link:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
+  @media (hover: hover) {
+    .card__title-link:hover {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
   }
 
   /* Збіг пошуку. Темний текст на жовтому тлі лишається контрастним і в темній темі. */
@@ -1403,9 +1435,11 @@
     cursor: pointer;
   }
 
-  .card__icon:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+  @media (hover: hover) {
+    .card__icon:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
   }
 
   .card__icon svg {
@@ -1542,6 +1576,14 @@
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .toc__list a,
+  .breadcrumbs a,
+  .item a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
   }
 
   .item-photo,
@@ -1747,8 +1789,10 @@
     background: var(--color-row);
   }
 
-  .data-table tbody tr:hover {
-    background: var(--color-row);
+  @media (hover: hover) {
+    .data-table tbody tr:hover {
+      background: var(--color-row);
+    }
   }
 
   .data-table__number {
@@ -1953,10 +1997,16 @@
     cursor: pointer;
   }
 
-  .dropzone:hover,
   .dropzone--over {
     border-color: var(--color-accent);
     background: var(--color-row);
+  }
+
+  @media (hover: hover) {
+    .dropzone:hover {
+      border-color: var(--color-accent);
+      background: var(--color-row);
+    }
   }
 
   .dropzone:focus-within {
@@ -2018,8 +2068,17 @@
     accent-color: var(--color-accent);
   }
 
+  .form input[type="checkbox"],
+  .form input[type="radio"] {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+  }
+
   .form input[type="range"] {
     inline-size: 100%;
+    min-block-size: 1.5rem;
     padding: 0;
   }
 
@@ -2192,8 +2251,10 @@
     text-decoration: none;
   }
 
-  .pagination a:hover {
-    border-color: var(--color-accent);
+  @media (hover: hover) {
+    .pagination a:hover {
+      border-color: var(--color-accent);
+    }
   }
 
   .pagination a:focus-visible,
@@ -2223,6 +2284,31 @@
 
   #delete-dialog h2 {
     margin-block-start: 0;
+  }
+
+  @media (pointer: coarse) {
+    .chip,
+    .card__footer button,
+    .card__icon,
+    .site-nav__link,
+    .site-footer__link,
+    .site-header__menu-button,
+    .pagination a,
+    .pagination [aria-current="page"],
+    .form input[type="checkbox"],
+    .form input[type="radio"],
+    .form input[type="range"] {
+      min-block-size: 2.75rem;
+    }
+
+    .form input[type="checkbox"],
+    .form input[type="radio"] {
+      min-inline-size: 2.75rem;
+    }
+
+    .card__icon {
+      inline-size: 2.75rem;
+    }
   }
 }
 
