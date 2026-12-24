@@ -1,5 +1,13 @@
 import { createCard } from "./card.js";
 import {
+  SQUARE_SIZES,
+  SQUARE_WIDTHS,
+  WIDE_SIZES,
+  WIDE_WIDTHS,
+  buildCropPath,
+  buildCropSrcset,
+} from "./images.js";
+import {
   formatAvailability,
   formatCategory,
   formatDate,
@@ -188,14 +196,34 @@ function createPhoto(item: Item): HTMLElement {
   heading.textContent = "Фото";
 
   const figure = document.createElement("figure");
+  const picture = document.createElement("picture");
+
+  const wide = document.createElement("source");
+  wide.media = "(width >= 40rem)";
+  wide.type = "image/webp";
+  wide.srcset = buildCropSrcset(item.id, "wide", WIDE_WIDTHS);
+  wide.sizes = WIDE_SIZES;
+  wide.width = 960;
+  wide.height = 540;
+
+  const square = document.createElement("source");
+  square.type = "image/webp";
+  square.srcset = buildCropSrcset(item.id, "square", SQUARE_WIDTHS);
+  square.sizes = SQUARE_SIZES;
+  square.width = 480;
+  square.height = 480;
+
   const image = document.createElement("img");
-  image.src = `images/${item.image}`;
+  image.src = buildCropPath(item.id, "square", 480);
   image.alt = item.imageAlt;
-  image.width = 640;
-  image.height = 420;
+  image.width = 480;
+  image.height = 480;
+  image.fetchPriority = "high";
+
+  picture.append(wide, square, image);
   const caption = document.createElement("figcaption");
   caption.textContent = item.imageAlt;
-  figure.append(image, caption);
+  figure.append(picture, caption);
 
   section.append(heading, figure);
   return section;
