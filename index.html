@@ -40,7 +40,7 @@
     </search>
   </header>
 
-  <main class="page" id="content">
+  <main class="page page--catalog" id="content">
     <section class="catalog" id="menu" aria-labelledby="menu-title">
       <h1 id="menu-title" tabindex="-1">Меню кав'ярні</h1>
       <p id="catalog-notice" class="notice" role="status"></p>
@@ -96,6 +96,7 @@
         </fieldset>
       </form>
 
+      <div class="catalog__main">
       <p class="catalog__count visually-hidden" role="status" aria-live="polite">Завантаження…</p>
 
       <div id="catalog-error" class="catalog__state" role="alert" hidden>
@@ -159,6 +160,7 @@
 
       <ul class="catalog__list" aria-busy="true"></ul>
       <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden></nav>
+      </div>
     </section>
 
     <section id="add" aria-labelledby="add-title">
