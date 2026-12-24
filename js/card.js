@@ -1,5 +1,6 @@
 import { requireElement } from "./dom.js";
 import { buildDetailsUrl, formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
+import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset, } from "./images.js";
 export function createCard(item, template, pageHref) {
     const fragment = document.importNode(template.content, true);
     const card = requireElement(".card", HTMLElement, fragment);
@@ -9,7 +10,12 @@ export function createCard(item, template, pageHref) {
     link.href = buildDetailsUrl(item.id, pageHref);
     link.textContent = item.title;
     const image = requireElement("img", HTMLImageElement, card);
-    image.src = `images/${item.image}`;
+    image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+    image.sizes = CARD_SIZES;
+    image.width = 640;
+    image.height = 420;
+    image.loading = "lazy";
+    image.src = buildImagePath(item.id, 640);
     image.alt = item.imageAlt;
     const description = requireElement(".card__description-text", HTMLSpanElement, card);
     description.id = `description-${item.id}`;

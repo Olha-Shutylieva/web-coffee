@@ -8,6 +8,12 @@ import {
   formatQuantity,
   volumeUnit,
 } from "./format.js";
+import {
+  CARD_SIZES,
+  IMAGE_WIDTHS,
+  buildImagePath,
+  buildSrcset,
+} from "./images.js";
 import type { Item } from "./types/item.js";
 
 export function createCard(
@@ -25,7 +31,12 @@ export function createCard(
   link.textContent = item.title;
 
   const image = requireElement("img", HTMLImageElement, card);
-  image.src = `images/${item.image}`;
+  image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+  image.sizes = CARD_SIZES;
+  image.width = 640;
+  image.height = 420;
+  image.loading = "lazy";
+  image.src = buildImagePath(item.id, 640);
   image.alt = item.imageAlt;
 
   const description = requireElement(".card__description-text", HTMLSpanElement, card);
