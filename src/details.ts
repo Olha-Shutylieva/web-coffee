@@ -94,7 +94,7 @@ function hideStatus(regions: DetailsRegions): void {
 function renderRelated(regions: DetailsRegions, related: readonly Item[]): void {
   const cards = related.slice(0, 3).map((item) => {
     const entry = document.createElement("li");
-    entry.className = "catalog__item";
+    entry.className = "catalog__item related__item";
     entry.append(createCard(item, regions.template, regions.pageHref));
     return entry;
   });
