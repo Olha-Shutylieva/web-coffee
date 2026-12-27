@@ -1,6 +1,7 @@
 import { createCard } from "./card.js";
 import { SQUARE_SIZES, SQUARE_WIDTHS, WIDE_SIZES, WIDE_WIDTHS, buildCropPath, buildCropSrcset, } from "./images.js";
 import { formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
+import { detailsItemDescription, updateDetailsMetadata, } from "./page-meta.js";
 export function readItemId(search) {
     const value = new URLSearchParams(search).get("id");
     if (value === null) {
@@ -18,7 +19,7 @@ export function renderDetails(regions, content) {
             regions.container.setAttribute("aria-busy", "true");
             regions.container.replaceChildren();
             regions.heading.textContent = "Завантаження позиції";
-            document.title = "Завантаження… – Кав'ярня";
+            updateDetailsMetadata("Завантаження… – Кав'ярня", "Завантаження позиції меню кав'ярні.", "details.html");
             regions.crumb.textContent = "Завантаження…";
             break;
         case "found":
@@ -26,7 +27,7 @@ export function renderDetails(regions, content) {
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = false;
             regions.heading.textContent = content.item.title;
-            document.title = `${content.item.title} – Кав'ярня`;
+            updateDetailsMetadata(`${content.item.title} – Кав'ярня`, detailsItemDescription(content.item), `details.html?id=${encodeURIComponent(content.item.id)}`);
             regions.crumb.textContent = content.item.title;
             regions.container.replaceChildren(createItemView(content.item, content.reviews));
             renderRelated(regions, content.related);
@@ -37,7 +38,7 @@ export function renderDetails(regions, content) {
             regions.review.hidden = true;
             regions.related.hidden = true;
             regions.heading.textContent = "Позицію не знайдено";
-            document.title = "Позицію не знайдено – Кав'ярня";
+            updateDetailsMetadata("Позицію не знайдено – Кав'ярня", "Позицію меню кав'ярні не знайдено. Поверніться до каталогу й оберіть інший напій або десерт.", "details.html");
             regions.crumb.textContent = "Позицію не знайдено";
             regions.container.replaceChildren(createNotFound());
             break;
@@ -47,7 +48,7 @@ export function renderDetails(regions, content) {
             regions.review.hidden = true;
             regions.related.hidden = true;
             regions.heading.textContent = "Не вдалося завантажити позицію";
-            document.title = "Не вдалося завантажити позицію – Кав'ярня";
+            updateDetailsMetadata("Не вдалося завантажити позицію – Кав'ярня", "Не вдалося завантажити позицію меню кав'ярні. Спробуйте ще раз або поверніться до каталогу.", "details.html");
             regions.crumb.textContent = "Помилка";
             regions.container.replaceChildren(createFailure(content.message, content.canRetry));
             break;
