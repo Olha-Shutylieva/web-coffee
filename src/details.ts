@@ -19,6 +19,7 @@ import {
   detailsItemDescription,
   updateDetailsMetadata,
 } from "./page-meta.js";
+import { applyItemJsonLd } from "./structured-data.js";
 import type { Item, Portion } from "./types/item.js";
 import type { Review } from "./types/review.js";
 
@@ -57,6 +58,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.related.hidden = true;
       regions.container.setAttribute("aria-busy", "true");
       regions.container.replaceChildren();
+      applyItemJsonLd(null);
       regions.heading.textContent = "Завантаження позиції";
       updateDetailsMetadata(
         "Завантаження… – Кав'ярня",
@@ -77,6 +79,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       );
       regions.crumb.textContent = content.item.title;
       regions.container.replaceChildren(createItemView(content.item, content.reviews));
+      applyItemJsonLd(content.item);
       renderRelated(regions, content.related);
       break;
     case "not-found":
@@ -84,6 +87,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.container.removeAttribute("aria-busy");
       regions.review.hidden = true;
       regions.related.hidden = true;
+      applyItemJsonLd(null);
       regions.heading.textContent = "Позицію не знайдено";
       updateDetailsMetadata(
         "Позицію не знайдено – Кав'ярня",
@@ -98,6 +102,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.container.removeAttribute("aria-busy");
       regions.review.hidden = true;
       regions.related.hidden = true;
+      applyItemJsonLd(null);
       regions.heading.textContent = "Не вдалося завантажити позицію";
       updateDetailsMetadata(
         "Не вдалося завантажити позицію – Кав'ярня",

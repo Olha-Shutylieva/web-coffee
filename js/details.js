@@ -2,6 +2,7 @@ import { createCard } from "./card.js";
 import { SQUARE_SIZES, SQUARE_WIDTHS, WIDE_SIZES, WIDE_WIDTHS, buildCropPath, buildCropSrcset, } from "./images.js";
 import { formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
 import { detailsItemDescription, updateDetailsMetadata, } from "./page-meta.js";
+import { applyItemJsonLd } from "./structured-data.js";
 export function readItemId(search) {
     const value = new URLSearchParams(search).get("id");
     if (value === null) {
@@ -18,6 +19,7 @@ export function renderDetails(regions, content) {
             regions.related.hidden = true;
             regions.container.setAttribute("aria-busy", "true");
             regions.container.replaceChildren();
+            applyItemJsonLd(null);
             regions.heading.textContent = "Завантаження позиції";
             updateDetailsMetadata("Завантаження… – Кав'ярня", "Завантаження позиції меню кав'ярні.", "details.html");
             regions.crumb.textContent = "Завантаження…";
@@ -30,6 +32,7 @@ export function renderDetails(regions, content) {
             updateDetailsMetadata(`${content.item.title} – Кав'ярня`, detailsItemDescription(content.item), `details.html?id=${encodeURIComponent(content.item.id)}`);
             regions.crumb.textContent = content.item.title;
             regions.container.replaceChildren(createItemView(content.item, content.reviews));
+            applyItemJsonLd(content.item);
             renderRelated(regions, content.related);
             break;
         case "not-found":
@@ -37,6 +40,7 @@ export function renderDetails(regions, content) {
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = true;
             regions.related.hidden = true;
+            applyItemJsonLd(null);
             regions.heading.textContent = "Позицію не знайдено";
             updateDetailsMetadata("Позицію не знайдено – Кав'ярня", "Позицію меню кав'ярні не знайдено. Поверніться до каталогу й оберіть інший напій або десерт.", "details.html");
             regions.crumb.textContent = "Позицію не знайдено";
@@ -47,6 +51,7 @@ export function renderDetails(regions, content) {
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = true;
             regions.related.hidden = true;
+            applyItemJsonLd(null);
             regions.heading.textContent = "Не вдалося завантажити позицію";
             updateDetailsMetadata("Не вдалося завантажити позицію – Кав'ярня", "Не вдалося завантажити позицію меню кав'ярні. Спробуйте ще раз або поверніться до каталогу.", "details.html");
             regions.crumb.textContent = "Помилка";
