@@ -1,0 +1,25 @@
+<script>
+  (function () {
+    try {
+      var raw = localStorage.getItem("web-coffee:theme:v1");
+      var preference = "system";
+      if (raw !== null && raw.trim() !== "") {
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed === "light" || parsed === "dark" || parsed === "system") {
+            preference = parsed;
+          }
+        } catch (error) {
+          if (raw === "light" || raw === "dark" || raw === "system") {
+            preference = raw;
+          }
+        }
+      }
+      if (preference === "light" || preference === "dark") {
+        document.documentElement.setAttribute("data-theme", preference);
+      }
+    } catch (error) {
+      return;
+    }
+  })();
+</script>
