@@ -1135,8 +1135,6 @@
   .catalog__item,
   .related__item {
     display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
     min-inline-size: 0;
     container: card / inline-size;
   }
@@ -1183,17 +1181,18 @@
   }
 
   /*
-    Картка – підсітка рядків пункту списку. span 4 дорівнює числу змістових
-    дітей: назва, фото, опис, низ. Закладка й око стоять у нижньому рядку
-    біля лінії і клітинкою сітки не стають. Значок чашки стоїть на фото.
+    Картка – власна сітка з чотирьох рядів: назва, фото, опис, низ.
+    Підсітку пункту списку тут не використовуємо: container-type на li
+    вимикає subgrid, і фото вилазить за межі картки.
+    Ряд опису 1fr вирівнює низ сусідніх карток. Значок чашки стоїть на фото.
   */
   .card {
     position: relative;
     display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
+    grid-template-rows: auto auto 1fr auto;
     row-gap: var(--space-s);
     min-inline-size: 0;
+    block-size: 100%;
     padding: var(--space-m);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
@@ -1356,8 +1355,8 @@
   }
 
   /*
-    Низ картки лишається стовпчиком Flexbox. Вирівнювання низів сусідніх карток
-    дає спільний рядок підсітки, а не margin-block-start: auto.
+    Низ картки лишається стовпчиком Flexbox. Ряд опису 1fr притискає низ
+    до нижнього краю картки, тож сусідні картки в ряду закінчуються разом.
   */
   .card__footer {
     display: flex;
@@ -1639,16 +1638,9 @@
     у бічній колонці схожих позицій.
   */
   @container card (width < 15rem) {
-    .catalog__item,
-    .related__item {
-      grid-row: auto;
-      grid-template-rows: none;
-    }
-
     .card {
       grid-template-columns: 4.5rem minmax(0, 1fr);
       grid-template-rows: none;
-      grid-row: auto;
       column-gap: var(--space-s);
     }
 
