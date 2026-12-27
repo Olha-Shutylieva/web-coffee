@@ -72,10 +72,10 @@ function hideStatus(regions) {
     regions.status.textContent = "";
 }
 function renderRelated(regions, related) {
-    const cards = related.slice(0, 3).map((item) => {
+    const cards = related.slice(0, 3).map((item, index) => {
         const entry = document.createElement("li");
         entry.className = "catalog__item related__item";
-        entry.append(createCard(item, regions.template, regions.pageHref));
+        entry.append(createCard(item, regions.template, regions.pageHref, index + 10));
         return entry;
     });
     regions.related.hidden = cards.length === 0;

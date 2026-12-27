@@ -1138,6 +1138,10 @@
     gap: var(--space-l);
   }
 
+  .catalog__main > .catalog__list {
+    min-block-size: 40rem;
+  }
+
   .catalog__item,
   .related__item {
     display: grid;
@@ -1604,8 +1608,15 @@
     display: block;
     inline-size: 100%;
     block-size: auto;
+    aspect-ratio: 1 / 1;
     border-radius: var(--radius-m);
     box-shadow: var(--shadow-card);
+  }
+
+  @media (width >= 40rem) {
+    .item-photo img {
+      aspect-ratio: 16 / 9;
+    }
   }
 
   .guest-reviews {

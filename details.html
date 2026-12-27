@@ -21,6 +21,19 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Чашка капучино на столі кав'ярні">
+  <link rel="preload" href="fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    const detailsId = new URLSearchParams(location.search).get("id");
+    if (detailsId !== null && detailsId.trim() !== "") {
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.href = `images/${encodeURIComponent(detailsId.trim())}-square-480.webp`;
+      preload.setAttribute("fetchpriority", "high");
+      document.head.append(preload);
+    }
+  </script>
   <link rel="stylesheet" href="css/main.css">
 </head>
 

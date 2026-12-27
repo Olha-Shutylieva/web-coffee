@@ -37,10 +37,10 @@ export function renderCatalog(
     return 0;
   }
 
-  const cards = items.map((item) => {
+  const cards = items.map((item, index) => {
     const entry = document.createElement("li");
     entry.className = "catalog__item";
-    const card = createCard(item, template, pageHref);
+    const card = createCard(item, template, pageHref, index);
     const title = requireElement(".card__title-link", HTMLAnchorElement, card);
     title.replaceChildren(...createHighlightedText(item.title, query));
     entry.append(card);
