@@ -152,10 +152,10 @@
       У макеті заливка #e8732a; тут на крок темніше, бо білий підпис 14px
       і помаранчева ціна мають контраст щонайменше 4.5:1.
     */
-    --color-accent: light-dark(#b85412, #f0a36a);
+    --color-accent: light-dark(#a84c10, #f0a36a);
 
     /* Акцент у стані наведення. */
-    --color-accent-hover: light-dark(#9a460e, #ffc89a);
+    --color-accent-hover: light-dark(#8f3f0c, #ffc89a);
 
     /* Текст і значки поверх акцентного тла. */
     --color-on-accent: light-dark(#ffffff, #1b120c);
@@ -345,7 +345,7 @@
     Рядки auto 1fr auto віддають вільну висоту вмісту, тож на короткій сторінці
     підвал стоїть біля нижнього краю вікна. Стовпець minmax(0, 1fr) може
     стиснутись до нуля: довге слово не розсуває сторінку на ширину вікна.
-    Посилання «Перейти до вмісту» вирване з потоку (position: fixed), тож
+    Посилання «Перейти до змісту» вирване з потоку (position: fixed), тож
     клітинки сітки не займає.
   */
   body {
@@ -710,6 +710,7 @@
     grid-template-areas:
       "crumbs"
       "status"
+      "title"
       "item"
       "related"
       "review";
@@ -724,6 +725,10 @@
   .page--details > .notice,
   .page--details > #details-status {
     grid-area: status;
+  }
+
+  .page--details > #item-title {
+    grid-area: title;
   }
 
   .page--details > #item {
@@ -745,6 +750,7 @@
       grid-template-areas:
         "crumbs crumbs"
         "status status"
+        "title title"
         "item related"
         "review review";
       align-items: start;

@@ -29,6 +29,7 @@ export function readItemId(search: string): string | null {
 
 export interface DetailsRegions {
   container: HTMLElement;
+  heading: HTMLElement;
   crumb: HTMLElement;
   review: HTMLElement;
   status: HTMLElement;
@@ -52,6 +53,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.related.hidden = true;
       regions.container.setAttribute("aria-busy", "true");
       regions.container.replaceChildren();
+      regions.heading.textContent = "Завантаження позиції";
       document.title = "Завантаження… – Кав'ярня";
       regions.crumb.textContent = "Завантаження…";
       break;
@@ -59,6 +61,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       hideStatus(regions);
       regions.container.removeAttribute("aria-busy");
       regions.review.hidden = false;
+      regions.heading.textContent = content.item.title;
       document.title = `${content.item.title} – Кав'ярня`;
       regions.crumb.textContent = content.item.title;
       regions.container.replaceChildren(createItemView(content.item, content.reviews));
@@ -69,6 +72,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.container.removeAttribute("aria-busy");
       regions.review.hidden = true;
       regions.related.hidden = true;
+      regions.heading.textContent = "Позицію не знайдено";
       document.title = "Позицію не знайдено – Кав'ярня";
       regions.crumb.textContent = "Позицію не знайдено";
       regions.container.replaceChildren(createNotFound());
@@ -78,6 +82,7 @@ export function renderDetails(regions: DetailsRegions, content: DetailsContent):
       regions.container.removeAttribute("aria-busy");
       regions.review.hidden = true;
       regions.related.hidden = true;
+      regions.heading.textContent = "Не вдалося завантажити позицію";
       document.title = "Не вдалося завантажити позицію – Кав'ярня";
       regions.crumb.textContent = "Помилка";
       regions.container.replaceChildren(createFailure(content.message, content.canRetry));
@@ -114,9 +119,6 @@ function createNotFound(): HTMLElement {
   const article = document.createElement("article");
   article.className = "item";
 
-  const title = document.createElement("h1");
-  title.textContent = "Позицію не знайдено";
-
   const message = document.createElement("p");
   message.textContent = "Позицію не знайдено. Перевірте адресу або поверніться до каталогу.";
 
@@ -126,7 +128,7 @@ function createNotFound(): HTMLElement {
   link.textContent = "Назад до меню";
   back.append(link);
 
-  article.append(title, message, back);
+  article.append(message, back);
   return article;
 }
 
@@ -134,15 +136,11 @@ function createItemView(item: Item, reviews: readonly Review[] | null): HTMLElem
   const article = document.createElement("article");
   article.className = "item";
 
-  const title = document.createElement("h1");
-  title.textContent = item.title;
-
   const layout = document.createElement("div");
   layout.className = "item-layout";
   layout.append(createPhoto(item), createSpecs(item));
 
   article.append(
-    title,
     createToc(),
     layout,
     createDescription(item),
@@ -408,13 +406,10 @@ function createFailure(message: string, canRetry: boolean): HTMLElement {
   const article = document.createElement("article");
   article.className = "item";
 
-  const title = document.createElement("h1");
-  title.textContent = "Не вдалося завантажити позицію";
-
   const text = document.createElement("p");
   text.textContent = message;
 
-  article.append(title, text);
+  article.append(text);
   if (canRetry) {
     const actions = document.createElement("p");
     const retry = document.createElement("button");

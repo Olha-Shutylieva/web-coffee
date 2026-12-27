@@ -12,6 +12,7 @@ const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), pageUrl.search);
 const regions = {
     container: requireElement("#item", HTMLDivElement),
+    heading: requireElement("#item-title", HTMLHeadingElement),
     crumb: requireElement("#crumb-current", HTMLAnchorElement),
     review: requireElement("#review", HTMLElement),
     status: requireElement("#details-status", HTMLParagraphElement),

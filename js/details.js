@@ -17,6 +17,7 @@ export function renderDetails(regions, content) {
             regions.related.hidden = true;
             regions.container.setAttribute("aria-busy", "true");
             regions.container.replaceChildren();
+            regions.heading.textContent = "Завантаження позиції";
             document.title = "Завантаження… – Кав'ярня";
             regions.crumb.textContent = "Завантаження…";
             break;
@@ -24,6 +25,7 @@ export function renderDetails(regions, content) {
             hideStatus(regions);
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = false;
+            regions.heading.textContent = content.item.title;
             document.title = `${content.item.title} – Кав'ярня`;
             regions.crumb.textContent = content.item.title;
             regions.container.replaceChildren(createItemView(content.item, content.reviews));
@@ -34,6 +36,7 @@ export function renderDetails(regions, content) {
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = true;
             regions.related.hidden = true;
+            regions.heading.textContent = "Позицію не знайдено";
             document.title = "Позицію не знайдено – Кав'ярня";
             regions.crumb.textContent = "Позицію не знайдено";
             regions.container.replaceChildren(createNotFound());
@@ -43,6 +46,7 @@ export function renderDetails(regions, content) {
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = true;
             regions.related.hidden = true;
+            regions.heading.textContent = "Не вдалося завантажити позицію";
             document.title = "Не вдалося завантажити позицію – Кав'ярня";
             regions.crumb.textContent = "Помилка";
             regions.container.replaceChildren(createFailure(content.message, content.canRetry));
@@ -74,8 +78,6 @@ function renderRelated(regions, related) {
 function createNotFound() {
     const article = document.createElement("article");
     article.className = "item";
-    const title = document.createElement("h1");
-    title.textContent = "Позицію не знайдено";
     const message = document.createElement("p");
     message.textContent = "Позицію не знайдено. Перевірте адресу або поверніться до каталогу.";
     const back = document.createElement("p");
@@ -83,18 +85,16 @@ function createNotFound() {
     link.href = "index.html";
     link.textContent = "Назад до меню";
     back.append(link);
-    article.append(title, message, back);
+    article.append(message, back);
     return article;
 }
 function createItemView(item, reviews) {
     const article = document.createElement("article");
     article.className = "item";
-    const title = document.createElement("h1");
-    title.textContent = item.title;
     const layout = document.createElement("div");
     layout.className = "item-layout";
     layout.append(createPhoto(item), createSpecs(item));
-    article.append(title, createToc(), layout, createDescription(item), createPortions(item), createReviews(reviews), createBackLink());
+    article.append(createToc(), layout, createDescription(item), createPortions(item), createReviews(reviews), createBackLink());
     return article;
 }
 function createToc() {
@@ -298,11 +298,9 @@ function createReview(review) {
 function createFailure(message, canRetry) {
     const article = document.createElement("article");
     article.className = "item";
-    const title = document.createElement("h1");
-    title.textContent = "Не вдалося завантажити позицію";
     const text = document.createElement("p");
     text.textContent = message;
-    article.append(title, text);
+    article.append(text);
     if (canRetry) {
         const actions = document.createElement("p");
         const retry = document.createElement("button");
