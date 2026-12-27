@@ -415,6 +415,8 @@
   }
 
   .site-header__logo img {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
     border-radius: 50%;
     transition: transform 0.25s ease;
   }
@@ -733,10 +735,12 @@
 
   .page--details > #item {
     grid-area: item;
+    min-block-size: 36rem;
   }
 
   .page--details > #related {
     grid-area: related;
+    min-block-size: 22rem;
   }
 
   .page--details > #review {

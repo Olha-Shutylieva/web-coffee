@@ -15,8 +15,8 @@ export function renderDetails(regions, content) {
     switch (content.status) {
         case "loading":
             showStatus(regions, "Завантаження…");
-            regions.review.hidden = true;
-            regions.related.hidden = true;
+            regions.review.hidden = false;
+            regions.related.hidden = false;
             regions.container.setAttribute("aria-busy", "true");
             regions.container.replaceChildren();
             applyItemJsonLd(null);
@@ -28,6 +28,7 @@ export function renderDetails(regions, content) {
             hideStatus(regions);
             regions.container.removeAttribute("aria-busy");
             regions.review.hidden = false;
+            regions.related.hidden = false;
             regions.heading.textContent = content.item.title;
             updateDetailsMetadata(`${content.item.title} – Кав'ярня`, detailsItemDescription(content.item), `details.html?id=${encodeURIComponent(content.item.id)}`);
             regions.crumb.textContent = content.item.title;
