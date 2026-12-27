@@ -16,16 +16,20 @@ import {
 } from "./images.js";
 import type { Item } from "./types/item.js";
 
+const STAGGER_LIMIT = 8;
+
 export function createCard(
   item: Item,
   template: HTMLTemplateElement,
   pageHref: string,
   index = 99,
+  priority = index < 2,
 ): HTMLElement {
   const fragment = document.importNode(template.content, true);
   const card = requireElement(".card", HTMLElement, fragment);
   card.dataset.id = item.id;
   card.dataset.inStock = String(item.inStock);
+  card.style.setProperty("--stagger-index", String(Math.min(Math.max(index, 0), STAGGER_LIMIT)));
 
   const link = requireElement(".card__title-link", HTMLAnchorElement, card);
   link.href = buildDetailsUrl(item.id, pageHref);
@@ -36,7 +40,7 @@ export function createCard(
   image.sizes = CARD_SIZES;
   image.width = 640;
   image.height = 420;
-  if (index < 2) {
+  if (priority) {
     image.loading = "eager";
     image.fetchPriority = "high";
   } else {

@@ -76,7 +76,7 @@ function renderRelated(regions, related) {
     const cards = related.slice(0, 3).map((item, index) => {
         const entry = document.createElement("li");
         entry.className = "catalog__item related__item";
-        entry.append(createCard(item, regions.template, regions.pageHref, index + 10));
+        entry.append(createCard(item, regions.template, regions.pageHref, index, false));
         return entry;
     });
     regions.related.hidden = cards.length === 0;
