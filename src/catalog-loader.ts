@@ -1,6 +1,6 @@
 import { renderCatalogState, type CatalogView } from "./catalog-view.js";
 import { isAbortError } from "./errors.js";
-import { describeError, toListState } from "./load-state.js";
+import { describeError } from "./load-state.js";
 import type { MenuService } from "./menu-service.js";
 import type { CatalogQuery, Page } from "./types/catalog-query.js";
 import type { Item } from "./types/item.js";
@@ -10,7 +10,7 @@ export type { CatalogView };
 export type CatalogLoadResult =
   | { status: "shown"; page: Page<Item> }
   | { status: "aborted" }
-  | { status: "failed" };
+  | { status: "failed"; message: string; canRetry: boolean };
 
 export async function loadCatalog(
   service: MenuService,
@@ -24,7 +24,6 @@ export async function loadCatalog(
     if (signal.aborted) {
       return { status: "aborted" };
     }
-    renderCatalogState(view, toListState(page.data), state, page.total);
     return { status: "shown", page };
   } catch (error: unknown) {
     if (isAbortError(error) && signal.aborted) {
@@ -32,11 +31,6 @@ export async function loadCatalog(
     }
     console.error(error);
     const info = describeError(error);
-    renderCatalogState(view, {
-      status: "error",
-      message: info.message,
-      canRetry: info.canRetry,
-    }, state);
-    return { status: "failed" };
+    return { status: "failed", message: info.message, canRetry: info.canRetry };
   }
 }

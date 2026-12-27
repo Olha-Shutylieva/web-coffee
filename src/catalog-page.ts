@@ -1,10 +1,13 @@
 import { readCatalogQuery } from "./catalog-query.js";
 import { DEFAULT_QUERY, type CatalogQuery } from "./types/catalog-query.js";
 import { loadCatalog, type CatalogView } from "./catalog-loader.js";
+import { renderCatalogState } from "./catalog-view.js";
 import { debounce } from "./debounce.js";
 import { fillFilterForm, readQueryFromForm } from "./filter-form.js";
 import { createLatestRequest } from "./latest-request.js";
+import { toListState } from "./load-state.js";
 import type { MenuService } from "./menu-service.js";
+import { updateWithTransition } from "./motion.js";
 import { showPageNotice } from "./notice.js";
 import { readLinkTarget, renderPagination } from "./pagination-view.js";
 
@@ -46,6 +49,7 @@ export function startCatalog(service: MenuService, page: CatalogPage): void {
   };
   let state = readCatalogQuery(new URLSearchParams(window.location.search));
   let requestId = 0;
+  let firstRender = true;
   const nextSignal = createLatestRequest();
   applyForm(page, state);
   if (!catalogAddressMatches(state)) {
@@ -142,7 +146,26 @@ export function startCatalog(service: MenuService, page: CatalogPage): void {
     const id = ++requestId;
     page.pagination.hidden = true;
     const result = await loadCatalog(service, catalog, query, nextSignal());
-    if (id !== requestId || result.status !== "shown") {
+    if (id !== requestId || result.status === "aborted") {
+      return;
+    }
+    if (result.status === "failed") {
+      const showError = (): void => {
+        if (id !== requestId) {
+          return;
+        }
+        renderCatalogState(catalog, {
+          status: "error",
+          message: result.message,
+          canRetry: result.canRetry,
+        }, query);
+      };
+      if (firstRender) {
+        firstRender = false;
+        showError();
+      } else {
+        await updateWithTransition(showError);
+      }
       return;
     }
     let shown = query;
@@ -151,13 +174,25 @@ export function startCatalog(service: MenuService, page: CatalogPage): void {
       state = shown;
       writeAddress(shown, "replace");
     }
-    renderPagination(
-      page.pagination,
-      shown.page,
-      result.page.pages,
-      (pageNumber) => hrefFor(shown, pageNumber),
-    );
-    page.onShown();
+    const showCatalog = (): void => {
+      if (id !== requestId) {
+        return;
+      }
+      renderCatalogState(catalog, toListState(result.page.data), shown, result.page.total);
+      renderPagination(
+        page.pagination,
+        shown.page,
+        result.page.pages,
+        (pageNumber) => hrefFor(shown, pageNumber),
+      );
+      page.onShown();
+    };
+    if (firstRender) {
+      firstRender = false;
+      showCatalog();
+    } else {
+      await updateWithTransition(showCatalog);
+    }
   }
 }
 
