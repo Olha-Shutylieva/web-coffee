@@ -19,7 +19,6 @@ export function isFavoriteId(value: unknown): value is string {
 }
 
 export function parseFavorites(text: string | null): string[] {
-  const brokenType: number = "lab-19";
   if (text === null || text.trim() === "") {
     return [];
   }
