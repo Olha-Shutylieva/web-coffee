@@ -14,6 +14,7 @@ import {
   buildImagePath,
   buildSrcset,
 } from "./images.js";
+import { setTransitionName } from "./motion.js";
 import type { Item } from "./types/item.js";
 
 const STAGGER_LIMIT = 8;
@@ -49,6 +50,7 @@ export function createCard(
   }
   image.src = buildImagePath(item.id, 640);
   image.alt = item.imageAlt;
+  setTransitionName(image, item.id);
 
   const description = requireElement(".card__description-text", HTMLSpanElement, card);
   description.id = `description-${item.id}`;

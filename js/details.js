@@ -2,6 +2,7 @@ import { createCard } from "./card.js";
 import { SQUARE_SIZES, SQUARE_WIDTHS, WIDE_SIZES, WIDE_WIDTHS, buildCropPath, buildCropSrcset, } from "./images.js";
 import { formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
 import { detailsItemDescription, updateDetailsMetadata, } from "./page-meta.js";
+import { setTransitionName } from "./motion.js";
 import { applyItemJsonLd } from "./structured-data.js";
 export function readItemId(search) {
     const value = new URLSearchParams(search).get("id");
@@ -161,6 +162,7 @@ function createPhoto(item) {
     image.width = 480;
     image.height = 480;
     image.fetchPriority = "high";
+    setTransitionName(image, item.id);
     picture.append(wide, square, image);
     const caption = document.createElement("figcaption");
     caption.textContent = item.imageAlt;

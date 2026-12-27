@@ -19,6 +19,7 @@ import {
   detailsItemDescription,
   updateDetailsMetadata,
 } from "./page-meta.js";
+import { setTransitionName } from "./motion.js";
 import { applyItemJsonLd } from "./structured-data.js";
 import type { Item, Portion } from "./types/item.js";
 import type { Review } from "./types/review.js";
@@ -243,6 +244,7 @@ function createPhoto(item: Item): HTMLElement {
   image.width = 480;
   image.height = 480;
   image.fetchPriority = "high";
+  setTransitionName(image, item.id);
 
   picture.append(wide, square, image);
   const caption = document.createElement("figcaption");

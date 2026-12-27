@@ -1,0 +1,10 @@
+/* Міжсторінкові переходи вмикаються лише на каталозі й деталях. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

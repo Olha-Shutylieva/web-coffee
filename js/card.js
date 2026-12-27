@@ -1,6 +1,7 @@
 import { requireElement } from "./dom.js";
 import { buildDetailsUrl, formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, volumeUnit, } from "./format.js";
 import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset, } from "./images.js";
+import { setTransitionName } from "./motion.js";
 const STAGGER_LIMIT = 8;
 export function createCard(item, template, pageHref, index = 99, priority = index < 2) {
     const fragment = document.importNode(template.content, true);
@@ -26,6 +27,7 @@ export function createCard(item, template, pageHref, index = 99, priority = inde
     }
     image.src = buildImagePath(item.id, 640);
     image.alt = item.imageAlt;
+    setTransitionName(image, item.id);
     const description = requireElement(".card__description-text", HTMLSpanElement, card);
     description.id = `description-${item.id}`;
     description.textContent = item.description;
