@@ -38,10 +38,8 @@ if (id === null) {
 
 async function openDetails(itemId: string): Promise<void> {
   renderDetailsState(regions, { status: "loading" }, reload);
-  const started = performance.now();
   try {
     const data = await loadDetails(service, itemId, controller.signal);
-    logElapsed(started);
     renderDetailsState(regions, {
       status: "found",
       item: data.item,
@@ -52,7 +50,6 @@ async function openDetails(itemId: string): Promise<void> {
     if (isAbortError(error) && controller.signal.aborted) {
       return;
     }
-    logElapsed(started);
     if (error instanceof NotFoundError) {
       renderDetailsState(regions, { status: "not-found" }, reload);
       return;
@@ -69,9 +66,4 @@ async function openDetails(itemId: string): Promise<void> {
   function reload(): void {
     void openDetails(itemId);
   }
-}
-
-function logElapsed(started: number): void {
-  const elapsed = Math.round(performance.now() - started);
-  console.log(`Завантаження сторінки деталей: ${elapsed} мс`);
 }
