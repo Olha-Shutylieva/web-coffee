@@ -200,6 +200,23 @@
 
     /* Тіні карток та елементів інтерфейсу. */
     --shadow-card: 0 8px 24px light-dark(rgb(36 32 27 / 0.07), rgb(0 0 0 / 0.35));
+
+    /* Рух: три тривалості, дві криві й крок поступової появи карток. */
+    --duration-fast: 120ms;
+    --duration-medium: 200ms;
+    --duration-slow: 320ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --stagger-step: 45ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0s;
+      --duration-medium: 0s;
+      --duration-slow: 0s;
+      --stagger-step: 0s;
+    }
   }
 
   /* Типографіка документа. */
@@ -249,7 +266,7 @@
     color: var(--color-accent);
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
-    transition: color 0.15s ease;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   a:visited {
@@ -331,7 +348,7 @@
     font-weight: 700;
     box-shadow: var(--shadow-card);
     transform: translateY(-200%);
-    transition: transform 0.2s ease;
+    transition: transform var(--duration-medium) var(--ease-out);
   }
 
   .skip-link:focus,
@@ -418,7 +435,7 @@
     inline-size: 2.5rem;
     block-size: 2.5rem;
     border-radius: 50%;
-    transition: transform 0.25s ease;
+    transition: transform var(--duration-medium) var(--ease-out);
   }
 
   .site-header__logo:visited {
@@ -448,6 +465,31 @@
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .site-header__menu-button:active {
+    transform: translateY(1px);
+  }
+
+  .site-header__menu-button[aria-expanded="true"],
+  .site-header__menu-button:has(+ #site-nav:popover-open) {
+    border-color: var(--color-accent);
+    background: var(--color-row);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (hover: hover) {
+    .site-header__menu-button:hover {
+      border-color: var(--color-accent);
+      background: var(--color-row);
+    }
   }
 
   @media (width >= 40rem) {
@@ -539,7 +581,7 @@
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
 
   .site-nav__link[aria-current="page"],
@@ -603,7 +645,7 @@
     background-position: 1rem center;
     background-size: 1.125rem;
     color: var(--color-text);
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
   }
 
   .site-search__input:focus {
@@ -640,7 +682,7 @@
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
   }
 
   .button:active {
@@ -650,6 +692,8 @@
   .button:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+    border-style: dashed;
+    transform: none;
   }
 
   .button--primary {
@@ -999,6 +1043,22 @@
     border-radius: var(--radius-s);
     background: var(--color-bg);
     color: var(--color-text);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .filters__control:hover {
+      border-color: var(--color-accent);
+    }
+  }
+
+  .filters__control:disabled {
+    border-style: dashed;
+    cursor: not-allowed;
+    opacity: 0.7;
   }
 
   /* Кнопка «Застосувати» тієї ж висоти, що й список, і не забирає вільну ширину. */
@@ -1054,6 +1114,15 @@
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .chip:active {
+    transform: translateY(1px);
   }
 
   @media (hover: hover) {
@@ -1076,8 +1145,16 @@
 
   .chip:has(.chip__input:checked) {
     border-color: var(--color-accent);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
     background: var(--color-accent);
     color: var(--color-on-accent);
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    content: "✓";
+    margin-inline-end: 0.35rem;
+    font-weight: 700;
   }
 
   @media (hover: hover) {
@@ -1094,7 +1171,8 @@
   }
 
   .chip__input:focus-visible {
-    outline: none;
+    outline: 0.1875rem solid var(--color-focus);
+    outline-offset: 0.1875rem;
   }
 
   /*
@@ -1119,6 +1197,7 @@
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     gap: var(--space-m);
     margin: 0;
+    min-block-size: 16rem;
   }
 
   .stats div {
@@ -1212,12 +1291,27 @@
     border-radius: var(--radius-m);
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    view-transition-name: match-element;
+    transition:
+      translate var(--duration-medium) var(--ease-out),
+      transform var(--duration-medium) var(--ease-out),
+      box-shadow var(--duration-medium) var(--ease-out);
+  }
+
+  .catalog__list .card:not(.card--skeleton) {
+    animation: card-appear var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--stagger-index, 0) * var(--stagger-step));
+  }
+
+  .card:focus-within {
+    outline: 0.1875rem solid var(--color-focus);
+    outline-offset: 0.1875rem;
+    box-shadow: var(--shadow-card), 0 0 0 0.1875rem var(--color-focus);
   }
 
   @media (hover: hover) {
     .card:hover {
-      transform: translateY(-4px);
+      translate: 0 -4px;
       box-shadow: 0 12px 28px rgb(36 32 27 / 0.12);
     }
   }
@@ -1228,7 +1322,7 @@
 
   @media (hover: hover) {
     .card--skeleton:hover {
-      transform: none;
+      translate: none;
       box-shadow: var(--shadow-card);
     }
   }
@@ -1242,10 +1336,25 @@
   }
 
   .skeleton {
+    position: relative;
     display: block;
+    overflow: hidden;
     border-radius: var(--radius-s);
-    background: var(--color-border);
-    animation: skeleton-pulse 1.4s ease-in-out infinite;
+    background: var(--color-row);
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.14)),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.4s linear infinite;
   }
 
   .skeleton--title {
@@ -1263,15 +1372,17 @@
     block-size: 1rem;
   }
 
-  @keyframes skeleton-pulse {
-    50% {
-      opacity: 0.45;
+  @keyframes skeleton-shimmer {
+    to {
+      transform: translateX(100%);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .skeleton {
+    .skeleton::after {
       animation: none;
+      transform: none;
+      opacity: 0;
     }
   }
 
@@ -1284,7 +1395,7 @@
 
   @media (hover: hover) {
     .card:has(.status--unavailable):hover {
-      transform: none;
+      translate: none;
     }
   }
 
@@ -1317,7 +1428,7 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform var(--duration-slow) var(--ease-out);
   }
 
   @media (hover: hover) {
@@ -1342,7 +1453,7 @@
     min-block-size: 1.5rem;
     color: var(--color-text);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   @media (hover: hover) {
@@ -1830,7 +1941,7 @@
     border-radius: var(--radius-m);
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color var(--duration-medium) var(--ease-out), box-shadow var(--duration-medium) var(--ease-out);
   }
 
   .faq__item[open] {
@@ -1866,7 +1977,7 @@
     font-weight: 700;
     line-height: 1;
     flex-shrink: 0; /* квадрат «+» лишається 1.5rem і не стискається */
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform var(--duration-medium) var(--ease-out), background-color var(--duration-medium) var(--ease-out);
   }
 
   .faq__item[open] > .faq__question::before {
@@ -1989,7 +2100,23 @@
     border-radius: var(--radius-s);
     background: var(--color-surface);
     color: var(--color-text);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):hover,
+    .form select:hover,
+    .form textarea:hover {
+      border-color: var(--color-accent);
+    }
+  }
+
+  .form input:disabled,
+  .form select:disabled,
+  .form textarea:disabled {
+    border-style: dashed;
+    cursor: not-allowed;
+    opacity: 0.7;
   }
 
   /* Зона, куди файл можна перетягнути або обрати кліком. */
@@ -2131,7 +2258,7 @@
     Некоректне значення: товща червона рамка.
     Сам текст помилки стоїть під полем.
   */
-  .form input:user-invalid:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .form input:user-invalid:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
   .form select:user-invalid,
   .form textarea:user-invalid {
     border-color: var(--color-error);
@@ -2144,7 +2271,7 @@
     outline-offset: 0.125rem;
   }
 
-  .form [aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .form input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
   .form select[aria-invalid="true"],
   .form textarea[aria-invalid="true"] {
     border-color: var(--color-error);
@@ -2262,11 +2389,21 @@
     background: var(--color-surface);
     color: var(--color-text);
     text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .pagination a:active {
+    transform: translateY(1px);
   }
 
   @media (hover: hover) {
     .pagination a:hover {
       border-color: var(--color-accent);
+      background: var(--color-row);
     }
   }
 
@@ -2278,7 +2415,12 @@
 
   .pagination [aria-current="page"] {
     border-color: var(--color-accent);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    background: var(--color-row);
     font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   .confirm-dialog,
@@ -2323,6 +2465,156 @@
       inline-size: 2.75rem;
     }
   }
+
+  .site-nav__link:active,
+  .site-footer__link:active,
+  .card__icon:active,
+  .filters__reset:active {
+    transform: translateY(1px);
+  }
+
+  .site-nav__link,
+  .site-footer__link,
+  .card__icon,
+  .filters__reset {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .catalog__list[aria-busy="true"],
+  #item[aria-busy="true"],
+  .form[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  .catalog__list[aria-busy="true"] {
+    outline: 1px dashed var(--color-border);
+    outline-offset: 0.35rem;
+  }
+
+  .form[aria-busy="true"] {
+    border-style: dashed;
+  }
+
+  .notice:not(:empty),
+  .catalog__state:not([hidden]),
+  .catalog__empty,
+  .form-errors:not([hidden]),
+  .form__status:not(:empty) {
+    animation: block-appear var(--duration-medium) var(--ease-out) both;
+  }
+
+  @keyframes card-appear {
+    from {
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes block-appear {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (width < 40rem) {
+    .site-nav[popover] {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.98);
+      transition:
+        opacity var(--duration-medium) var(--ease-out),
+        transform var(--duration-medium) var(--ease-out),
+        overlay var(--duration-medium) var(--ease-out) allow-discrete,
+        display var(--duration-medium) var(--ease-out) allow-discrete;
+    }
+
+    .site-nav[popover]:popover-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+      .site-nav[popover]:popover-open {
+        opacity: 0;
+        transform: translateY(-0.5rem) scale(0.98);
+      }
+    }
+  }
+
+  #delete-dialog {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.96);
+    transition:
+      opacity var(--duration-medium) var(--ease-out),
+      transform var(--duration-medium) var(--ease-out),
+      overlay var(--duration-medium) var(--ease-out) allow-discrete,
+      display var(--duration-medium) var(--ease-out) allow-discrete;
+  }
+
+  #delete-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    #delete-dialog[open] {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.96);
+    }
+  }
+
+  #delete-dialog::backdrop {
+    background: rgb(20 16 12 / 45%);
+    opacity: 0;
+    transition:
+      opacity var(--duration-medium) var(--ease-out),
+      overlay var(--duration-medium) var(--ease-out) allow-discrete,
+      display var(--duration-medium) var(--ease-out) allow-discrete;
+  }
+
+  #delete-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    #delete-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .catalog__list .card:not(.card--skeleton),
+    .notice:not(:empty),
+    .catalog__state:not([hidden]),
+    .catalog__empty,
+    .form-errors:not([hidden]),
+    .form__status:not(:empty) {
+      animation: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-in-out);
 }
 
 /* ==========================================================================
