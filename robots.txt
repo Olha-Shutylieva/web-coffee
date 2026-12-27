@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olha-shutylieva.github.io/web-coffee/sitemap.xml
