@@ -8,12 +8,7 @@ import {
   formatQuantity,
   volumeUnit,
 } from "./format.js";
-import {
-  CARD_SIZES,
-  IMAGE_WIDTHS,
-  buildImagePath,
-  buildSrcset,
-} from "./images.js";
+import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from "./images.js";
 import { setTransitionName } from "./motion.js";
 import type { Item } from "./types/item.js";
 
@@ -59,7 +54,9 @@ export function createCard(
   const toggle = requireElement("[data-action='toggle-description']", HTMLButtonElement, card);
   toggle.setAttribute("aria-controls", description.id);
 
-  requireElement(".card__badge", HTMLParagraphElement, card).textContent = formatCategory(item.category);
+  requireElement(".card__badge", HTMLParagraphElement, card).textContent = formatCategory(
+    item.category,
+  );
 
   const status = requireElement(".status", HTMLParagraphElement, card);
   status.classList.add(item.inStock ? "status--available" : "status--unavailable");

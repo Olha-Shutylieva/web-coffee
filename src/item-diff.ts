@@ -18,6 +18,7 @@ export const EDITABLE_FIELDS = [
 type MissingEditableField = Exclude<keyof NewItem, (typeof EDITABLE_FIELDS)[number]>;
 type EditableFieldsCoverNewItem = MissingEditableField extends never ? true : never;
 const editableFieldsCoverNewItem: EditableFieldsCoverNewItem = true;
+// eslint-disable-next-line @typescript-eslint/no-meaningless-void-operator -- значення тримає перевірку покриття полів NewItem
 void editableFieldsCoverNewItem;
 
 export function diffItem(original: Item, edited: NewItem): MenuItemPatch {
@@ -34,11 +35,8 @@ export function isEmptyPatch(patch: MenuItemPatch): boolean {
   return Object.keys(patch).length === 0;
 }
 
-function copyField<K extends keyof NewItem>(
-  patch: MenuItemPatch,
-  source: NewItem,
-  key: K,
-): void {
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- K зберігає відповідність ключа і типу значення
+function copyField<K extends keyof NewItem>(patch: MenuItemPatch, source: NewItem, key: K): void {
   patch[key] = source[key];
 }
 

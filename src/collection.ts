@@ -12,8 +12,7 @@ export function matchesQuery(item: Item, query: string): boolean {
   if (needle === "") {
     return true;
   }
-  return normalize(item.title).includes(needle)
-    || normalize(item.description).includes(needle);
+  return normalize(item.title).includes(needle) || normalize(item.description).includes(needle);
 }
 
 export function filterByQuery(items: readonly Item[], query: string): Item[] {
@@ -48,7 +47,7 @@ const COMPARATORS = {
   "title-asc": compareByTitle,
   "price-asc": compareByPriceAsc,
   "price-desc": (a: Item, b: Item): number => compareByPriceAsc(b, a),
-  "date-desc": compareByDateDesc
+  "date-desc": compareByDateDesc,
 } satisfies Record<SortKey, Comparator<Item>>;
 
 export function getComparator(sortKey: SortKey): Comparator<Item> {
@@ -56,8 +55,9 @@ export function getComparator(sortKey: SortKey): Comparator<Item> {
 }
 
 export function applyFilters(items: readonly Item[], state: FilterState): Item[] {
-  return filterByCategory(filterByQuery(items, state.query), state.category)
-    .toSorted(getComparator(state.sort));
+  return filterByCategory(filterByQuery(items, state.query), state.category).toSorted(
+    getComparator(state.sort),
+  );
 }
 
 export interface CatalogStats {
@@ -82,22 +82,25 @@ export function calculateStats(items: readonly Item[]): CatalogStats {
     total: 0,
     min: Infinity,
     max: -Infinity,
-    inStock: 0
+    inStock: 0,
   };
-  const acc = items.reduce((result, item) => ({
-    count: result.count + 1,
-    total: result.total + item.price,
-    min: Math.min(result.min, item.price),
-    max: Math.max(result.max, item.price),
-    inStock: result.inStock + (item.inStock ? 1 : 0)
-  }), initial);
+  const acc = items.reduce(
+    (result, item) => ({
+      count: result.count + 1,
+      total: result.total + item.price,
+      min: Math.min(result.min, item.price),
+      max: Math.max(result.max, item.price),
+      inStock: result.inStock + (item.inStock ? 1 : 0),
+    }),
+    initial,
+  );
 
   return {
     count: acc.count,
     average: acc.count === 0 ? null : acc.total / acc.count,
     min: acc.count === 0 ? null : acc.min,
     max: acc.count === 0 ? null : acc.max,
-    inStock: acc.inStock
+    inStock: acc.inStock,
   };
 }
 
@@ -118,12 +121,9 @@ export function findById<T extends { id: string }>(items: readonly T[], id: stri
 }
 
 export type LookupResult =
-  | { status: "found"; item: Item }
-  | { status: "not-found"; id: string | null };
+  { status: "found"; item: Item } | { status: "not-found"; id: string | null };
 
 export function lookupItem(items: readonly Item[], id: string | null): LookupResult {
   const item = id === null ? undefined : findById(items, id);
-  return item === undefined
-    ? { status: "not-found", id }
-    : { status: "found", item };
+  return item === undefined ? { status: "not-found", id } : { status: "found", item };
 }

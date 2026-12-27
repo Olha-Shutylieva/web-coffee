@@ -17,5 +17,5 @@ export interface FilterState {
 export const DEFAULT_STATE: FilterState = {
   query: "",
   category: "all",
-  sort: "title-asc"
+  sort: "title-asc",
 };

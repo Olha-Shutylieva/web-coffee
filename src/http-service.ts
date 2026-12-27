@@ -18,11 +18,7 @@ export type FetchFn = (
   init?: Parameters<typeof fetch>[1],
 ) => ReturnType<typeof fetch>;
 
-export function buildUrl(
-  baseUrl: string,
-  path: string,
-  params: Record<string, string> = {},
-): URL {
+export function buildUrl(baseUrl: string, path: string, params: Record<string, string> = {}): URL {
   const url = new URL(path, baseUrl);
   for (const [name, value] of Object.entries(params)) {
     url.searchParams.set(name, value);
@@ -36,10 +32,7 @@ export function buildSearchParams(query: string): Record<string, string> {
     return {};
   }
   const where = {
-    or: [
-      { title: { contains: needle } },
-      { description: { contains: needle } },
-    ],
+    or: [{ title: { contains: needle } }, { description: { contains: needle } }],
   };
   return { _where: JSON.stringify(where) };
 }
@@ -59,11 +52,7 @@ export function createRequestInit(
   return { method, headers, body: JSON.stringify(body), signal };
 }
 
-export async function requestText(
-  fetchFn: FetchFn,
-  url: URL,
-  init: RequestInit,
-): Promise<string> {
+export async function requestText(fetchFn: FetchFn, url: URL, init: RequestInit): Promise<string> {
   let response: Response;
   try {
     response = await fetchFn(url, init);
@@ -94,18 +83,12 @@ function attemptSignal(signal?: AbortSignal): AbortSignal {
   return withTimeout(signal, REQUEST_TIMEOUT_MS);
 }
 
-function run<T>(
-  operation: (signal?: AbortSignal) => Promise<T>,
-  signal?: AbortSignal,
-): Promise<T> {
-  return retry(
-    () => operation(attemptSignal(signal)),
-    {
-      attempts: RETRY_ATTEMPTS,
-      baseDelayMs: RETRY_BASE_DELAY_MS,
-      signal,
-    },
-  );
+function run<T>(operation: (signal?: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T> {
+  return retry(() => operation(attemptSignal(signal)), {
+    attempts: RETRY_ATTEMPTS,
+    baseDelayMs: RETRY_BASE_DELAY_MS,
+    signal,
+  });
 }
 
 export function createHttpService(
@@ -158,9 +141,10 @@ export function createHttpService(
     signal?: AbortSignal,
     id = "",
   ): Promise<Item> {
-    const timed = signal === undefined
-      ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-      : withTimeout(signal, REQUEST_TIMEOUT_MS);
+    const timed =
+      signal === undefined
+        ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+        : withTimeout(signal, REQUEST_TIMEOUT_MS);
     const url = buildUrl(baseUrl, path);
     return readBody(url, createRequestInit(method, body, timed), id);
   }
@@ -182,16 +166,10 @@ export function createHttpService(
       return run((attempt) => readOne(id, attempt), signal);
     },
     getItemsByCategory(category, signal) {
-      return run(
-        (attempt) => readList("items", { category }, isItem, attempt),
-        signal,
-      );
+      return run((attempt) => readList("items", { category }, isItem, attempt), signal);
     },
     searchItems(query, signal) {
-      return run(
-        (attempt) => readList("items", buildSearchParams(query), isItem, attempt),
-        signal,
-      );
+      return run((attempt) => readList("items", buildSearchParams(query), isItem, attempt), signal);
     },
     getPage(query, signal) {
       return run((attempt) => readPage(query, attempt), signal);
@@ -206,10 +184,7 @@ export function createHttpService(
       return changeItem("DELETE", id, undefined, signal);
     },
     getReviews(itemId, signal) {
-      return run(
-        (attempt) => readList("reviews", { itemId }, isReview, attempt),
-        signal,
-      );
+      return run((attempt) => readList("reviews", { itemId }, isReview, attempt), signal);
     },
   };
 }

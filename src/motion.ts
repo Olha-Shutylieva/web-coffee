@@ -26,7 +26,10 @@ export async function updateWithTransition(update: () => void): Promise<void> {
 }
 
 export function buildTransitionName(id: string): string {
-  const safe = id.trim().replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+  const safe = id
+    .trim()
+    .replace(/[^A-Za-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
   const body = safe === "" ? "item" : safe;
   return `${TRANSITION_PREFIX}${body}`;
 }

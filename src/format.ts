@@ -3,12 +3,12 @@ import type { Category } from "./types/item.js";
 
 const priceFormat = new Intl.NumberFormat("uk-UA", {
   style: "currency",
-  currency: "UAH"
+  currency: "UAH",
 });
 
 const dateFormat = new Intl.DateTimeFormat("uk-UA", {
   dateStyle: "long",
-  timeZone: "UTC"
+  timeZone: "UTC",
 });
 
 const quantityFormat = new Intl.NumberFormat("uk-UA");
@@ -26,14 +26,14 @@ const itemForms: PluralForms = {
   one: "позиція",
   few: "позиції",
   many: "позицій",
-  other: "позиції"
+  other: "позиції",
 };
 
 const foundForms: PluralForms = {
   one: "позицію",
   few: "позиції",
   many: "позицій",
-  other: "позиції"
+  other: "позиції",
 };
 
 export function categoryLabel(category: Category): string {

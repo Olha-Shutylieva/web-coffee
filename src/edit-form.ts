@@ -62,7 +62,12 @@ export function bindEditForm(view: EditFormView): void {
     event.preventDefault();
     save();
   });
-  bindFields(view, rules, () => known, () => original);
+  bindFields(
+    view,
+    rules,
+    () => known,
+    () => original,
+  );
 
   if (itemId === null) {
     showMissing(view);
@@ -194,10 +199,18 @@ function bindFields(
       return undefined;
     },
   };
-  view.form.addEventListener("input", (event) => handleFieldInput(event, options));
-  view.form.addEventListener("focusout", (event) => handleFieldBlur(event, options));
-  view.form.addEventListener("change", (event) => handleFieldChange(event, options));
-  view.form.addEventListener("reset", (event) => handleReset(event, options));
+  view.form.addEventListener("input", (event) => {
+    handleFieldInput(event, options);
+  });
+  view.form.addEventListener("focusout", (event) => {
+    handleFieldBlur(event, options);
+  });
+  view.form.addEventListener("change", (event) => {
+    handleFieldChange(event, options);
+  });
+  view.form.addEventListener("reset", (event) => {
+    handleReset(event, options);
+  });
 }
 
 function readEdited(form: HTMLFormElement, item: Item) {

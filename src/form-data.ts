@@ -14,11 +14,17 @@ export interface DraftItem extends Omit<Item, "image"> {
   image: string | null;
 }
 
-export type ParseResult =
-  | { ok: true; item: DraftItem }
-  | { ok: false; field: keyof NewItem };
+export type ParseResult = { ok: true; item: DraftItem } | { ok: false; field: keyof NewItem };
 
-const VALUE_FIELDS = ["title", "sku", "category", "price", "volume", "addedAt", "description"] as const;
+const VALUE_FIELDS = [
+  "title",
+  "sku",
+  "category",
+  "price",
+  "volume",
+  "addedAt",
+  "description",
+] as const;
 
 type ValueField = (typeof VALUE_FIELDS)[number];
 
@@ -95,7 +101,7 @@ export function todayIso(now: Date = new Date()): string {
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return `${String(year)}-${month}-${day}`;
 }
 
 function chosenFileName(data: FormData): string | null {

@@ -1,9 +1,6 @@
 import { normalize } from "./collection.js";
 import { isCategoryFilter, isSortKey } from "./guards.js";
-import {
-  DEFAULT_QUERY,
-  type CatalogQuery,
-} from "./types/catalog-query.js";
+import { DEFAULT_QUERY, type CatalogQuery } from "./types/catalog-query.js";
 import type { SortKey } from "./types/filter-state.js";
 
 const QUERY_MAX = 80;
@@ -62,18 +59,12 @@ export function buildWhere(query: CatalogQuery): Record<string, unknown> | null 
   }
   const needle = normalize(query.query);
   if (needle !== "") {
-    where.or = [
-      { title: { contains: needle } },
-      { description: { contains: needle } },
-    ];
+    where.or = [{ title: { contains: needle } }, { description: { contains: needle } }];
   }
   return Object.keys(where).length === 0 ? null : where;
 }
 
-export function buildCatalogParams(
-  query: CatalogQuery,
-  perPage: number,
-): Record<string, string> {
+export function buildCatalogParams(query: CatalogQuery, perPage: number): Record<string, string> {
   const params: Record<string, string> = {
     _sort: SORT_PARAMS[query.sort],
     _page: String(query.page),

@@ -1,308 +1,433 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Навчальна сторінка адміністрування меню кав'ярні: таблиця позицій і форма додавання."
+    />
+    <title>Адміністрування – Кав'ярня</title>
+    <link rel="canonical" href="https://olha-shutylieva.github.io/web-coffee/admin.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link
+      rel="preload"
+      href="fonts/inter-cyrillic-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/inter-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- include: theme-script.html -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Навчальна сторінка адміністрування меню кав'ярні: таблиця позицій і форма додавання.">
-  <title>Адміністрування – Кав'ярня</title>
-  <link rel="canonical" href="https://olha-shutylieva.github.io/web-coffee/admin.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="preload" href="fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css">
-</head>
+  <body>
+    <a class="skip-link" href="#content">Перейти до змісту</a>
 
-<body>
-  <a class="skip-link" href="#content">Перейти до змісту</a>
+    <!-- include: site-header.html -->
 
-  <header class="site-header">
-    <p class="site-header__brand">
-      <a class="site-header__logo" href="index.html">
-        <img src="images/logo.svg" width="40" height="40" alt="">
-        Кав'ярня
-      </a>
-    </p>
+    <main class="page" id="content">
+      <h1>Адміністрування меню</h1>
+      <p>
+        Ця сторінка – навчальна імітація адміністративного інтерфейсу. Посилання в підвалі і
+        перевірка полів у браузері не захищають дані: контроль доступу та остаточна перевірка
+        виконуються на сервері.
+      </p>
 
-    <button class="site-header__menu-button" type="button" popovertarget="site-nav" aria-controls="site-nav">Меню</button>
-    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
-      <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Меню</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про кав'ярню</a></li>
-      </ul>
-    </nav>
-
-    <search class="site-search">
-      <form class="site-search__form" action="index.html" method="get" role="search">
-        <label class="site-search__label" for="search">Пошук напою</label>
-        <input class="site-search__input" id="search" name="q" type="search" placeholder="Пошук напою..." maxlength="80">
-        <button class="button button--primary" type="submit">Знайти</button>
-      </form>
-    </search>
-  </header>
-
-  <main class="page" id="content">
-    <h1>Адміністрування меню</h1>
-    <p>
-      Ця сторінка – навчальна імітація адміністративного інтерфейсу.
-      Посилання в підвалі і перевірка полів у браузері не захищають дані:
-      контроль доступу та остаточна перевірка виконуються на сервері.
-    </p>
-
-    <section class="stats-panel" aria-labelledby="stats-title">
-      <h2 id="stats-title">Статистика меню</h2>
-      <dl class="stats"></dl>
-    </section>
-
-    <section aria-labelledby="items-title">
-      <h2 id="items-title">Позиції каталогу</h2>
-      <p>Посилання «Редагувати» відкриває форму з даними цієї позиції.</p>
-      <div class="table-scroll">
-      <table class="data-table">
-        <caption>Позиції меню кав'ярні</caption>
-        <thead>
-          <tr>
-            <th scope="col">Назва</th>
-            <th scope="col">Категорія</th>
-            <th class="data-table__number" scope="col">Ціна, ₴</th>
-            <th scope="col">Наявність</th>
-            <th scope="col">Дії</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Еспресо</th>
-            <td>Кава</td>
-            <td class="data-table__number"><data value="45">45</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c1">Редагувати Еспресо</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Капучино</th>
-            <td>Кава</td>
-            <td class="data-table__number"><data value="75">75</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c3">Редагувати Капучино</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Лате</th>
-            <td>Кава</td>
-            <td class="data-table__number"><data value="80">80</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c2">Редагувати Лате</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Матча Лате</th>
-            <td>Чай</td>
-            <td class="data-table__number"><data value="95">95</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c4">Редагувати Матча Лате</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Чізкейк Нью-Йорк</th>
-            <td>Десерт</td>
-            <td class="data-table__number"><data value="120">120</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c5">Редагувати Чізкейк Нью-Йорк</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Сезонний гарбузовий лате</th>
-            <td>Сезонне</td>
-            <td class="data-table__number"><data value="110">110</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c6">Редагувати сезонний гарбузовий лате</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Ромашковий чай</th>
-            <td>Чай</td>
-            <td class="data-table__number"><data value="55">55</data></td>
-            <td class="status status--unavailable">немає в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c7">Редагувати ромашковий чай</a></span></td>
-          </tr>
-          <tr>
-            <th scope="row">Tiramisu</th>
-            <td>Десерт</td>
-            <td class="data-table__number"><data value="115">115</data></td>
-            <td class="status status--available">є в наявності</td>
-            <td><span class="data-table__actions"><a href="admin-edit.html?id=c8">Редагувати Tiramisu</a></span></td>
-          </tr>
-        </tbody>
-      </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="add-title">
-      <h2 id="add-title">Додати позицію</h2>
-      <div id="add-errors" class="form-errors" tabindex="-1" hidden></div>
-      <p id="add-status" class="form__status" role="status"></p>
-      <form class="form" id="add-item" action="admin.html" method="get">
-        <fieldset class="form__group">
-          <legend class="form__legend">Основні дані</legend>
-
-          <div class="form__field">
-            <label class="form__label" for="title">Назва</label>
-            <input id="title" name="title" type="text" required minlength="2" maxlength="80" autocomplete="off"
-              data-value-missing="Заповніть назву" aria-describedby="title-error">
-            <p id="title-error" class="form__error"></p>
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="sku">Артикул</label>
-            <input id="sku" name="sku" type="text" required maxlength="6" pattern="^[A-Z]{2}-\d{3}$"
-              data-value-missing="Вкажіть артикул"
-              data-pattern-message="Дві великі латинські літери, дефіс і три цифри, наприклад CF-012"
-              aria-describedby="sku-hint sku-error" title="Дві великі латинські літери, дефіс і три цифри"
-              autocomplete="off">
-            <p id="sku-error" class="form__error"></p>
-          </div>
-          <p class="form__hint" id="sku-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад CF-014.</p>
-
-          <div class="form__field">
-            <label class="form__label" for="category">Категорія</label>
-            <select id="category" name="category" required data-value-missing="Оберіть категорію"
-              aria-describedby="category-error">
-              <option value="">Оберіть категорію</option>
-              <option value="coffee">Кава</option>
-              <option value="tea">Чай</option>
-              <option value="dessert">Десерт</option>
-              <option value="seasonal">Сезонне</option>
-            </select>
-            <p id="category-error" class="form__error"></p>
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="price">Ціна, ₴</label>
-            <input id="price" name="price" type="number" required min="1" max="9999" step="1" inputmode="numeric"
-              data-value-missing="Вкажіть ціну" aria-describedby="price-hint price-error">
-            <p id="price-error" class="form__error"></p>
-          </div>
-          <p class="form__hint" id="price-hint">Від 1 до 9999 грн.</p>
-
-          <div class="form__field">
-            <label class="form__label" for="volume">Об'єм або вага</label>
-            <input id="volume" name="volume" type="number" min="1" max="1000" step="1" inputmode="numeric"
-              aria-describedby="volume-hint volume-error">
-            <p id="volume-error" class="form__error"></p>
-          </div>
-          <p class="form__hint" id="volume-hint">Для кави, чаю й сезонного меню вкажіть ціле число. Для десерту залиште поле порожнім.</p>
-
-          <div class="form__field">
-            <label class="form__label" for="addedAt">Дата додавання</label>
-            <input id="addedAt" name="addedAt" type="date" required min="2024-01-01" max="2027-12-31"
-              data-value-missing="Вкажіть дату додавання" aria-describedby="added-at-hint addedAt-error">
-            <p id="addedAt-error" class="form__error"></p>
-          </div>
-          <p class="form__hint" id="added-at-hint">Дата від 2024-01-01 до 2027-12-31, не пізніше за сьогодні.</p>
-        </fieldset>
-
-        <fieldset class="form__group">
-          <legend class="form__legend">Опис і наявність</legend>
-
-          <p class="form__field">
-            <label class="form__label" id="image-label" for="image">Зображення</label>
-            <label class="dropzone">
-              <input class="dropzone__input" id="image" name="image" type="file"
-                accept="image/svg+xml,image/webp,image/png,.svg,.webp,.png"
-                aria-labelledby="image-label" aria-describedby="image-hint">
-              <span class="dropzone__title">Перетягніть зображення сюди</span>
-              <span class="dropzone__note">або натисніть, щоб обрати</span>
-              <span class="dropzone__file" aria-live="polite">Файл не обрано</span>
-            </label>
-          </p>
-          <p class="form__hint" id="image-hint">Файл SVG, WebP або PNG. Поле не обов'язкове.</p>
-
-          <div class="form__field">
-            <label class="form__label" for="description">Опис</label>
-            <textarea id="description" name="description" required maxlength="300" rows="4"
-              data-value-missing="Заповніть опис" aria-describedby="description-error"></textarea>
-            <p id="description-error" class="form__error"></p>
-          </div>
-
-          <p class="form__field form__field--choice">
-            <label class="form__label">
-              <input id="inStock" name="inStock" type="checkbox" value="true">
-              Є в наявності
-            </label>
-          </p>
-        </fieldset>
-
-        <p class="form__actions">
-          <button class="button button--primary" type="submit">Зберегти</button>
-          <button class="button button--secondary" type="reset">Очистити</button>
-        </p>
-      </form>
-
-      <section id="add-preview" class="preview" hidden aria-labelledby="add-preview-title">
-        <h3 id="add-preview-title">Попередній перегляд</h3>
-        <ul id="add-preview-list" class="catalog__list"></ul>
-        <pre id="add-preview-json" class="preview__json"></pre>
+      <section class="stats-panel" aria-labelledby="stats-title">
+        <h2 id="stats-title">Статистика меню</h2>
+        <dl class="stats"></dl>
       </section>
 
-      <template id="card-template">
-        <article class="card">
-          <h2 class="card__title">
-            <a class="card__title-link" href="details.html"></a>
-          </h2>
-          <p class="card__media">
-            <img width="320" height="210" loading="lazy" alt="">
-          </p>
-          <p class="card__description">
-            <span class="card__description-text" hidden></span>
-          </p>
-          <div class="card__footer">
-            <div class="card__tags">
-              <p class="card__badge"></p>
-              <p class="status"></p>
+      <section aria-labelledby="items-title">
+        <h2 id="items-title">Позиції каталогу</h2>
+        <p>Посилання «Редагувати» відкриває форму з даними цієї позиції.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>
+              Позиції меню кав'ярні
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Назва</th>
+                <th scope="col">Категорія</th>
+                <th class="data-table__number" scope="col">Ціна, ₴</th>
+                <th scope="col">Наявність</th>
+                <th scope="col">Дії</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Еспресо</th>
+                <td>Кава</td>
+                <td class="data-table__number"><data value="45">45</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c1">Редагувати Еспресо</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Капучино</th>
+                <td>Кава</td>
+                <td class="data-table__number"><data value="75">75</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c3">Редагувати Капучино</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Лате</th>
+                <td>Кава</td>
+                <td class="data-table__number"><data value="80">80</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c2">Редагувати Лате</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Матча Лате</th>
+                <td>Чай</td>
+                <td class="data-table__number"><data value="95">95</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c4">Редагувати Матча Лате</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Чізкейк Нью-Йорк</th>
+                <td>Десерт</td>
+                <td class="data-table__number"><data value="120">120</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c5">Редагувати Чізкейк Нью-Йорк</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Сезонний гарбузовий лате</th>
+                <td>Сезонне</td>
+                <td class="data-table__number"><data value="110">110</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c6">Редагувати сезонний гарбузовий лате</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Ромашковий чай</th>
+                <td>Чай</td>
+                <td class="data-table__number"><data value="55">55</data></td>
+                <td class="status status--unavailable">немає в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c7">Редагувати ромашковий чай</a></span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Tiramisu</th>
+                <td>Десерт</td>
+                <td class="data-table__number"><data value="115">115</data></td>
+                <td class="status status--available">є в наявності</td>
+                <td>
+                  <span class="data-table__actions"
+                    ><a href="admin-edit.html?id=c8">Редагувати Tiramisu</a></span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="add-title">
+        <h2 id="add-title">Додати позицію</h2>
+        <div id="add-errors" class="form-errors" tabindex="-1" hidden></div>
+        <p id="add-status" class="form__status" role="status"></p>
+        <form class="form" id="add-item" action="admin.html" method="get">
+          <fieldset class="form__group">
+            <legend class="form__legend">Основні дані</legend>
+
+            <div class="form__field">
+              <label class="form__label" for="title">Назва</label>
+              <input
+                id="title"
+                name="title"
+                type="text"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="off"
+                data-value-missing="Заповніть назву"
+                aria-describedby="title-error"
+              />
+              <p id="title-error" class="form__error"></p>
             </div>
-            <p class="card__meta">
-              <data class="card__price" value=""></data>
-              <data class="card__volume" value=""></data>
-              <span class="card__actions">
-                <button class="card__icon" type="button" data-action="favorite" aria-pressed="false" aria-label="У вибране">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
-                    <path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                  </svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
-                    <path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="card__icon" type="button" data-action="toggle-description" aria-expanded="false" aria-controls="description" aria-label="Показати опис">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
-                    <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                    <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                  </svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
-                    <path d="M3 4.5 20 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M9.2 6.7A9 9 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a16 16 0 0 1-3.1 3.6M6.2 7.4C4 9 2.5 12 2.5 12S6 17.5 12 17.5a9 9 0 0 0 3.6-.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-              </span>
+
+            <div class="form__field">
+              <label class="form__label" for="sku">Артикул</label>
+              <input
+                id="sku"
+                name="sku"
+                type="text"
+                required
+                maxlength="6"
+                pattern="^[A-Z]{2}-\d{3}$"
+                data-value-missing="Вкажіть артикул"
+                data-pattern-message="Дві великі латинські літери, дефіс і три цифри, наприклад CF-012"
+                aria-describedby="sku-hint sku-error"
+                title="Дві великі латинські літери, дефіс і три цифри"
+                autocomplete="off"
+              />
+              <p id="sku-error" class="form__error"></p>
+            </div>
+            <p class="form__hint" id="sku-hint">
+              Формат: дві великі латинські літери, дефіс і три цифри, наприклад CF-014.
             </p>
-            <p class="card__added"><time datetime=""></time></p>
-          </div>
-        </article>
-      </template>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <p class="site-footer__title">Кав'ярня</p>
-    <nav class="site-footer__nav" aria-label="Навігація в підвалі">
-      <ul class="site-footer__list">
-        <li class="site-footer__item"><a class="site-footer__link" href="index.html">Меню</a></li>
-        <li class="site-footer__item"><a class="site-footer__link" href="about.html">Про кав'ярню</a></li>
-        <li class="site-footer__item"><a class="site-footer__link" href="admin.html" aria-current="page">Адміністрування</a></li>
-      </ul>
-    </nav>
-    <p class="site-footer__copy">
-      <small>© 2026 Кав'ярня.</small>
-    </p>
-  </footer>
-  <script src="js/file-drop.js" defer></script>
-  <script type="module" src="js/nav-state.js"></script>
-  <script type="module" src="js/create-page.js"></script>
-</body>
+            <div class="form__field">
+              <label class="form__label" for="category">Категорія</label>
+              <select
+                id="category"
+                name="category"
+                required
+                data-value-missing="Оберіть категорію"
+                aria-describedby="category-error"
+              >
+                <option value="">Оберіть категорію</option>
+                <option value="coffee">Кава</option>
+                <option value="tea">Чай</option>
+                <option value="dessert">Десерт</option>
+                <option value="seasonal">Сезонне</option>
+              </select>
+              <p id="category-error" class="form__error"></p>
+            </div>
 
+            <div class="form__field">
+              <label class="form__label" for="price">Ціна, ₴</label>
+              <input
+                id="price"
+                name="price"
+                type="number"
+                required
+                min="1"
+                max="9999"
+                step="1"
+                inputmode="numeric"
+                data-value-missing="Вкажіть ціну"
+                aria-describedby="price-hint price-error"
+              />
+              <p id="price-error" class="form__error"></p>
+            </div>
+            <p class="form__hint" id="price-hint">Від 1 до 9999 грн.</p>
+
+            <div class="form__field">
+              <label class="form__label" for="volume">Об'єм або вага</label>
+              <input
+                id="volume"
+                name="volume"
+                type="number"
+                min="1"
+                max="1000"
+                step="1"
+                inputmode="numeric"
+                aria-describedby="volume-hint volume-error"
+              />
+              <p id="volume-error" class="form__error"></p>
+            </div>
+            <p class="form__hint" id="volume-hint">
+              Для кави, чаю й сезонного меню вкажіть ціле число. Для десерту залиште поле порожнім.
+            </p>
+
+            <div class="form__field">
+              <label class="form__label" for="addedAt">Дата додавання</label>
+              <input
+                id="addedAt"
+                name="addedAt"
+                type="date"
+                required
+                min="2024-01-01"
+                max="2027-12-31"
+                data-value-missing="Вкажіть дату додавання"
+                aria-describedby="added-at-hint addedAt-error"
+              />
+              <p id="addedAt-error" class="form__error"></p>
+            </div>
+            <p class="form__hint" id="added-at-hint">
+              Дата від 2024-01-01 до 2027-12-31, не пізніше за сьогодні.
+            </p>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Опис і наявність</legend>
+
+            <p class="form__field">
+              <label class="form__label" id="image-label" for="image">Зображення</label>
+              <label class="dropzone">
+                <input
+                  class="dropzone__input"
+                  id="image"
+                  name="image"
+                  type="file"
+                  accept="image/svg+xml,image/webp,image/png,.svg,.webp,.png"
+                  aria-labelledby="image-label"
+                  aria-describedby="image-hint"
+                />
+                <span class="dropzone__title">Перетягніть зображення сюди</span>
+                <span class="dropzone__note">або натисніть, щоб обрати</span>
+                <span class="dropzone__file" aria-live="polite">Файл не обрано</span>
+              </label>
+            </p>
+            <p class="form__hint" id="image-hint">Файл SVG, WebP або PNG. Поле не обов'язкове.</p>
+
+            <div class="form__field">
+              <label class="form__label" for="description">Опис</label>
+              <textarea
+                id="description"
+                name="description"
+                required
+                maxlength="300"
+                rows="4"
+                data-value-missing="Заповніть опис"
+                aria-describedby="description-error"
+              ></textarea>
+              <p id="description-error" class="form__error"></p>
+            </div>
+
+            <p class="form__field form__field--choice">
+              <label class="form__label">
+                <input id="inStock" name="inStock" type="checkbox" value="true" />
+                Є в наявності
+              </label>
+            </p>
+          </fieldset>
+
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Зберегти</button>
+            <button class="button button--secondary" type="reset">Очистити</button>
+          </p>
+        </form>
+
+        <section id="add-preview" class="preview" hidden aria-labelledby="add-preview-title">
+          <h3 id="add-preview-title">Попередній перегляд</h3>
+          <ul id="add-preview-list" class="catalog__list"></ul>
+          <pre id="add-preview-json" class="preview__json"></pre>
+        </section>
+
+        <template id="card-template">
+          <article class="card">
+            <h2 class="card__title">
+              <a class="card__title-link" href="details.html"></a>
+            </h2>
+            <p class="card__media">
+              <img width="320" height="210" loading="lazy" alt="" />
+            </p>
+            <p class="card__description">
+              <span class="card__description-text" hidden></span>
+            </p>
+            <div class="card__footer">
+              <div class="card__tags">
+                <p class="card__badge"></p>
+                <p class="status"></p>
+              </div>
+              <p class="card__meta">
+                <data class="card__price" value=""></data>
+                <data class="card__volume" value=""></data>
+                <span class="card__actions">
+                  <button
+                    class="card__icon"
+                    type="button"
+                    data-action="favorite"
+                    aria-pressed="false"
+                    aria-label="У вибране"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
+                      <path
+                        d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
+                      <path
+                        d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    class="card__icon"
+                    type="button"
+                    data-action="toggle-description"
+                    aria-expanded="false"
+                    aria-controls="description"
+                    aria-label="Показати опис"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
+                      <path
+                        d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="2.6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
+                      <path
+                        d="M3 4.5 20 19"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M9.2 6.7A9 9 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a16 16 0 0 1-3.1 3.6M6.2 7.4C4 9 2.5 12 2.5 12S6 17.5 12 17.5a9 9 0 0 0 3.6-.8"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </span>
+              </p>
+              <p class="card__added"><time datetime=""></time></p>
+            </div>
+          </article>
+        </template>
+      </section>
+    </main>
+
+    <!-- include: site-footer.html -->
+    <script type="module" src="/src/admin-page.ts"></script>
+  </body>
 </html>

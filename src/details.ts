@@ -15,10 +15,7 @@ import {
   formatQuantity,
   volumeUnit,
 } from "./format.js";
-import {
-  detailsItemDescription,
-  updateDetailsMetadata,
-} from "./page-meta.js";
+import { detailsItemDescription, updateDetailsMetadata } from "./page-meta.js";
 import { setTransitionName } from "./motion.js";
 import { applyItemJsonLd } from "./structured-data.js";
 import type { Item, Portion } from "./types/item.js";
@@ -274,10 +271,12 @@ function createSpecs(item: Item): HTMLElement {
   );
 
   if (item.volume !== null) {
-    list.append(createPair(
-      "Об'єм",
-      dataValue(item.volume, formatQuantity(item.volume, volumeUnit(item.category))),
-    ));
+    list.append(
+      createPair(
+        "Об'єм",
+        dataValue(item.volume, formatQuantity(item.volume, volumeUnit(item.category))),
+      ),
+    );
   }
 
   const added = document.createElement("time");
@@ -415,7 +414,7 @@ function createReview(review: Review): HTMLLIElement {
   const author = document.createElement("p");
   author.className = "guest-reviews__author";
   const name = review.authorName.trim() === "" ? "Гість" : review.authorName;
-  author.textContent = `${name}, оцінка ${review.rating} із 5`;
+  author.textContent = `${name}, оцінка ${String(review.rating)} із 5`;
 
   const comment = document.createElement("p");
   comment.textContent = review.comment;

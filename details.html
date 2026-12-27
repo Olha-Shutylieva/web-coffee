@@ -1,240 +1,372 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk" class="motion-pages">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Позиція меню кав'ярні: фото, характеристики, порції з цінами та форма відгуку."
+    />
+    <title>Позиція – Кав'ярня</title>
+    <link rel="canonical" href="https://olha-shutylieva.github.io/web-coffee/details.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Кав'ярня" />
+    <meta property="og:title" content="Позиція – Кав'ярня" />
+    <meta
+      property="og:description"
+      content="Позиція меню кав'ярні: фото, характеристики, порції з цінами та форма відгуку."
+    />
+    <meta property="og:url" content="https://olha-shutylieva.github.io/web-coffee/details.html" />
+    <meta
+      property="og:image"
+      content="https://olha-shutylieva.github.io/web-coffee/images/og-preview.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Чашка капучино на столі кав'ярні" />
+    <link
+      rel="preload"
+      href="fonts/inter-cyrillic-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/inter-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      const detailsId = new URLSearchParams(location.search).get("id");
+      if (detailsId !== null && detailsId.trim() !== "") {
+        const preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "image";
+        preload.href = `images/${encodeURIComponent(detailsId.trim())}-square-480.webp`;
+        preload.setAttribute("fetchpriority", "high");
+        document.head.append(preload);
+      }
+    </script>
+    <!-- include: theme-script.html -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/view-transitions.css" />
+    <script>
+      getComputedStyle(document.documentElement).color;
+    </script>
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Позиція меню кав'ярні: фото, характеристики, порції з цінами та форма відгуку.">
-  <title>Позиція – Кав'ярня</title>
-  <link rel="canonical" href="https://olha-shutylieva.github.io/web-coffee/details.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="uk_UA">
-  <meta property="og:site_name" content="Кав'ярня">
-  <meta property="og:title" content="Позиція – Кав'ярня">
-  <meta property="og:description"
-    content="Позиція меню кав'ярні: фото, характеристики, порції з цінами та форма відгуку.">
-  <meta property="og:url" content="https://olha-shutylieva.github.io/web-coffee/details.html">
-  <meta property="og:image" content="https://olha-shutylieva.github.io/web-coffee/images/og-preview.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Чашка капучино на столі кав'ярні">
-  <link rel="preload" href="fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    const detailsId = new URLSearchParams(location.search).get("id");
-    if (detailsId !== null && detailsId.trim() !== "") {
-      const preload = document.createElement("link");
-      preload.rel = "preload";
-      preload.as = "image";
-      preload.href = `images/${encodeURIComponent(detailsId.trim())}-square-480.webp`;
-      preload.setAttribute("fetchpriority", "high");
-      document.head.append(preload);
-    }
-  </script>
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/view-transitions.css">
-  <script>getComputedStyle(document.documentElement).color;</script>
-</head>
+  <body>
+    <a class="skip-link" href="#content">Перейти до змісту</a>
 
-<body>
-  <a class="skip-link" href="#content">Перейти до змісту</a>
+    <!-- include: site-header.html -->
 
-  <header class="site-header">
-    <p class="site-header__brand">
-      <a class="site-header__logo" href="index.html">
-        <img src="images/logo.svg" width="40" height="40" alt="">
-        Кав'ярня
-      </a>
-    </p>
+    <main class="page page--reading page--details" id="content">
+      <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Меню</a></li>
+          <li class="breadcrumbs__item">
+            <a href="details.html" aria-current="page" id="crumb-current">Позиція</a>
+          </li>
+        </ol>
+      </nav>
 
-    <button class="site-header__menu-button" type="button" popovertarget="site-nav" aria-controls="site-nav">Меню</button>
-    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
-      <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Меню</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про кав'ярню</a></li>
-      </ul>
-    </nav>
+      <noscript>
+        <p>Щоб побачити позицію, увімкніть JavaScript.</p>
+      </noscript>
 
-    <search class="site-search">
-      <form class="site-search__form" action="index.html" method="get" role="search">
-        <label class="site-search__label" for="search">Пошук напою</label>
-        <input class="site-search__input" id="search" name="q" type="search" placeholder="Пошук напою..." maxlength="80">
-        <button class="button button--primary" type="submit">Знайти</button>
-      </form>
-    </search>
-  </header>
+      <p id="details-notice" class="notice" role="status"></p>
+      <p id="details-status" class="form__status" role="status">Завантаження…</p>
 
-  <main class="page page--reading page--details" id="content">
-    <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-      <ol class="breadcrumbs__list">
-        <li class="breadcrumbs__item"><a href="index.html">Меню</a></li>
-        <li class="breadcrumbs__item"><a href="details.html" aria-current="page" id="crumb-current">Позиція</a></li>
-      </ol>
-    </nav>
+      <h1 id="item-title">Позиція меню</h1>
+      <div id="item" aria-busy="true"></div>
 
-    <noscript>
-      <p>Щоб побачити позицію, увімкніть JavaScript.</p>
-    </noscript>
+      <section id="related" aria-labelledby="related-title">
+        <h2 id="related-title">Схожі позиції</h2>
+        <ul id="related-list" class="catalog__list"></ul>
+      </section>
 
-    <p id="details-notice" class="notice" role="status"></p>
-    <p id="details-status" class="form__status" role="status">Завантаження…</p>
-
-    <h1 id="item-title">Позиція меню</h1>
-    <div id="item" aria-busy="true"></div>
-
-    <section id="related" aria-labelledby="related-title">
-      <h2 id="related-title">Схожі позиції</h2>
-      <ul id="related-list" class="catalog__list"></ul>
-    </section>
-
-    <section id="review" aria-labelledby="review-title">
-      <h2 id="review-title">Відгук</h2>
-      <p>Розкажіть, якою була позиція. Форма надсилається методом get, тож відповіді видно в адресному рядку.</p>
-      <p id="review-status" class="form__status" aria-live="polite"></p>
-      <div id="review-errors" class="form-errors" tabindex="-1" hidden></div>
-      <form class="form" id="review-form" action="details.html#review" method="get">
-        <div class="form__field">
-          <label class="form__label" for="review-author">Ім'я</label>
-          <input id="review-author" name="authorName" type="text" autocomplete="name" minlength="2" maxlength="80"
-            aria-describedby="author-error">
-          <p id="author-error" class="form__error"></p>
-        </div>
-
-        <div class="form__field">
-          <label class="form__label" for="review-email">Електронна пошта</label>
-          <input id="review-email" name="email" type="email" autocomplete="email" required maxlength="80"
-            data-value-missing="Вкажіть електронну пошту" aria-describedby="email-error">
-          <p id="email-error" class="form__error"></p>
-        </div>
-
-        <div class="form__field">
-          <label class="form__label" for="review-phone">Телефон</label>
-          <input id="review-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="13"
-            pattern="^\+380\d{9}$"
-            data-pattern-message="Введіть телефон у форматі +380 і 9 цифр, наприклад +380501112233"
-            aria-describedby="phone-hint phone-error">
-          <p id="phone-error" class="form__error"></p>
-        </div>
-        <p class="form__hint" id="phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</p>
-
-        <fieldset class="form__group" aria-describedby="rating-error">
-          <legend class="form__legend">Оцінка</legend>
-          <div class="form__choices">
-            <p class="form__field form__field--choice">
-              <label class="form__label"><input id="rating-1" type="radio" name="rating" value="1" required data-value-missing="Оберіть оцінку" aria-describedby="rating-error"> 1</label>
-            </p>
-            <p class="form__field form__field--choice">
-              <label class="form__label"><input id="rating-2" type="radio" name="rating" value="2" aria-describedby="rating-error"> 2</label>
-            </p>
-            <p class="form__field form__field--choice">
-              <label class="form__label"><input id="rating-3" type="radio" name="rating" value="3" aria-describedby="rating-error"> 3</label>
-            </p>
-            <p class="form__field form__field--choice">
-              <label class="form__label"><input id="rating-4" type="radio" name="rating" value="4" aria-describedby="rating-error"> 4</label>
-            </p>
-            <p class="form__field form__field--choice">
-              <label class="form__label"><input id="rating-5" type="radio" name="rating" value="5" aria-describedby="rating-error"> 5</label>
-            </p>
+      <section id="review" aria-labelledby="review-title">
+        <h2 id="review-title">Відгук</h2>
+        <p>
+          Розкажіть, якою була позиція. Форма надсилається методом get, тож відповіді видно в
+          адресному рядку.
+        </p>
+        <p id="review-status" class="form__status" aria-live="polite"></p>
+        <div id="review-errors" class="form-errors" tabindex="-1" hidden></div>
+        <form class="form" id="review-form" action="details.html#review" method="get">
+          <div class="form__field">
+            <label class="form__label" for="review-author">Ім'я</label>
+            <input
+              id="review-author"
+              name="authorName"
+              type="text"
+              autocomplete="name"
+              minlength="2"
+              maxlength="80"
+              aria-describedby="author-error"
+            />
+            <p id="author-error" class="form__error"></p>
           </div>
-          <p id="rating-error" class="form__error"></p>
-        </fieldset>
 
-        <p class="form__field">
-          <label class="form__label" for="sweetness">Солодкість</label>
-          <input id="sweetness" name="sweetness" type="range" min="0" max="5" step="1" value="2"
-            aria-describedby="sweetness-hint">
+          <div class="form__field">
+            <label class="form__label" for="review-email">Електронна пошта</label>
+            <input
+              id="review-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="80"
+              data-value-missing="Вкажіть електронну пошту"
+              aria-describedby="email-error"
+            />
+            <p id="email-error" class="form__error"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="review-phone">Телефон</label>
+            <input
+              id="review-phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              maxlength="13"
+              pattern="^\+380\d{9}$"
+              data-pattern-message="Введіть телефон у форматі +380 і 9 цифр, наприклад +380501112233"
+              aria-describedby="phone-hint phone-error"
+            />
+            <p id="phone-error" class="form__error"></p>
+          </div>
+          <p class="form__hint" id="phone-hint">
+            Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.
+          </p>
+
+          <fieldset class="form__group" aria-describedby="rating-error">
+            <legend class="form__legend">Оцінка</legend>
+            <div class="form__choices">
+              <p class="form__field form__field--choice">
+                <label class="form__label"
+                  ><input
+                    id="rating-1"
+                    type="radio"
+                    name="rating"
+                    value="1"
+                    required
+                    data-value-missing="Оберіть оцінку"
+                    aria-describedby="rating-error"
+                  />
+                  1</label
+                >
+              </p>
+              <p class="form__field form__field--choice">
+                <label class="form__label"
+                  ><input
+                    id="rating-2"
+                    type="radio"
+                    name="rating"
+                    value="2"
+                    aria-describedby="rating-error"
+                  />
+                  2</label
+                >
+              </p>
+              <p class="form__field form__field--choice">
+                <label class="form__label"
+                  ><input
+                    id="rating-3"
+                    type="radio"
+                    name="rating"
+                    value="3"
+                    aria-describedby="rating-error"
+                  />
+                  3</label
+                >
+              </p>
+              <p class="form__field form__field--choice">
+                <label class="form__label"
+                  ><input
+                    id="rating-4"
+                    type="radio"
+                    name="rating"
+                    value="4"
+                    aria-describedby="rating-error"
+                  />
+                  4</label
+                >
+              </p>
+              <p class="form__field form__field--choice">
+                <label class="form__label"
+                  ><input
+                    id="rating-5"
+                    type="radio"
+                    name="rating"
+                    value="5"
+                    aria-describedby="rating-error"
+                  />
+                  5</label
+                >
+              </p>
+            </div>
+            <p id="rating-error" class="form__error"></p>
+          </fieldset>
+
+          <p class="form__field">
+            <label class="form__label" for="sweetness">Солодкість</label>
+            <input
+              id="sweetness"
+              name="sweetness"
+              type="range"
+              min="0"
+              max="5"
+              step="1"
+              value="2"
+              aria-describedby="sweetness-hint"
+            />
+          </p>
+          <p class="form__hint" id="sweetness-hint">
+            Від 0 (без цукру) до 5 (дуже солодко). Повзунок завжди передає число.
+          </p>
+
+          <div class="form__field">
+            <label class="form__label" for="review-comment">Коментар</label>
+            <textarea
+              id="review-comment"
+              name="comment"
+              minlength="10"
+              maxlength="500"
+              rows="4"
+              aria-describedby="comment-hint comment-error"
+            ></textarea>
+            <p id="comment-error" class="form__error"></p>
+          </div>
+          <p class="form__hint" id="comment-hint">
+            Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів без пробілів на
+            краях.
+          </p>
+
+          <div class="form__field form__field--choice">
+            <label class="form__label">
+              <input
+                id="review-consent"
+                name="consent"
+                type="checkbox"
+                value="yes"
+                required
+                data-value-missing="Підтвердьте згоду з правилами публікації відгуку"
+                aria-describedby="consent-error"
+              />
+              Погоджуюся з правилами публікації відгуку
+            </label>
+            <p id="consent-error" class="form__error"></p>
+          </div>
+
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Надіслати відгук</button>
+            <button class="button button--secondary" type="reset">Очистити</button>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <!-- include: site-footer.html -->
+    <template id="card-template">
+      <article class="card">
+        <h2 class="card__title">
+          <a class="card__title-link" href="details.html"></a>
+        </h2>
+        <p class="card__media">
+          <img width="320" height="210" loading="lazy" alt="" />
         </p>
-        <p class="form__hint" id="sweetness-hint">Від 0 (без цукру) до 5 (дуже солодко). Повзунок завжди передає число.</p>
-
-        <div class="form__field">
-          <label class="form__label" for="review-comment">Коментар</label>
-          <textarea id="review-comment" name="comment" minlength="10" maxlength="500" rows="4"
-            aria-describedby="comment-hint comment-error"></textarea>
-          <p id="comment-error" class="form__error"></p>
-        </div>
-        <p class="form__hint" id="comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів без пробілів на краях.</p>
-
-        <div class="form__field form__field--choice">
-          <label class="form__label">
-            <input id="review-consent" name="consent" type="checkbox" value="yes" required
-              data-value-missing="Підтвердьте згоду з правилами публікації відгуку"
-              aria-describedby="consent-error">
-            Погоджуюся з правилами публікації відгуку
-          </label>
-          <p id="consent-error" class="form__error"></p>
-        </div>
-
-        <p class="form__actions">
-          <button class="button button--primary" type="submit">Надіслати відгук</button>
-          <button class="button button--secondary" type="reset">Очистити</button>
+        <p class="card__description">
+          <span class="card__description-text" hidden></span>
         </p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p class="site-footer__title">Кав'ярня</p>
-    <nav class="site-footer__nav" aria-label="Навігація в підвалі">
-      <ul class="site-footer__list">
-        <li class="site-footer__item"><a class="site-footer__link" href="index.html">Меню</a></li>
-        <li class="site-footer__item"><a class="site-footer__link" href="about.html">Про кав'ярню</a></li>
-        <li class="site-footer__item"><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
-      </ul>
-    </nav>
-    <p class="site-footer__copy">
-      <small>© 2026 Кав'ярня.</small>
-    </p>
-  </footer>
-  <script type="module" src="js/nav-state.js"></script>
-  <script type="module" src="js/details-page.js"></script>
-  <script type="module" src="js/feedback.js"></script>
-  <template id="card-template">
-    <article class="card">
-      <h2 class="card__title">
-        <a class="card__title-link" href="details.html"></a>
-      </h2>
-      <p class="card__media">
-        <img width="320" height="210" loading="lazy" alt="">
-      </p>
-      <p class="card__description">
-        <span class="card__description-text" hidden></span>
-      </p>
-      <div class="card__footer">
-        <div class="card__tags">
-          <p class="card__badge"></p>
-          <p class="status"></p>
+        <div class="card__footer">
+          <div class="card__tags">
+            <p class="card__badge"></p>
+            <p class="status"></p>
+          </div>
+          <p class="card__meta">
+            <data class="card__price" value=""></data>
+            <data class="card__volume" value=""></data>
+            <span class="card__actions">
+              <button
+                class="card__icon"
+                type="button"
+                data-action="favorite"
+                aria-pressed="false"
+                aria-label="У вибране"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
+                  <path
+                    d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
+                  <path
+                    d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+              <button
+                class="card__icon"
+                type="button"
+                data-action="toggle-description"
+                aria-expanded="false"
+                aria-controls="description"
+                aria-label="Показати опис"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
+                  <path
+                    d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="2.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
+                  <path
+                    d="M3 4.5 20 19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M9.2 6.7A9 9 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a16 16 0 0 1-3.1 3.6M6.2 7.4C4 9 2.5 12 2.5 12S6 17.5 12 17.5a9 9 0 0 0 3.6-.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </span>
+          </p>
+          <p class="card__added"><time datetime=""></time></p>
         </div>
-        <p class="card__meta">
-          <data class="card__price" value=""></data>
-          <data class="card__volume" value=""></data>
-          <span class="card__actions">
-            <button class="card__icon" type="button" data-action="favorite" aria-pressed="false" aria-label="У вибране">
-              <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
-                <path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
-                <path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.6L5.5 20V5.5a1 1 0 0 1 1-1z" fill="currentColor"/>
-              </svg>
-            </button>
-            <button class="card__icon" type="button" data-action="toggle-description" aria-expanded="false" aria-controls="description" aria-label="Показати опис">
-              <svg viewBox="0 0 24 24" aria-hidden="true" data-state="off">
-                <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true" data-state="on">
-                <path d="M3 4.5 20 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M9.2 6.7A9 9 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a16 16 0 0 1-3.1 3.6M6.2 7.4C4 9 2.5 12 2.5 12S6 17.5 12 17.5a9 9 0 0 0 3.6-.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-          </span>
-        </p>
-        <p class="card__added"><time datetime=""></time></p>
-      </div>
-    </article>
-  </template>
-</body>
-
+      </article>
+    </template>
+    <script type="module" src="/src/details-page.ts"></script>
+  </body>
 </html>

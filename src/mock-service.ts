@@ -75,10 +75,7 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
       }
       return parseOne(await respond(found, options, signal), isItem);
     },
-    async getItemsByCategory(
-      category: Category,
-      signal?: AbortSignal,
-    ): Promise<readonly Item[]> {
+    async getItemsByCategory(category: Category, signal?: AbortSignal): Promise<readonly Item[]> {
       const found = store.filter((item) => item.category === category);
       return parseList(await respond(found, options, signal), isItem);
     },
@@ -140,7 +137,11 @@ function parsePage(json: string): Page<Item> {
   if (!isRecord(data) || !Array.isArray(data.data)) {
     throw new ServiceError("Відповідь сервісу має неочікувану форму");
   }
-  if (typeof data.page !== "number" || typeof data.pages !== "number" || typeof data.total !== "number") {
+  if (
+    typeof data.page !== "number" ||
+    typeof data.pages !== "number" ||
+    typeof data.total !== "number"
+  ) {
     throw new ServiceError("Відповідь сервісу має неочікувану форму");
   }
   return {
@@ -160,20 +161,17 @@ function pickDelay(options: MockOptions): number {
 }
 
 async function prepare(options: MockOptions, signal?: AbortSignal): Promise<void> {
-  const timed = signal === undefined
-    ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-    : withTimeout(signal, REQUEST_TIMEOUT_MS);
+  const timed =
+    signal === undefined
+      ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      : withTimeout(signal, REQUEST_TIMEOUT_MS);
   await delay(pickDelay(options), timed);
   if (options.random() < options.failureRate) {
     throw new ServiceError("Сервіс тимчасово недоступний");
   }
 }
 
-async function respond(
-  body: unknown,
-  options: MockOptions,
-  signal?: AbortSignal,
-): Promise<string> {
+async function respond(body: unknown, options: MockOptions, signal?: AbortSignal): Promise<string> {
   await prepare(options, signal);
   return JSON.stringify(body);
 }

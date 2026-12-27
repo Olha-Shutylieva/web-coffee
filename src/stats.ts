@@ -15,10 +15,9 @@ export function renderStats(
     statRow("Найнижча ціна", stats.min === null ? DASH : formatPrice(stats.min)),
     statRow("Найвища ціна", stats.max === null ? DASH : formatPrice(stats.max)),
     statRow("У наявності", String(stats.inStock)),
-    ...Object.entries(byCategory).map(([category, count]) => statRow(
-      formatCategory(category),
-      String(count),
-    )),
+    ...Object.entries(byCategory).map(([category, count]) =>
+      statRow(formatCategory(category), String(count)),
+    ),
   ];
   list.replaceChildren(...rows);
 }

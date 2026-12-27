@@ -1,4 +1,4 @@
-import { isFormField, type FormField } from "./form-fields.js";
+import type { FormField } from "./form-fields.js";
 
 const VALIDITY_FLAGS = [
   "valueMissing",
@@ -28,12 +28,11 @@ function messageFor(flag: ValidityFlag, field: FormField): string {
         ? "Введіть адресу у форматі name@example.com"
         : "Введіть значення у правильному форматі";
     case "patternMismatch":
-      return field.dataset.patternMessage
-        || "Введіть значення у правильному форматі";
+      return field.dataset.patternMessage || "Введіть значення у правильному форматі";
     case "tooShort":
-      return `Введіть щонайменше ${minLengthOf(field)} символів`;
+      return `Введіть щонайменше ${String(minLengthOf(field))} символів`;
     case "tooLong":
-      return `Введіть не більше ${maxLengthOf(field)} символів`;
+      return `Введіть не більше ${String(maxLengthOf(field))} символів`;
     case "rangeUnderflow":
       return rangeMessage(field, "min");
     case "rangeOverflow":

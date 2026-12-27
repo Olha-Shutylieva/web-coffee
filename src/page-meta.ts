@@ -2,11 +2,7 @@ import type { Item } from "./types/item.js";
 
 export const SITE_ORIGIN = "https://olha-shutylieva.github.io/web-coffee";
 
-export function updateDetailsMetadata(
-  title: string,
-  description: string,
-  pagePath: string,
-): void {
+export function updateDetailsMetadata(title: string, description: string, pagePath: string): void {
   document.title = title;
   setNamedMeta("description", description);
   setPropertyMeta("og:title", title);

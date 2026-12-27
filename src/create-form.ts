@@ -43,10 +43,18 @@ export function bindCreateForm(view: CreateFormView): void {
   };
 
   view.form.noValidate = true;
-  view.form.addEventListener("input", (event) => handleFieldInput(event, options));
-  view.form.addEventListener("focusout", (event) => handleFieldBlur(event, options));
-  view.form.addEventListener("change", (event) => handleFieldChange(event, options));
-  view.form.addEventListener("reset", (event) => handleReset(event, options));
+  view.form.addEventListener("input", (event) => {
+    handleFieldInput(event, options);
+  });
+  view.form.addEventListener("focusout", (event) => {
+    handleFieldBlur(event, options);
+  });
+  view.form.addEventListener("change", (event) => {
+    handleFieldChange(event, options);
+  });
+  view.form.addEventListener("reset", (event) => {
+    handleReset(event, options);
+  });
   view.form.addEventListener("submit", (event) => {
     event.preventDefault();
     const submit = submitButton(view.form);
@@ -72,13 +80,16 @@ export function bindCreateForm(view: CreateFormView): void {
     void finish(draft);
   });
 
-  void view.service.getItems().then((items) => {
-    known = items;
-    view.onItems?.(items);
-  }).catch((error: unknown) => {
-    console.error(error);
-    view.status.textContent = describeError(error).message;
-  });
+  void view.service
+    .getItems()
+    .then((items) => {
+      known = items;
+      view.onItems?.(items);
+    })
+    .catch((error: unknown) => {
+      console.error(error);
+      view.status.textContent = describeError(error).message;
+    });
 
   async function finish(draft: DraftItem): Promise<void> {
     try {

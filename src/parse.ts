@@ -20,49 +20,52 @@ function isPortion(value: unknown): value is Portion {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.name === "string"
-    && isFiniteNumber(value.volume)
-    && isSizeUnit(value.unit)
-    && isFiniteNumber(value.price)
-    && isFiniteNumber(value.calories);
+  return (
+    typeof value.name === "string" &&
+    isFiniteNumber(value.volume) &&
+    isSizeUnit(value.unit) &&
+    isFiniteNumber(value.price) &&
+    isFiniteNumber(value.calories)
+  );
 }
 
 export function isItem(value: unknown): value is Item {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.id === "string"
-    && typeof value.title === "string"
-    && typeof value.sku === "string"
-    && typeof value.image === "string"
-    && typeof value.imageAlt === "string"
-    && typeof value.category === "string"
-    && isCategory(value.category)
-    && isFiniteNumber(value.price)
-    && (value.volume === null || isFiniteNumber(value.volume))
-    && typeof value.addedAt === "string"
-    && typeof value.description === "string"
-    && typeof value.inStock === "boolean"
-    && Array.isArray(value.sizes)
-    && value.sizes.every(isPortion);
+  return (
+    typeof value.id === "string" &&
+    typeof value.title === "string" &&
+    typeof value.sku === "string" &&
+    typeof value.image === "string" &&
+    typeof value.imageAlt === "string" &&
+    typeof value.category === "string" &&
+    isCategory(value.category) &&
+    isFiniteNumber(value.price) &&
+    (value.volume === null || isFiniteNumber(value.volume)) &&
+    typeof value.addedAt === "string" &&
+    typeof value.description === "string" &&
+    typeof value.inStock === "boolean" &&
+    Array.isArray(value.sizes) &&
+    value.sizes.every(isPortion)
+  );
 }
 
 export function isReview(value: unknown): value is Review {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.id === "string"
-    && typeof value.itemId === "string"
-    && typeof value.authorName === "string"
-    && isFiniteNumber(value.rating)
-    && typeof value.comment === "string"
-    && typeof value.createdAt === "string";
+  return (
+    typeof value.id === "string" &&
+    typeof value.itemId === "string" &&
+    typeof value.authorName === "string" &&
+    isFiniteNumber(value.rating) &&
+    typeof value.comment === "string" &&
+    typeof value.createdAt === "string"
+  );
 }
 
-export function parseList<T>(
-  json: string,
-  isValue: (value: unknown) => value is T,
-): T[] {
+export function parseList<T>(json: string, isValue: (value: unknown) => value is T): T[] {
   const data: unknown = JSON.parse(json);
   if (!Array.isArray(data)) {
     return [];
@@ -71,10 +74,7 @@ export function parseList<T>(
   return values.filter(isValue);
 }
 
-export function parseOne<T>(
-  json: string,
-  isValue: (value: unknown) => value is T,
-): T {
+export function parseOne<T>(json: string, isValue: (value: unknown) => value is T): T {
   const data: unknown = JSON.parse(json);
   if (!isValue(data)) {
     throw new ServiceError("Відповідь сервісу має неочікувану форму");
@@ -98,10 +98,12 @@ export function isPageResponse(value: unknown): value is PageResponse {
   if (!isRecord(value) || !Array.isArray(value.data)) {
     return false;
   }
-  return isFiniteNumber(value.pages)
-    && isFiniteNumber(value.items)
-    && isPageLink(value.first)
-    && isPageLink(value.prev);
+  return (
+    isFiniteNumber(value.pages) &&
+    isFiniteNumber(value.items) &&
+    isPageLink(value.first) &&
+    isPageLink(value.prev)
+  );
 }
 
 export function parsePageResponse(json: string): Page<Item> | null {

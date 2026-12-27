@@ -13,9 +13,7 @@ export function createItemJsonLd(item: Item): Record<string, unknown> {
       "@type": "Offer",
       price: item.price,
       priceCurrency: "UAH",
-      availability: item.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
+      availability: item.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
     },
   };
 }
@@ -27,9 +25,8 @@ export function applyItemJsonLd(item: Item | null): void {
     return;
   }
 
-  const script = existing instanceof HTMLScriptElement
-    ? existing
-    : document.createElement("script");
+  const script =
+    existing instanceof HTMLScriptElement ? existing : document.createElement("script");
   script.id = "item-jsonld";
   script.type = "application/ld+json";
   script.textContent = JSON.stringify(createItemJsonLd(item));

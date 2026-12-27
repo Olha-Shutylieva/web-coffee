@@ -67,11 +67,7 @@ export function readStoredText(storage: KeyValueStorage, key: string): string | 
   }
 }
 
-export function writeStoredText(
-  storage: KeyValueStorage,
-  key: string,
-  value: string,
-): boolean {
+export function writeStoredText(storage: KeyValueStorage, key: string, value: string): boolean {
   try {
     storage.setItem(key, value);
     return true;
@@ -84,10 +80,7 @@ export function readFavorites(storage: KeyValueStorage): string[] {
   return parseFavorites(readStoredText(storage, FAVORITES_KEY));
 }
 
-export function writeFavorites(
-  storage: KeyValueStorage,
-  ids: readonly string[],
-): boolean {
+export function writeFavorites(storage: KeyValueStorage, ids: readonly string[]): boolean {
   return writeStoredText(storage, FAVORITES_KEY, serializeFavorites(ids));
 }
 
@@ -95,17 +88,11 @@ export function readTheme(storage: KeyValueStorage): ThemePreference {
   return parseTheme(readStoredText(storage, THEME_KEY));
 }
 
-export function writeTheme(
-  storage: KeyValueStorage,
-  preference: ThemePreference,
-): boolean {
+export function writeTheme(storage: KeyValueStorage, preference: ThemePreference): boolean {
   return writeStoredText(storage, THEME_KEY, serializeTheme(preference));
 }
 
-export function toggleFavoriteId(
-  ids: readonly string[],
-  id: string,
-): string[] {
+export function toggleFavoriteId(ids: readonly string[], id: string): string[] {
   if (!isFavoriteId(id)) {
     return [...ids];
   }

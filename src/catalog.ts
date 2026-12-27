@@ -30,9 +30,7 @@ export function renderCatalog(
 ): number {
   const query = view.query ?? "";
   if (items.length === 0) {
-    const empty = view.catalogEmpty === false
-      ? createFilteredEmptyState(view)
-      : createEmptyState();
+    const empty = view.catalogEmpty === false ? createFilteredEmptyState(view) : createEmptyState();
     list.replaceChildren(empty);
     return 0;
   }

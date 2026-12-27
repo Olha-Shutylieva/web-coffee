@@ -17,10 +17,10 @@ export function trimmedLength(min: number, max: number): Validator {
       return "Введіть текст, а не лише пробіли";
     }
     if (trimmed.length < min) {
-      return `Введіть щонайменше ${min} символів`;
+      return `Введіть щонайменше ${String(min)} символів`;
     }
     if (trimmed.length > max) {
-      return `Введіть не більше ${max} символів`;
+      return `Введіть не більше ${String(max)} символів`;
     }
     return "";
   };
@@ -41,15 +41,13 @@ export function validateTitleUnique(value: string, context: ValidationContext): 
     return "";
   }
   const duplicate = context.items.some(
-    (item) => item.id !== context.currentId && collapsed(item.title) === needle
+    (item) => item.id !== context.currentId && collapsed(item.title) === needle,
   );
   return duplicate ? "Позиція з такою назвою вже є в каталозі" : "";
 }
 
 export function validateNotInFuture(value: string, context: ValidationContext): string {
-  return value !== "" && value > context.today
-    ? "Дата додавання не може бути в майбутньому"
-    : "";
+  return value !== "" && value > context.today ? "Дата додавання не може бути в майбутньому" : "";
 }
 
 export function validateVolumeForCategory(value: string, context: ValidationContext): string {
@@ -71,11 +69,11 @@ export const itemFieldRules = {
   title: [trimmedLength(2, 80), validateTitleUnique],
   description: [trimmedLength(1, 300)],
   addedAt: [validateNotInFuture],
-  volume: [validateVolumeForCategory]
+  volume: [validateVolumeForCategory],
 } satisfies Partial<Record<keyof NewItem, readonly Validator[]>>;
 
 export const reviewFieldRules = {
   authorName: [optionalTrimmedLength(2, 80)],
   comment: [optionalTrimmedLength(10, 500)],
-  rating: [validateRatingChosen]
+  rating: [validateRatingChosen],
 } satisfies Record<"authorName" | "comment" | "rating", readonly Validator[]>;

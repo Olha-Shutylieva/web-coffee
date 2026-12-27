@@ -15,8 +15,8 @@ export const items: readonly Item[] = [
     inStock: true,
     sizes: [
       { name: "Одинарний", volume: 30, unit: "мл", price: 40, calories: 5 },
-      { name: "Подвійний", volume: 60, unit: "мл", price: 55, calories: 10 }
-    ]
+      { name: "Подвійний", volume: 60, unit: "мл", price: 55, calories: 10 },
+    ],
   },
   {
     id: "c2",
@@ -33,8 +33,8 @@ export const items: readonly Item[] = [
     sizes: [
       { name: "Мала", volume: 250, unit: "мл", price: 70, calories: 140 },
       { name: "Середня", volume: 350, unit: "мл", price: 80, calories: 180 },
-      { name: "Велика", volume: 450, unit: "мл", price: 95, calories: 220 }
-    ]
+      { name: "Велика", volume: 450, unit: "мл", price: 95, calories: 220 },
+    ],
   },
   {
     id: "c3",
@@ -51,8 +51,8 @@ export const items: readonly Item[] = [
     sizes: [
       { name: "Мала", volume: 200, unit: "мл", price: 60, calories: 90 },
       { name: "Середня", volume: 300, unit: "мл", price: 75, calories: 120 },
-      { name: "Велика", volume: 400, unit: "мл", price: 95, calories: 160 }
-    ]
+      { name: "Велика", volume: 400, unit: "мл", price: 95, calories: 160 },
+    ],
   },
   {
     id: "c4",
@@ -68,8 +68,8 @@ export const items: readonly Item[] = [
     inStock: true,
     sizes: [
       { name: "Мала", volume: 250, unit: "мл", price: 85, calories: 150 },
-      { name: "Середня", volume: 300, unit: "мл", price: 95, calories: 180 }
-    ]
+      { name: "Середня", volume: 300, unit: "мл", price: 95, calories: 180 },
+    ],
   },
   {
     id: "c5",
@@ -81,12 +81,13 @@ export const items: readonly Item[] = [
     price: 120,
     volume: null,
     addedAt: "2025-11-03",
-    description: "Класичний вершковий чізкейк із хрусткою піщаною основою з печива, вершкового сиру, яєць і ванілі. Зверху – тонкий шар ягідного соусу, тож опис складу довший за сусідні картки, а ціна все одно стоїть на одному рівні з ними.",
+    description:
+      "Класичний вершковий чізкейк із хрусткою піщаною основою з печива, вершкового сиру, яєць і ванілі. Зверху – тонкий шар ягідного соусу, тож опис складу довший за сусідні картки, а ціна все одно стоїть на одному рівні з ними.",
     inStock: true,
     sizes: [
       { name: "Шматок", volume: 150, unit: "г", price: 120, calories: 420 },
-      { name: "Подвійний", volume: 280, unit: "г", price: 210, calories: 780 }
-    ]
+      { name: "Подвійний", volume: 280, unit: "г", price: 210, calories: 780 },
+    ],
   },
   {
     id: "c6",
@@ -98,12 +99,13 @@ export const items: readonly Item[] = [
     price: 110,
     volume: 450,
     addedAt: "2026-10-01",
-    description: "Лате з запеченим гарбузовим пюре, еспресо, паровим молоком, корицею, мускатним горіхом і щіпкою гвоздики. Подається зі збитими вершками.",
+    description:
+      "Лате з запеченим гарбузовим пюре, еспресо, паровим молоком, корицею, мускатним горіхом і щіпкою гвоздики. Подається зі збитими вершками.",
     inStock: true,
     sizes: [
       { name: "Середня", volume: 350, unit: "мл", price: 100, calories: 240 },
-      { name: "Велика", volume: 450, unit: "мл", price: 110, calories: 310 }
-    ]
+      { name: "Велика", volume: 450, unit: "мл", price: 110, calories: 310 },
+    ],
   },
   {
     id: "c7",
@@ -119,8 +121,8 @@ export const items: readonly Item[] = [
     inStock: false,
     sizes: [
       { name: "Чашка", volume: 250, unit: "мл", price: 55, calories: 2 },
-      { name: "Чайник", volume: 600, unit: "мл", price: 90, calories: 5 }
-    ]
+      { name: "Чайник", volume: 600, unit: "мл", price: 90, calories: 5 },
+    ],
   },
   {
     id: "c8",
@@ -134,9 +136,7 @@ export const items: readonly Item[] = [
     addedAt: "2026-05-09",
     description: "У складі є кава, маскарпоне та какао.",
     inStock: true,
-    sizes: [
-      { name: "Порція", volume: 180, unit: "г", price: 115, calories: 390 }
-    ]
+    sizes: [{ name: "Порція", volume: 180, unit: "г", price: 115, calories: 390 }],
   },
   {
     id: "c9",
@@ -152,8 +152,8 @@ export const items: readonly Item[] = [
     inStock: true,
     sizes: [
       { name: "Чашка", volume: 250, unit: "мл", price: 70, calories: 20 },
-      { name: "Чайник", volume: 600, unit: "мл", price: 110, calories: 45 }
-    ]
+      { name: "Чайник", volume: 600, unit: "мл", price: 110, calories: 45 },
+    ],
   },
   {
     id: "c10",
@@ -167,9 +167,7 @@ export const items: readonly Item[] = [
     addedAt: "2026-06-11",
     description: "Чорний чай з м'ятою.",
     inStock: true,
-    sizes: [
-      { name: "Чашка", volume: 250, unit: "мл", price: 65, calories: 4 }
-    ]
+    sizes: [{ name: "Чашка", volume: 250, unit: "мл", price: 65, calories: 4 }],
   },
   {
     id: "c11",
@@ -183,9 +181,7 @@ export const items: readonly Item[] = [
     addedAt: "2026-08-19",
     description: "Гаряча кава з вершками.",
     inStock: true,
-    sizes: [
-      { name: "Келих", volume: 200, unit: "мл", price: 90, calories: 160 }
-    ]
+    sizes: [{ name: "Келих", volume: 200, unit: "мл", price: 90, calories: 160 }],
   },
   {
     id: "c12",
@@ -199,9 +195,7 @@ export const items: readonly Item[] = [
     addedAt: "2026-09-01",
     description: "Шоколадний десерт із горіхами.",
     inStock: true,
-    sizes: [
-      { name: "Порція", volume: 90, unit: "г", price: 85, calories: 340 }
-    ]
+    sizes: [{ name: "Порція", volume: 90, unit: "г", price: 85, calories: 340 }],
   },
   {
     id: "c13",
@@ -215,9 +209,7 @@ export const items: readonly Item[] = [
     addedAt: "2026-03-01",
     description: "Подвійний еспресо з тонким шаром молока.",
     inStock: true,
-    sizes: [
-      { name: "Чашка", volume: 180, unit: "мл", price: 75, calories: 80 }
-    ]
+    sizes: [{ name: "Чашка", volume: 180, unit: "мл", price: 75, calories: 80 }],
   },
   {
     id: "c14",
@@ -231,10 +223,8 @@ export const items: readonly Item[] = [
     addedAt: "2025-12-02",
     description: "Еспресо, розбавлений гарячою водою.",
     inStock: true,
-    sizes: [
-      { name: "Чашка", volume: 200, unit: "мл", price: 50, calories: 8 }
-    ]
-  }
+    sizes: [{ name: "Чашка", volume: 200, unit: "мл", price: 50, calories: 8 }],
+  },
 ];
 
 export function findItem(items: readonly Item[], id: string | null): Item | null {

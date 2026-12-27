@@ -119,7 +119,7 @@ export function renderErrorSummary(container: HTMLElement, errors: readonly Fiel
 
   const title = document.createElement("h3");
   title.className = "form-errors__title";
-  title.textContent = `У формі є помилки: ${errors.length}`;
+  title.textContent = `У формі є помилки: ${String(errors.length)}`;
 
   const list = document.createElement("ul");
   list.className = "form-errors__list";
@@ -273,14 +273,16 @@ function fieldValue(field: FormField): string {
 }
 
 function canValidate(field: FormField): boolean {
-  return field.name !== ""
-    && !field.disabled
-    && field.type !== "hidden"
-    && field.type !== "file"
-    && field.type !== "range"
-    && field.type !== "submit"
-    && field.type !== "reset"
-    && field.type !== "button";
+  return (
+    field.name !== "" &&
+    !field.disabled &&
+    field.type !== "hidden" &&
+    field.type !== "file" &&
+    field.type !== "range" &&
+    field.type !== "submit" &&
+    field.type !== "reset" &&
+    field.type !== "button"
+  );
 }
 
 function readField(event: Event): FormField | null {
@@ -300,14 +302,14 @@ function isTextEntry(field: FormField): boolean {
   if (field instanceof HTMLTextAreaElement) {
     return true;
   }
-  return field instanceof HTMLInputElement
-    && ["text", "search", "email", "tel", "url", "password", "number", "date"].includes(field.type);
+  return (
+    field instanceof HTMLInputElement &&
+    ["text", "search", "email", "tel", "url", "password", "number", "date"].includes(field.type)
+  );
 }
 
 function isChoice(field: FormField): boolean {
-  return field.type === "radio"
-    || field.type === "checkbox"
-    || field instanceof HTMLSelectElement;
+  return field.type === "radio" || field.type === "checkbox" || field instanceof HTMLSelectElement;
 }
 
 function isErrorShown(field: FormField): boolean {
@@ -340,12 +342,12 @@ function labelOf(field: FormField): string {
   if (field.type === "radio") {
     const legend = field.closest("fieldset")?.querySelector("legend");
     if (legend !== null && legend !== undefined) {
-      return (legend.textContent ?? "").trim();
+      return legend.textContent.trim();
     }
   }
   const label = field.labels?.[0];
   if (label !== undefined) {
-    return (label.textContent ?? "").trim().replace(/\s+/g, " ");
+    return label.textContent.trim().replace(/\s+/g, " ");
   }
   return field.name;
 }

@@ -1,5 +1,10 @@
 import { CATEGORIES, type Category } from "./types/item.js";
-import { CATEGORY_FILTERS, SORT_KEYS, type CategoryFilter, type SortKey } from "./types/filter-state.js";
+import {
+  CATEGORY_FILTERS,
+  SORT_KEYS,
+  type CategoryFilter,
+  type SortKey,
+} from "./types/filter-state.js";
 
 export function isCategory(value: string): value is Category {
   return CATEGORIES.some((category) => category === value);

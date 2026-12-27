@@ -1,0 +1,57 @@
+<header class="site-header">
+  <p class="site-header__brand">
+    <a class="site-header__logo" href="index.html">
+      <img src="images/logo.svg" width="40" height="40" alt="" />
+      Кав'ярня
+    </a>
+  </p>
+
+  <button
+    class="site-header__menu-button"
+    type="button"
+    popovertarget="site-nav"
+    aria-controls="site-nav"
+  >
+    Меню
+  </button>
+  <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+    <ul class="site-nav__list">
+      <li class="site-nav__item"><a class="site-nav__link" href="index.html">Меню</a></li>
+      <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про кав'ярню</a></li>
+    </ul>
+  </nav>
+
+  <fieldset class="theme-switch">
+    <legend class="theme-switch__legend">Тема</legend>
+    <label class="theme-switch__option">
+      <input type="radio" name="theme" value="system" />
+      Як у системі
+    </label>
+    <label class="theme-switch__option">
+      <input type="radio" name="theme" value="light" />
+      Світла
+    </label>
+    <label class="theme-switch__option">
+      <input type="radio" name="theme" value="dark" />
+      Темна
+    </label>
+  </fieldset>
+
+  <p class="favorites" aria-live="polite">У вибраному 0 позицій</p>
+  <p id="storage-status" class="notice" role="status"></p>
+
+  <search class="site-search">
+    <form class="site-search__form" action="index.html" method="get" role="search">
+      <label class="site-search__label" for="search">Пошук напою</label>
+      <input
+        class="site-search__input"
+        id="search"
+        name="q"
+        type="search"
+        placeholder="Пошук напою..."
+        maxlength="80"
+      />
+      <button class="button button--primary" type="submit">Знайти</button>
+    </form>
+  </search>
+</header>

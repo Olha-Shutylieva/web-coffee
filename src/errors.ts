@@ -19,7 +19,7 @@ export class HttpError extends ServiceError {
   readonly status: number;
 
   constructor(status: number, url: string) {
-    super(`Сервер відповів ${status} на запит ${url}`);
+    super(`Сервер відповів ${String(status)} на запит ${url}`);
     this.name = "HttpError";
     this.status = status;
   }
@@ -40,8 +40,9 @@ export class ParseError extends ServiceError {
 }
 
 export function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException
-    && (error.name === "AbortError" || error.name === "TimeoutError");
+  return (
+    error instanceof DOMException && (error.name === "AbortError" || error.name === "TimeoutError")
+  );
 }
 
 export function isTimeoutError(error: unknown): boolean {
