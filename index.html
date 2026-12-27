@@ -140,7 +140,17 @@
   <body>
     <a class="skip-link" href="#content">Перейти до змісту</a>
 
-    <!-- include: site-header.html -->
+    <div id="header"></div>
+    <script>
+      fetch("site-header.html")
+        .then((response) => response.text())
+        .then((html) => {
+          const host = document.getElementById("header");
+          if (host !== null) {
+            host.innerHTML = html;
+          }
+        });
+    </script>
 
     <main class="page page--catalog" id="content">
       <section class="catalog" id="menu" aria-labelledby="menu-title">
