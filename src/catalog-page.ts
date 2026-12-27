@@ -154,11 +154,15 @@ export function startCatalog(service: MenuService, page: CatalogPage): void {
         if (id !== requestId) {
           return;
         }
-        renderCatalogState(catalog, {
-          status: "error",
-          message: result.message,
-          canRetry: result.canRetry,
-        }, query);
+        renderCatalogState(
+          catalog,
+          {
+            status: "error",
+            message: result.message,
+            canRetry: result.canRetry,
+          },
+          query,
+        );
       };
       if (firstRender) {
         firstRender = false;
@@ -179,11 +183,8 @@ export function startCatalog(service: MenuService, page: CatalogPage): void {
         return;
       }
       renderCatalogState(catalog, toListState(result.page.data), shown, result.page.total);
-      renderPagination(
-        page.pagination,
-        shown.page,
-        result.page.pages,
-        (pageNumber) => hrefFor(shown, pageNumber),
+      renderPagination(page.pagination, shown.page, result.page.pages, (pageNumber) =>
+        hrefFor(shown, pageNumber),
       );
       page.onShown();
     };
@@ -255,10 +256,12 @@ function hrefFor(query: CatalogQuery, pageNumber: number): string {
 }
 
 function sameQuery(left: CatalogQuery, right: CatalogQuery): boolean {
-  return left.query === right.query
-    && left.category === right.category
-    && left.sort === right.sort
-    && left.page === right.page;
+  return (
+    left.query === right.query &&
+    left.category === right.category &&
+    left.sort === right.sort &&
+    left.page === right.page
+  );
 }
 
 function isModifiedClick(event: MouseEvent): boolean {

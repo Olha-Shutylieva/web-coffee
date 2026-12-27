@@ -2,6 +2,11 @@ import { readDataSource } from "./config.js";
 import { createService } from "./create-service.js";
 import { requireElement } from "./dom.js";
 import { bindEditForm } from "./edit-form.js";
+import { initFileDrop } from "./file-drop.js";
+import { startShell } from "./shell.js";
+
+startShell();
+initFileDrop();
 
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), pageUrl.search);

@@ -1,7 +1,11 @@
-const button = document.querySelector(".site-header__menu-button");
-const nav = document.querySelector("#site-nav");
+export function bindNav(): void {
+  const button = document.querySelector(".site-header__menu-button");
+  const nav = document.querySelector("#site-nav");
 
-if (button instanceof HTMLButtonElement && nav instanceof HTMLElement) {
+  if (!(button instanceof HTMLButtonElement) || !(nav instanceof HTMLElement)) {
+    return;
+  }
+
   const sync = (): void => {
     button.setAttribute("aria-expanded", String(nav.matches(":popover-open")));
   };

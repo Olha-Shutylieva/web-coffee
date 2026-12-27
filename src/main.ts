@@ -1,15 +1,18 @@
-import { handleCatalogClick, updateFavoriteCount } from "./actions.js";
 import { startCatalog } from "./catalog-page.js";
 import { readDataSource } from "./config.js";
 import { bindCreateForm } from "./create-form.js";
 import { createService } from "./create-service.js";
 import { requireElement } from "./dom.js";
+import { initFileDrop } from "./file-drop.js";
+import { bindCardActions, refreshFavoriteView, startShell } from "./shell.js";
+
+startShell();
+initFileDrop();
 
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), pageUrl.search);
 const form = requireElement("#catalog-filters", HTMLFormElement);
 const list = requireElement(".catalog__list", HTMLUListElement);
-const counter = requireElement(".favorites", HTMLParagraphElement);
 
 startCatalog(service, {
   list,
@@ -28,13 +31,11 @@ startCatalog(service, {
   notice: requireElement("#catalog-notice", HTMLParagraphElement),
   pageHref: document.baseURI,
   onShown() {
-    updateFavoriteCount(counter, list);
+    refreshFavoriteView();
   },
 });
 
-list.addEventListener("click", (event) => {
-  handleCatalogClick(event, list, counter);
-});
+bindCardActions(list);
 
 bindCreateForm({
   form: requireElement("#catalog-add", HTMLFormElement),

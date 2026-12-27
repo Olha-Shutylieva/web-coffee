@@ -1,5 +1,3 @@
-import { formatFavoriteCount } from "./format.js";
-
 export const CARD_ACTIONS = ["favorite", "toggle-description"] as const;
 
 export type CardAction = (typeof CARD_ACTIONS)[number];
@@ -8,11 +6,7 @@ export function isCardAction(value: string | undefined): value is CardAction {
   return CARD_ACTIONS.some((action) => action === value);
 }
 
-export function handleCatalogClick(
-  event: MouseEvent,
-  list: HTMLElement,
-  counter: HTMLElement,
-): void {
+export function handleCatalogClick(event: MouseEvent, list: HTMLElement): void {
   if (!(event.target instanceof Element)) {
     return;
   }
@@ -29,40 +23,9 @@ export function handleCatalogClick(
   if (card === null || !isCardAction(action)) {
     return;
   }
-  runAction(action, button, card, list, counter);
-}
-
-export function updateFavoriteCount(counter: HTMLElement, list: ParentNode): void {
-  const count = list.querySelectorAll("[data-action='favorite'][aria-pressed='true']").length;
-  counter.textContent = formatFavoriteCount(count);
-}
-
-function runAction(
-  action: CardAction,
-  button: HTMLButtonElement,
-  card: Element,
-  list: HTMLElement,
-  counter: HTMLElement,
-): void {
-  switch (action) {
-    case "favorite":
-      toggleFavorite(button);
-      updateFavoriteCount(counter, list);
-      break;
-    case "toggle-description":
-      toggleDescription(button, card);
-      break;
-    default: {
-      const unreachable: never = action;
-      throw new Error(`Невідома дія ${String(unreachable)}`);
-    }
+  if (action === "toggle-description") {
+    toggleDescription(button, card);
   }
-}
-
-function toggleFavorite(button: HTMLButtonElement): void {
-  const pressed = button.getAttribute("aria-pressed") === "true";
-  button.setAttribute("aria-pressed", String(!pressed));
-  button.setAttribute("aria-label", pressed ? "У вибране" : "Прибрати з вибраного");
 }
 
 function toggleDescription(button: HTMLButtonElement, card: Element): void {
