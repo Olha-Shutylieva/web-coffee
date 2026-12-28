@@ -45,7 +45,9 @@ form-action 'self'
 
 `tsconfig.node.json` перевіряє `vite.config.ts`, `csp-plugin.ts` та інші конфігураційні файли. `npm run typecheck` ганяє обидві конфігурації.
 
-На `npm run preview` каталог, деталі, about, адміністратор і 404 відкриваються без порушень CSP. Впроваджений через консоль `<img src=x onerror="alert(1)">` не виконується: `script-src` без `'unsafe-inline'` блокує обробник.
+На `npm run preview` і на опублікованому сайті каталог, деталі, about, адміністратор і 404 відкриваються без порушень CSP під час звичайної роботи. Впроваджений через консоль `<img src=x onerror="…">` не виконується: `script-src` блокує обробник події. Консоль пише, що виконання inline event handler порушує CSP.
+
+![Каталог після заблокованого innerHTML](lab-20/published-csp-probe.png)
 
 Lighthouse 13.9.1, аудит Ensure CSP is effective against XSS attacks, два зауваження:
 
@@ -56,27 +58,54 @@ Lighthouse 13.9.1, аудит Ensure CSP is effective against XSS attacks, дв�
 
 `vite.config.ts` задає `base: "/web-coffee/"`. `404.html` входить у `build.rolldownOptions.input`. Сторінка має заголовок «Сторінку не знайдено», пояснення, посилання «До каталогу» і загальні стилі. `<base href="/web-coffee/">` тримає відносні шляхи, коли GitHub Pages віддає `404.html` для вкладеної адреси.
 
-![Сторінка 404](lab-20/404.png)
+Перевірки на опублікованому сайті:
 
-Перевірки опублікованого сайту будуть дописані після деплою гілки `lab-20`.
+| Перевірка | Результат |
+| --- | --- |
+| Каталог `/web-coffee/` | 6 карток, зображення й стилі на місці |
+| Пагінація й пряма адреса `?page=2` | друга сторінка з капучино, лате та іншими позиціями |
+| Пряме посилання `details.html?id=c3` і оновлення | заголовок «Капучино», фото, порції, відгуки |
+| `about.html` і `admin.html` | сторінки відкриваються зі спільною шапкою |
+| `/web-coffee/missing-page` | HTTP 404, своя сторінка, стилі, посилання на каталог |
+| `/web-coffee/menu/drinks/missing` | HTTP 404, стилі й шрифти з `/web-coffee/`, кнопка веде на каталог |
+
+![Опублікований каталог](lab-20/published-catalog.png)
+
+![Друга сторінка каталогу](lab-20/published-page2.png)
+
+![Пряме посилання на деталі](lab-20/published-details.png)
+
+![404 з одним рівнем вкладеності](lab-20/published-404-one.png)
+
+![404 з трьома рівнями вкладеності](lab-20/published-404-three.png)
+
+Єдине попередження каталогу: preload `images/c8-480.webp` не використано одразу, бо перша картка після сортування за назвою – американо, не тірамісу. На CSP це не впливає.
 
 ## Фінальна версія
 
+Опублікований сайт зберігає можливості лабораторних №1–19: каталог, деталі, форми, вибране, тему, адмінку, доступність і збирання Vite. На Pages каталог читає макетні дані.
+
 Локально проходять `npm test` (17 файлів, 133 тести), `npm run lint`, `npm run format:check`, `npm run typecheck` і `npm run build`. `npm audit`: `found 0 vulnerabilities`.
 
-Lighthouse 13.9.1, Mobile, preview `http://localhost:4174/web-coffee/`:
+Останній успішний запуск публікації: workflow Deploy на `main`, коміт відновлення `base: "/web-coffee/"`. Гілка `lab-20` сама не деплоїться: середовище `github-pages` дозволяє лише `lab-19` і `main`, а права admin для зміни цього списку немає.
 
-| Сторінка | Performance | Accessibility | Best Practices | SEO |
-| --- | --- | --- | --- | --- |
-| каталог, запуск 1 | 100 | 100 | 100 | 100 |
-| каталог, запуск 2 | 85 | 100 | 100 | 100 |
-| каталог, запуск 3 | 89 | 100 | 100 | 100 |
-| деталі | 84 | 100 | 100 | 100 |
-| адміністратор | 98 | 100 | 100 | 100 |
+Lighthouse 13.9.1, Mobile, опублікована версія, три запуски:
 
-Медіана preview каталогу – 89. LCP 1,7–2,1 с, CLS 0. Розкид дає TBT: 60 мс, 570 мс і 430 мс.
+| Сторінка | Запуск 1 | Запуск 2 | Запуск 3 | Медіана P | A | BP | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| каталог | 81 | 98 | 87 | 87 | 100 | 100 | 100 |
+| деталі | 100 | 98 | 100 | 100 | 100 | 100 | 100 |
+| адміністратор | 81 | 100 | 94 | 94 | 100 | 100 | 100 |
 
-Порівняння з лабораторною №17 і медіана опублікованого каталогу будуть після деплою.
+Порівняння з лабораторною №17 (тоді медіана каталогу 98, деталі 95, адміністратор 95):
+
+- Каталог: медіана Performance 87 замість 98. LCP став коротшим: 1,7–1,8 с проти ≈ 2,4 с. Оцінку тягне TBT: 760 мс, 120 мс і 480 мс. Другий запуск дав 98, тож регресії мережі чи розмітки немає. CLS лишився 0.
+- Деталі: медіана 100, вище за 95 у №17. LCP 1,0–1,3 с.
+- Адміністратор: медіана 94 проти 95. Різниця в межах шуму TBT: 780 мс, 10 мс і 300 мс. CLS 0,003.
+
+Accessibility, Best Practices і SEO на трьох сторінках – 100.
+
+Звіти: `docs/lab-20/published-catalog-*.report.html`, `published-details-*.report.html`, `published-admin-*.report.html`.
 
 Відомі обмеження фінальної версії:
 
@@ -84,6 +113,7 @@ Lighthouse 13.9.1, Mobile, preview `http://localhost:4174/web-coffee/`:
 - Запис адміністратора на опублікованому сайті не зберігається на сервері.
 - CSP задано метатегом, не HTTP-заголовком.
 - `connect-src` дозволяє `localhost:3000`, щоб локальний preview міг звертатися до json-server.
+- Середовище GitHub Pages не пускає деплой з гілки `lab-20`; фінальна версія опублікована з `main`.
 
 ## Експерименти
 
@@ -129,13 +159,32 @@ Lighthouse 13.9.1, Mobile, preview `http://localhost:4174/web-coffee/`:
 
 ### 5. Базова адреса й вкладені 404
 
-Буде виконано на опублікованому сайті: неіснуючі адреси з одним і трьома рівнями вкладеності для `base: './'` і `base: "/web-coffee/"`, порівняння вкладки Network.
+На опублікованому сайті відкрито `/web-coffee/missing-page` і `/web-coffee/menu/drinks/missing`.
+
+З явною базою `/web-coffee/` обидві адреси показують стилізовану 404. Network для трьох рівнів: документ 404, далі `GET /web-coffee/assets/shell-….css` і скрипти зі статусом 200. Запис: [network-404-explicit-base.txt](lab-20/network-404-explicit-base.txt).
+
+![Три рівні з явною базою](lab-20/exp5-explicit-three.png)
+
+Потім тимчасово зібрано сайт із `base: './'` без `<base>` на 404 і опубліковано. Один рівень `/web-coffee/missing-page` ще виглядав правильно: браузер вважає `missing-page` ім'ям файлу й бере ресурси з `/web-coffee/`. Три рівні зламалися: CSS, JS, шрифти й логотип пішли на `/web-coffee/menu/drinks/…` і дали 404. Сторінка лишилася без стилів, кнопка «До каталогу» вела на `/web-coffee/menu/drinks/index.html`. Запис: [network-404-relative-base.txt](lab-20/network-404-relative-base.txt).
+
+![Три рівні з base './'](lab-20/exp5-relative-three.png)
+
+Після експерименту знову опубліковано `base: "/web-coffee/"` і `<base href="/web-coffee/">`.
 
 ### 6. `fetch('https://example.com')`
 
-Буде виконано в консолі опублікованого сайту. Очікувана причина відмови – `connect-src`, який дозволяє лише своє походження і локальний json-server.
+У консолі опублікованого каталогу виконано `fetch('https://example.com')`. Запит не пішов. Консоль:
+
+```text
+Connecting to 'https://example.com/' violates the following Content Security Policy directive: "connect-src 'self' http://localhost:3000 http://127.0.0.1:3000". The action has been blocked.
+Fetch API cannot load https://example.com/. Refused to connect because it violates the document's Content Security Policy.
+```
+
+Проміс завершився `TypeError: Failed to fetch`. `connect-src` дозволяє лише своє походження і локальний json-server, тому чужий хост заблоковано до мережевого запиту. Повний текст: [exp6-fetch-console.txt](lab-20/exp6-fetch-console.txt).
 
 ## Захист
+
+Презентація: [docs/lab-20/defense.pptx](lab-20/defense.pptx).
 
 Сценарій демонстрації:
 
