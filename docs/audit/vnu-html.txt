@@ -1,1 +1,0 @@
-VNU 2026 local checker: no errors in index.html, details.html, admin.html, admin-edit.html, about.html. validator.w3.org was offline (W3C incident of 19-20 Dec 2026).

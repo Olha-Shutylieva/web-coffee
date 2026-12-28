@@ -1,6 +1,0 @@
-Published site: https://olha-shutylieva.github.io/web-coffee/
-Command: fetch('https://example.com')
-
-Connecting to 'https://example.com/' violates the following Content Security Policy directive: "connect-src 'self' http://localhost:3000 http://127.0.0.1:3000". The action has been blocked.
-Fetch API cannot load https://example.com/. Refused to connect because it violates the document's Content Security Policy.
-Promise rejection: TypeError: Failed to fetch

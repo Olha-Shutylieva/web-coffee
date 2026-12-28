@@ -1,8 +1,10 @@
 dist
 coverage
 node_modules
-docs
 js
 package-lock.json
 serve.json
 api/db.json
+docs/images
+docs/lab-19
+docs/audit
