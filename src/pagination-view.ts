@@ -1,4 +1,5 @@
 import { parsePage } from "./catalog-query.js";
+import { assignSafeHref } from "./safe-url.js";
 
 export function renderPagination(
   nav: HTMLElement,
@@ -39,7 +40,7 @@ export function readLinkTarget(link: HTMLAnchorElement): number | null {
 function pageLink(label: string, href: string): HTMLLIElement {
   const item = document.createElement("li");
   const anchor = document.createElement("a");
-  anchor.href = href;
+  assignSafeHref(anchor, href);
   anchor.textContent = label;
   item.append(anchor);
   return item;

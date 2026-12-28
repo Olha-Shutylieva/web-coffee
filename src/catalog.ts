@@ -39,7 +39,7 @@ export function renderCatalog(
     const entry = document.createElement("li");
     entry.className = "catalog__item";
     const card = createCard(item, template, pageHref, index);
-    const title = requireElement(".card__title-link", HTMLAnchorElement, card);
+    const title = requireElement(".card__title-link", HTMLElement, card);
     title.replaceChildren(...createHighlightedText(item.title, query));
     entry.append(card);
     return entry;

@@ -17,6 +17,7 @@ import {
 } from "./format.js";
 import { detailsItemDescription, updateDetailsMetadata } from "./page-meta.js";
 import { setTransitionName } from "./motion.js";
+import { assignSafeHref, assignSafeSrc, toSafeSrcset } from "./safe-url.js";
 import { applyItemJsonLd } from "./structured-data.js";
 import type { Item, Portion } from "./types/item.js";
 import type { Review } from "./types/review.js";
@@ -148,7 +149,7 @@ function createNotFound(): HTMLElement {
 
   const back = document.createElement("p");
   const link = document.createElement("a");
-  link.href = "index.html";
+  assignSafeHref(link, "index.html");
   link.textContent = "Назад до меню";
   back.append(link);
 
@@ -197,7 +198,7 @@ function createToc(): HTMLElement {
   for (const [href, label] of links) {
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = href;
+    assignSafeHref(link, href);
     link.textContent = label;
     item.append(link);
     list.append(item);
@@ -223,20 +224,20 @@ function createPhoto(item: Item): HTMLElement {
   const wide = document.createElement("source");
   wide.media = "(width >= 40rem)";
   wide.type = "image/webp";
-  wide.srcset = buildCropSrcset(item.id, "wide", WIDE_WIDTHS);
+  wide.srcset = toSafeSrcset(buildCropSrcset(item.id, "wide", WIDE_WIDTHS));
   wide.sizes = WIDE_SIZES;
   wide.width = 960;
   wide.height = 540;
 
   const square = document.createElement("source");
   square.type = "image/webp";
-  square.srcset = buildCropSrcset(item.id, "square", SQUARE_WIDTHS);
+  square.srcset = toSafeSrcset(buildCropSrcset(item.id, "square", SQUARE_WIDTHS));
   square.sizes = SQUARE_SIZES;
   square.width = 480;
   square.height = 480;
 
   const image = document.createElement("img");
-  image.src = buildCropPath(item.id, "square", 480);
+  assignSafeSrc(image, buildCropPath(item.id, "square", 480));
   image.alt = item.imageAlt;
   image.width = 480;
   image.height = 480;
@@ -454,7 +455,7 @@ function createFailure(message: string, canRetry: boolean): HTMLElement {
 function createBackLink(): HTMLParagraphElement {
   const paragraph = document.createElement("p");
   const link = document.createElement("a");
-  link.href = "index.html";
+  assignSafeHref(link, "index.html");
   link.textContent = "Назад до меню";
   paragraph.append(link);
   return paragraph;

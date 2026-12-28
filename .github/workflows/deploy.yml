@@ -2,7 +2,7 @@ name: Deploy
 
 on:
   push:
-    branches: [lab-19, main]
+    branches: [lab-20, lab-19, main]
   workflow_dispatch:
 
 permissions:

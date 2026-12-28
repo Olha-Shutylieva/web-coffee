@@ -17,6 +17,7 @@
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js",
-    "html-partials.ts"
+    "html-partials.ts",
+    "csp-plugin.ts"
   ]
 }

@@ -10,6 +10,7 @@ import {
 } from "./format.js";
 import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from "./images.js";
 import { setTransitionName } from "./motion.js";
+import { assignSafeHref, assignSafeSrc, toSafeSrcset } from "./safe-url.js";
 import type { Item } from "./types/item.js";
 
 const STAGGER_LIMIT = 8;
@@ -28,11 +29,11 @@ export function createCard(
   card.style.setProperty("--stagger-index", String(Math.min(Math.max(index, 0), STAGGER_LIMIT)));
 
   const link = requireElement(".card__title-link", HTMLAnchorElement, card);
-  link.href = buildDetailsUrl(item.id, pageHref);
+  assignSafeHref(link, buildDetailsUrl(item.id, pageHref));
   link.textContent = item.title;
 
   const image = requireElement("img", HTMLImageElement, card);
-  image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+  image.srcset = toSafeSrcset(buildSrcset(item.id, IMAGE_WIDTHS));
   image.sizes = CARD_SIZES;
   image.width = 640;
   image.height = 420;
@@ -43,7 +44,7 @@ export function createCard(
     image.loading = "lazy";
     image.removeAttribute("fetchpriority");
   }
-  image.src = buildImagePath(item.id, 640);
+  assignSafeSrc(image, buildImagePath(item.id, 640));
   image.alt = item.imageAlt;
   setTransitionName(image, item.id);
 
