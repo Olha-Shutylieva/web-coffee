@@ -4,7 +4,7 @@ import { cspPlugin } from "./csp-plugin";
 import { htmlPartials } from "./html-partials";
 
 export default defineConfig({
-  base: "./",
+  base: "/web-coffee/",
   plugins: [htmlPartials(), cspPlugin()],
   build: {
     rolldownOptions: {
