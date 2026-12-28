@@ -87,7 +87,7 @@ Lighthouse 13.9.1, аудит Ensure CSP is effective against XSS attacks, дв�
 
 Локально проходять `npm test` (17 файлів, 133 тести), `npm run lint`, `npm run format:check`, `npm run typecheck` і `npm run build`. `npm audit`: `found 0 vulnerabilities`.
 
-Останній успішний запуск публікації: [Deploy на `main`](https://github.com/Olha-Shutylieva/web-coffee/actions/runs/52201016256), коміт `de94de2`. Гілка `lab-20` сама не деплоїться: середовище `github-pages` дозволяє лише `lab-19` і `main`, а права admin для зміни цього списку немає.
+Останній успішний запуск публікації: workflow [Deploy](https://github.com/Olha-Shutylieva/web-coffee/actions) на `main`. Гілка `lab-20` сама не деплоїться: середовище `github-pages` дозволяє лише `lab-19` і `main`, а права admin для зміни цього списку немає.
 
 Lighthouse 13.9.1, Mobile, опублікована версія, три запуски:
 
